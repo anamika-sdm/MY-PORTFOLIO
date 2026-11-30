@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wellness Tourism in India — Research poster</title>
 <meta name="description" content="Research poster: context, process, findings, stakeholder misalignment map, insights and design directions for wellness tourism in India.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--rust:#a34a0a;--green:#1e4a3c;--gold:#d9a23f;--cream:#f4eadf;--terra:#b9581f;--sand:#eadbc8;--d:'Fraunces',Georgia,serif;--s:'Space Grotesk',system-ui,sans-serif;--b:'DM Sans',system-ui,sans-serif}
+/* colours and type from the wellness presentation */
+:root{--rust:#2f5a2c;--green:#10271b;--gold:#b7b83d;--cream:#f6f3e8;--terra:#9b1c1f;--sand:#e9e1c8;--d:'Newsreader',Georgia,serif;--s:'DM Sans',system-ui,sans-serif;--b:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:#d8cdbd}
+html,body{margin:0;background:#d9d5c0}
 body{font:15px/1.45 var(--b);color:var(--green)}
 .stage{width:100%;overflow:hidden}
 .poster{width:1920px;transform-origin:top left;background:var(--cream);display:grid;grid-template-rows:auto 1fr;position:relative}
-h1,h2,h3{font-family:var(--d);font-weight:700;margin:0;line-height:1.08}
+h1,h2,h3{font-family:var(--d);font-weight:500;margin:0;line-height:1.08}
 h2{font-size:30px;margin-bottom:14px}
 p{margin:0}
 .lab{font:700 11px/1.3 var(--s);letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 8px}
@@ -25,39 +26,39 @@ p{margin:0}
 .top .lab{color:var(--gold)}
 .top .sub{font:500 15px var(--s);letter-spacing:.06em;color:var(--sand);padding-bottom:8px}
 .top .names{font:500 12px/1.6 var(--s);letter-spacing:.2em;text-transform:uppercase;text-align:right;padding-bottom:6px}
-.top .sun{position:absolute;right:430px;top:-70px;width:150px;height:150px;border-radius:50%;background:var(--gold);opacity:.9}
+.top .sprig{position:absolute;right:330px;top:8px;width:230px;height:80px;color:var(--gold);opacity:.8}
 
 .cols{display:grid;grid-template-columns:380px 470px 620px 1fr;gap:22px;padding:22px 26px 26px}
 .col{border-radius:22px;padding:24px 26px;min-height:0}
 .c1{background:var(--green);color:var(--cream);border-radius:180px 180px 22px 22px;padding-top:84px}
 .c1 .lab{color:var(--gold)}
-.c2,.c3,.c4{background:#fbf5ee;border:1px solid #e3d3bf}
+.c2,.c3,.c4{background:#fbf9f1;border:1px solid #e2dcc4}
 hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:16px 0}
 
 /* column 1 */
 .heritage{list-style:none;padding:0;margin:0;font-size:16px}
 .heritage li::before{content:"●";color:var(--gold);margin-right:10px;font-size:11px;vertical-align:2px}
-.big{font:700 72px/1 var(--d);color:var(--gold)}
+.big{font:500 72px/1 var(--d);color:var(--gold)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.duo div,.wide{background:rgba(244,234,223,.08);border:1px solid rgba(244,234,223,.18);border-radius:14px;padding:12px;text-align:center;font-size:12px}
-.duo b,.wide b{display:block;font:700 34px/1.1 var(--d)}
-.duo div:first-child b{color:#f08a4b}.duo div:last-child b{color:#8fc0a3}
+.duo div,.wide{background:rgba(246,243,232,.08);border:1px solid rgba(246,243,232,.18);border-radius:14px;padding:12px;text-align:center;font-size:12px}
+.duo b,.wide b{display:block;font:500 34px/1.1 var(--d)}
+.duo div:first-child b{color:#f6d2c9}.duo div:last-child b{color:#b9c6ac}
 .wide{margin-top:10px}.wide b{color:var(--gold)}
 .quote{font:italic 700 22px/1.3 var(--d);border-left:3px solid var(--gold);padding-left:14px;margin-bottom:6px}
 .lacks{list-style:none;padding:0;margin:0}
-.lacks li::before{content:"✕";color:#f08a4b;margin-right:10px}
+.lacks li::before{content:"✕";color:#f6d2c9;margin-right:10px}
 .c1 p{font-size:14.5px}
 
 /* column 2 */
 .phases{list-style:none;padding:0;margin:0;position:relative}
-.phases::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;border-left:2px dashed #cdb89c}
+.phases::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;border-left:2px dashed #c9c3a2}
 .phases>li{display:grid;grid-template-columns:40px 1fr;gap:14px;margin-bottom:12px;position:relative}
-.pn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--d);color:var(--cream)}
+.pn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:500 15px var(--d);color:var(--cream)}
 .phases h3{font:700 11px var(--s);letter-spacing:.18em;text-transform:uppercase;margin:3px 0 2px}
 .phases p{font-size:14px}
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}
 .methods div{background:var(--sand);border-radius:12px;padding:8px 10px;font-size:12.5px;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
-.methods b{font:700 30px/1 var(--d);color:var(--terra);grid-row:span 2}
+.methods b{font:500 30px/1 var(--d);color:var(--terra);grid-row:span 2}
 .methods span{font-weight:700;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chips span{font:500 11px var(--s);letter-spacing:.05em;border:1.5px solid var(--green);border-radius:99px;padding:3px 10px}
@@ -73,26 +74,26 @@ hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:16px 0}
 .gap b{font:700 11px var(--s);letter-spacing:.16em;text-transform:uppercase}
 .bars{display:grid;gap:5px;margin-top:4px}
 .bar{display:grid;grid-template-columns:1fr 44px;gap:10px;align-items:center;font-size:13px}
-.bar div{position:relative;padding:5px 12px;border-radius:99px;overflow:hidden;isolation:isolate;background:rgba(217,162,63,.22)}
+.bar div{position:relative;padding:5px 12px;border-radius:99px;overflow:hidden;isolation:isolate;background:rgba(183,184,61,.24)}
 .bar div::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--gold);z-index:-1;border-radius:99px}
 .bar em{font:700 12px var(--s);font-style:normal;text-align:right}
 
 .smap{width:100%;height:auto;display:block;margin-top:8px;border-radius:14px}
 .journey{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;counter-reset:j}
 .journey span{font:500 10.5px/1.25 var(--s);text-align:center;background:var(--sand);border-radius:8px;padding:6px 4px}
-.journey span::before{counter-increment:j;content:counter(j);display:block;font:700 15px var(--d);color:var(--terra)}
+.journey span::before{counter-increment:j;content:counter(j);display:block;font:500 15px var(--d);color:var(--terra)}
 
 /* column 4 */
-.insight{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:9px 0;border-top:1px solid #e3d3bf}
+.insight{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:9px 0;border-top:1px solid #e2dcc4}
 .insight:first-of-type{border-top:0}
-.insight i{font:700 22px/1 var(--d);font-style:normal;color:var(--terra)}
+.insight i{font:500 22px/1 var(--d);font-style:normal;color:var(--terra)}
 .insight h3{font-size:16px;margin-bottom:2px}
 .insight p{font-size:13px}
 .dirs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dir{border-radius:80px 80px 14px 14px;padding:34px 16px 16px;text-align:center;color:var(--cream)}
 .dir h3{font:700 13px var(--s);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
 .dir p{font-size:12.5px;line-height:1.5;opacity:.9}
-.dir:nth-child(1){background:var(--green)}.dir:nth-child(2){background:#4e7a5c}.dir:nth-child(3){background:var(--terra)}.dir:nth-child(4){background:var(--gold);color:var(--green)}
+.dir:nth-child(1){background:var(--green)}.dir:nth-child(2){background:#5d7a4a}.dir:nth-child(3){background:var(--terra)}.dir:nth-child(4){background:var(--gold);color:var(--green)}
 .out{display:grid;gap:8px}
 .out div{background:var(--sand);border-radius:12px;padding:10px 14px;font-size:12.5px}
 .out b{display:block;font-size:14px;margin-bottom:2px}
@@ -108,7 +109,7 @@ hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:16px 0}
   <div><p class="lab">Design project · 2025</p><h1>Wellness tourism in India</h1></div>
   <p class="sub">Understanding the gaps in India’s wellness discovery &amp; decision-making journey</p>
   <p class="names">Anamika<br>Navisha Rai<br>Sanchi Sikka</p>
-  <i class="sun"></i>
+  <svg class="sprig" viewBox="0 0 230 80" aria-hidden="true"><path d="M4 56C60 46 140 38 222 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path transform="translate(30 52) rotate(-70)" d="M0 0C8 -6 10 -16 6 -26C-2 -18 -4 -8 0 0Z" fill="currentColor" fill-opacity="0.9"/><path transform="translate(52 46) rotate(110)" d="M0 0C8 -6 10 -16 6 -26C-2 -18 -4 -8 0 0Z" fill="currentColor" fill-opacity="0.6"/><path transform="translate(78 44) rotate(-60)" d="M0 0C8 -6 10 -16 6 -26C-2 -18 -4 -8 0 0Z" fill="currentColor" fill-opacity="0.9"/><path transform="translate(104 42) rotate(115)" d="M0 0C8 -6 10 -16 6 -26C-2 -18 -4 -8 0 0Z" fill="currentColor" fill-opacity="0.6"/><path transform="translate(130 40) rotate(-55)" d="M0 0C8 -6 10 -16 6 -26C-2 -18 -4 -8 0 0Z" fill="currentColor" fill-opacity="0.9"/><path transform="translate(156 40) rotate(120)" d="M0 0C8 -6 10 -16 6 -26C-2 -18 -4 -8 0 0Z" fill="currentColor" fill-opacity="0.6"/><path transform="translate(182 40) rotate(-50)" d="M0 0C8 -6 10 -16 6 -26C-2 -18 -4 -8 0 0Z" fill="currentColor" fill-opacity="0.85"/><path d="M206 40C212 32 222 30 228 33C222 40 212 42 206 40Z" fill="currentColor"/></svg>
 </header>
 
 <div class="cols">
@@ -135,7 +136,7 @@ hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:16px 0}
     <p>Compared across 10 countries, India is the only one lacking all three system components, despite a $15B+ market.</p>
     <p class="muted" style="margin-top:8px;font-size:12.5px">Bali · Thailand · Sri Lanka · Germany · Switzerland · UAE · USA · UK · Singapore</p>
     <hr>
-    <p><b style="color:#8fc0a3">Medical tourism:</b> structured, outcome-clear, trust-driven.<br><b style="color:#f08a4b">Wellness tourism:</b> fragmented, unclear journey, low trust signals.</p>
+    <p><b style="color:#b9c6ac">Medical tourism:</b> structured, outcome-clear, trust-driven.<br><b style="color:#f6d2c9">Wellness tourism:</b> fragmented, unclear journey, low trust signals.</p>
   </section>
 
   <!-- 2 · process -->
@@ -145,7 +146,7 @@ hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:16px 0}
     <ol class="phases">
       <li><span class="pn" style="background:var(--terra)">P1</span><div><h3>Context building</h3><p>Market analysis + global benchmarking (10 countries); wellness vs. medical tourism.</p></div></li>
       <li><span class="pn" style="background:var(--gold);color:var(--green)">P2</span><div><h3>Research framing</h3><p><i>“What problems do people face during the wellness journey?”</i></p></div></li>
-      <li><span class="pn" style="background:#4e7a5c">P3</span><div><h3>Primary research</h3><p>Case-based scenario approach across four methods.</p>
+      <li><span class="pn" style="background:#5d7a4a">P3</span><div><h3>Primary research</h3><p>Case-based scenario approach across four methods.</p>
         <div class="methods">
           <div><b>12</b><span>Retreat-goer interviews</span>Domestic + NRI</div>
           <div><b>3</b><span>Government sessions</span>QCI · NABH · Ministry of Tourism</div>
