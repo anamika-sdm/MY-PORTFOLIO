@@ -177,33 +177,43 @@ h2{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(32px,4vw
 @media(max-width:650px){.resource-links{grid-template-columns:1fr}.poster-caption{align-items:flex-start;flex-direction:column}}
 
 
-/* White paper flipbook reader */
-.book-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,34px);background:rgba(29,14,17,.88);backdrop-filter:blur(8px)}
+/* White paper reader: a book that opens and turns its pages */
+.book-modal{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 45%,#5a1716 0%,#360a09 62%,#220605 100%);color:#efdfc6;overflow:hidden}
+.book-modal::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,rgba(255,255,255,.025) 2px 4px)}
 .book-modal.open{display:flex}
-.book-shell{width:min(1120px,100%);max-height:94vh;display:flex;flex-direction:column;background:#f8e9e2;color:#542523;border:1px solid rgba(255,255,255,.25);box-shadow:0 28px 100px rgba(0,0,0,.35);overflow:hidden}
-.book-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid rgba(84,37,35,.18)}
-.book-title{font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,25px)}
-.book-subtitle{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9d625b;margin-top:3px}
-.book-close{border:1px solid rgba(84,37,35,.3);background:transparent;color:inherit;width:38px;height:38px;font-size:23px;cursor:pointer;flex-shrink:0}
-.book-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:0;padding:clamp(12px,3vw,32px);overflow:auto;min-height:260px;flex:1}
-.book-spread[hidden]{display:none!important}
-.book-spread{display:grid;grid-template-columns:1fr 1fr;width:min(900px,100%);max-height:68vh;filter:drop-shadow(0 15px 18px rgba(65,31,29,.18));transform-origin:center;transition:transform .28s ease,opacity .2s ease}
-.book-spread.turning-next{transform:perspective(1400px) rotateY(-7deg) translateX(-8px);opacity:.35}
-.book-spread.turning-prev{transform:perspective(1400px) rotateY(7deg) translateX(8px);opacity:.35}
-.book-page{background:#fffaf5;position:relative;min-width:0;overflow:hidden;border-right:1px solid #e2d2c9;box-shadow:inset -10px 0 16px -16px #542523}
-.book-page:first-child{box-shadow:inset -12px 0 18px -18px #542523}
-.book-page canvas{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain}
-.book-page.blank{background:linear-gradient(90deg,#f2e6df,#fffaf5 12%,#fffaf5)}
-.book-page-number{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:9px;color:#9b8179;pointer-events:none}
-.book-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:13px 18px 17px;border-top:1px solid rgba(84,37,35,.18)}
-.book-control{border:1px solid #9f625b;background:transparent;color:#542523;padding:10px 16px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
-.book-control:hover:not(:disabled){background:#542523;color:#fff1e9}.book-control:disabled{opacity:.35;cursor:not-allowed}
-.book-page-count{font-size:11px;letter-spacing:.08em;min-width:95px;text-align:center;color:#8e5b54}
-.book-fallback{font-size:10px;text-align:center;padding:0 16px 13px;color:#8e5b54}.book-fallback a{ text-decoration:underline }
-.book-loading{font-size:12px;color:#8e5b54;text-align:center;padding:50px 20px}
-@media(max-width:650px){.book-modal{padding:0}.book-shell{max-height:100vh;height:100vh;width:100%;border:0}.book-toolbar{padding:12px}.book-stage{padding:12px;min-height:0}.book-spread{grid-template-columns:1fr;width:min(520px,100%);max-height:75vh}.book-page:nth-child(2){display:none}.book-page canvas{max-height:75vh}.book-controls{gap:8px;padding:12px 8px}.book-control{padding:10px 11px;font-size:9px}.book-page-number{bottom:4px}}
-@media(prefers-reduced-motion:reduce){.book-spread,.book-control{transition:none}}
-
+.bk-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,3vw,32px)}
+.bk-title{font:italic 500 clamp(20px,2.2vw,28px)/1.1 'Playfair Display',serif;color:#f6ecdc}
+.bk-sub{font:400 .66rem 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#e49783;margin-top:5px}
+.bk-close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(239,223,198,.4);background:transparent;color:#f6ecdc;font-size:24px;line-height:1;cursor:pointer;flex:none}
+.bk-close:hover{background:#e49783;border-color:#e49783;color:#360a09}
+.bk-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;perspective:2600px;touch-action:pan-y}
+.bk-book{position:relative;transition:transform .9s cubic-bezier(.45,.05,.2,1);transform-style:preserve-3d}
+.bk-book.closed::after{left:54%;right:3%}.bk-book.end::after{left:3%;right:54%}.bk-book.single::after{left:6%;right:6%}
+.bk-book::after{content:"";position:absolute;left:4%;right:4%;transition:left .9s,right .9s;bottom:-26px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(16px);z-index:-1}
+.bk-leaf{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+.bk-leaf.flipped{transform:rotateY(-180deg)}
+.bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffaf3;overflow:hidden}
+.bk-face canvas{display:block;width:100%;height:100%}
+.bk-face.back{transform:rotateY(180deg)}
+.bk-face.front{border-radius:0 3px 3px 0}.bk-face.back{border-radius:3px 0 0 3px}
+.bk-face.front::after,.bk-face.back::after{content:"";position:absolute;inset:0;pointer-events:none}
+.bk-face.front::after{background:linear-gradient(90deg,rgba(54,10,9,.28) 0,rgba(54,10,9,.08) 4%,rgba(0,0,0,0) 12%,rgba(255,255,255,0) 92%,rgba(255,255,255,.12) 100%)}
+.bk-face.back::after{background:linear-gradient(270deg,rgba(54,10,9,.28) 0,rgba(54,10,9,.08) 4%,rgba(0,0,0,0) 12%)}
+.bk-face .shade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.bk-leaf.turning .front .shade{opacity:1;background:linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(54,10,9,.32))}
+.bk-leaf.turning .back .shade{opacity:1;background:linear-gradient(270deg,rgba(0,0,0,0) 30%,rgba(54,10,9,.32))}
+.bk-leaf.cover .front{border-radius:2px 8px 8px 2px;box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.5)}
+.bk-edge{position:absolute;top:2px;bottom:2px;border-radius:0 4px 4px 0;background:repeating-linear-gradient(90deg,#efe2cf 0 1px,#d8c6ad 1px 2px);transition:width .9s ease,left .9s ease}
+.bk-edge.left{border-radius:4px 0 0 4px}
+.bk-loading{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 1.4rem 'Playfair Display',serif;color:#efdfc6}
+.bk-hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:400 .62rem 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,223,198,.55);pointer-events:none}
+.bk-controls{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 16px 6px}
+.bk-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(239,223,198,.45);background:transparent;color:#f6ecdc;font-size:18px;cursor:pointer}
+.bk-btn:hover:not(:disabled){background:#e49783;border-color:#e49783;color:#360a09}.bk-btn:disabled{opacity:.3;cursor:default}
+.bk-count{min-width:150px;text-align:center;font:400 .72rem 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#efdfc6}
+.book-fallback{position:relative;font-size:11px;text-align:center;padding:4px 16px 16px;color:rgba(239,223,198,.7)}.book-fallback a{text-decoration:underline;color:#e49783}
+#bookPdfFallback{width:min(900px,94vw);height:100%;border:0;background:#fff}
+@media(prefers-reduced-motion:reduce){.bk-book,.bk-leaf,.bk-edge{transition:none}}
 
 /* Simulation PDF viewer */
 .simulation-open{margin-top:10px;border:1px solid var(--wine);background:var(--wine);color:var(--paper);padding:10px 13px;font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}
@@ -366,7 +376,7 @@ h2{color:#5a1716}
 .footer{background:#360a09 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 1200 800' aria-hidden='true'%3E%3Cdefs%3E %3Cpattern id='rib24' width='4' height='4.4' patternUnits='userSpaceOnUse'%3E%3Crect width='4' height='2' fill='%23000' opacity='.42'/%3E%3Crect y='2.4' width='4' height='.8' fill='%23fff' opacity='.09'/%3E%3C/pattern%3E %3Cfilter id='cm24' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .02' numOctaves='3' seed='24'/%3E %3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .1 0 0 0 0 .09 0 0 0 1.4 -.55'/%3E%3CfeComposite in2='SourceGraphic' operator='in'/%3E%3C/filter%3E%3C/defs%3E %3Crect width='1200' height='800' fill='%23360a09'/%3E%3Crect width='1200' height='800' fill='%23fff' filter='url(%23cm24)' opacity='.5'/%3E %3Crect width='1200' height='800' fill='url(%23rib24)'/%3E%3C/svg%3E") center/cover no-repeat;--wave-bg:#360a09}
 .footer a{color:#e2c49b}
 .document-toolbar{background:#5a1716}
-.book-shell{background:#efdfc6}
+
 
 /* accents from the A0 poster: coral, blush, pink, peach and dusty rose */
 :root{--p-coral:#e49783;--p-blush:#fdeae4;--p-pink:#f8ccc2;--p-peach:#ebac9c;--p-dusty:#af6f64;--p-mauve:#d2aaa4}
@@ -711,25 +721,22 @@ h2{color:#5a1716}
 </main>
 
 <div class="book-modal" id="whitePaperModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle" aria-hidden="true">
-  <div class="book-shell">
-    <div class="book-toolbar">
-      <div><div class="book-title" id="bookTitle">The Right to Ignore</div><div class="book-subtitle">Human behaviour & strategies · White paper</div></div>
-      <button class="book-close" id="closeWhitePaper" aria-label="Close white paper reader">×</button>
-    </div>
-    <div class="book-stage">
-      <div class="book-loading" id="bookLoading">Preparing your book…</div><iframe id="bookPdfFallback" title="The Right to Ignore white paper" class="document-frame" style="display:none;min-height:60vh"></iframe>
-      <div class="book-spread" id="bookSpread" hidden>
-        <div class="book-page" id="bookPageLeft"><canvas id="bookCanvasLeft" aria-label="White paper page"></canvas><span class="book-page-number" id="bookPageNumberLeft"></span></div>
-        <div class="book-page" id="bookPageRight"><canvas id="bookCanvasRight" aria-label="White paper page"></canvas><span class="book-page-number" id="bookPageNumberRight"></span></div>
-      </div>
-    </div>
-    <div class="book-controls">
-      <button class="book-control" id="bookPrev" disabled>← Previous</button>
-      <span class="book-page-count" id="bookPageCount">Page — of 20</span>
-      <button class="book-control" id="bookNext">Next →</button>
-    </div>
-    <div class="book-fallback">Prefer the original file? <a href="WHITE-PAPER-THE-RIGHT-TO-IGNORE.pdf" download="white-paper.pdf">Download the original PDF</a> · <a href="WHITE-PAPER-THE-RIGHT-TO-IGNORE.pdf" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></div>
+  <div class="bk-top">
+    <div><div class="bk-title" id="bookTitle">The Right to Ignore</div><div class="bk-sub">Human behaviour &amp; strategies · White paper</div></div>
+    <button class="bk-close" id="closeWhitePaper" aria-label="Close white paper reader">×</button>
   </div>
+  <div class="bk-stage" id="bookStage">
+    <div class="bk-loading" id="bookLoading">Opening the book…</div>
+    <iframe id="bookPdfFallback" title="The Right to Ignore white paper" style="display:none"></iframe>
+    <div class="bk-book" id="bookBook" hidden></div>
+    <p class="bk-hint" id="bookHint">Click a page, swipe, or use ← → to turn</p>
+  </div>
+  <div class="bk-controls">
+    <button class="bk-btn" id="bookPrev" aria-label="Previous page" disabled>←</button>
+    <span class="bk-count" id="bookPageCount" aria-live="polite">Cover</span>
+    <button class="bk-btn" id="bookNext" aria-label="Next page">→</button>
+  </div>
+  <div class="book-fallback">Prefer the original file? <a href="WHITE-PAPER-THE-RIGHT-TO-IGNORE.pdf" download="white-paper.pdf">Download the PDF</a> · <a href="WHITE-PAPER-THE-RIGHT-TO-IGNORE.pdf" target="_blank" rel="noopener noreferrer">Open in a new tab</a></div>
 </div>
 
 
@@ -768,76 +775,100 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (()=>{
-  const modal=document.getElementById('whitePaperModal');
-  const openBtn=document.getElementById('openWhitePaper');
-  const closeBtn=document.getElementById('closeWhitePaper');
-  const spread=document.getElementById('bookSpread');
-  const loading=document.getElementById('bookLoading');
-  const prev=document.getElementById('bookPrev');
-  const next=document.getElementById('bookNext');
-  const count=document.getElementById('bookPageCount');
-  const pdfUrl='WHITE-PAPER-THE-RIGHT-TO-IGNORE.pdf';
-  const pdfFallback=document.getElementById('bookPdfFallback');
-  let pdfDoc=null, currentPage=1, rendering=false, queuedPage=null, lastFocus=null;
-  const isMobile=()=>window.matchMedia('(max-width: 650px)').matches;
-  const leftCanvas=document.getElementById('bookCanvasLeft');
-  const rightCanvas=document.getElementById('bookCanvasRight');
-  async function renderPage(pageNum, canvas){
-    const page=await pdfDoc.getPage(pageNum);
-    const base=page.getViewport({scale:1});
-    const mobile=isMobile();
-    const maxWidth=mobile?Math.min(window.innerWidth-44,520):Math.min(440,(document.querySelector('.book-stage').clientWidth-50)/2);
-    const maxHeight=mobile?window.innerHeight*.69:window.innerHeight*.62;
-    const scale=Math.min(maxWidth/base.width,maxHeight/base.height,1.6);
-    const viewport=page.getViewport({scale:scale*(window.devicePixelRatio||1)});
-    const ctx=canvas.getContext('2d',{alpha:false});
-    canvas.width=Math.floor(viewport.width);canvas.height=Math.floor(viewport.height);
-    canvas.style.width=Math.floor(viewport.width/(window.devicePixelRatio||1))+'px';
-    canvas.style.height=Math.floor(viewport.height/(window.devicePixelRatio||1))+'px';
-    await page.render({canvasContext:ctx,viewport}).promise;
+  const modal=document.getElementById('whitePaperModal'),openBtn=document.getElementById('openWhitePaper'),closeBtn=document.getElementById('closeWhitePaper');
+  const stage=document.getElementById('bookStage'),book=document.getElementById('bookBook'),loading=document.getElementById('bookLoading');
+  const prev=document.getElementById('bookPrev'),next=document.getElementById('bookNext'),count=document.getElementById('bookPageCount');
+  const fallback=document.getElementById('bookPdfFallback'),hint=document.getElementById('bookHint');
+  const pdfUrl='WHITE-PAPER-THE-RIGHT-TO-IGNORE.pdf',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pdf=null,N=0,ratio=595.5/842.25,single=false,leaves=[],cur=0,pw=0,ph=0,lastFocus=null,rendered={},edges=[];
+
+  // pages on each leaf: a book has the cover alone on the right, then spreads (2,3), (4,5)…
+  function layout(){
+    single=stage.clientWidth<720;
+    const sw=stage.clientWidth*(single?.86:.92),sh=stage.clientHeight-64;
+    ph=Math.min(sh,(single?sw:sw/2)/ratio);pw=Math.round(ph*ratio);ph=Math.round(ph);
+    book.style.width=(single?pw:pw*2)+'px';book.style.height=ph+'px';
+    book.innerHTML='';leaves=[];edges=[];rendered={};
+    if(!single){edges=[mkEdge('left'),mkEdge('right')];}
+    const per=single?1:2,n=Math.ceil(N/per);
+    for(let k=0;k<n;k++){
+      const leaf=document.createElement('div');leaf.className='bk-leaf'+(k===0?' cover':'');
+      leaf.style.left=(single?0:pw)+'px';leaf.style.width=pw+'px';
+      const fp=k*per+1,bp=single?null:(k*per+2<=N?k*per+2:null);
+      leaf.appendChild(face('front',fp));leaf.appendChild(face('back',bp));
+      book.appendChild(leaf);leaves.push(leaf);
+    }
+    cur=Math.min(cur,leaves.length);
+    leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);if(single&&i<cur)l.style.opacity=0});
+    stack(false);update();renderAround();
   }
-  async function showSpread(animate=''){
-    if(!pdfDoc||rendering)return;
-    rendering=true;
-    spread.classList.remove('turning-next','turning-prev');
-    if(animate){spread.classList.add(animate);await new Promise(r=>setTimeout(r,140));}
-    try{
-      const mobile=isMobile();
-      const leftNum=currentPage;
-      const rightNum=mobile?null:currentPage+1;
-      await renderPage(leftNum,leftCanvas);
-      document.getElementById('bookPageNumberLeft').textContent=String(leftNum).padStart(2,'0');
-      const rightPage=document.getElementById('bookPageRight');
-      if(rightNum&&rightNum<=pdfDoc.numPages){
-        rightPage.style.display='block';rightPage.classList.remove('blank');
-        await renderPage(rightNum,rightCanvas);
-        document.getElementById('bookPageNumberRight').textContent=String(rightNum).padStart(2,'0');
-      }else if(!mobile){
-        rightPage.style.display='block';rightPage.classList.add('blank');
-        const ctx=rightCanvas.getContext('2d');rightCanvas.width=1;rightCanvas.height=1;rightCanvas.style.width='100%';rightCanvas.style.height='auto';
-        document.getElementById('bookPageNumberRight').textContent='';
-      }else{rightPage.style.display='none';}
-      count.textContent=mobile?`Page ${leftNum} of ${pdfDoc.numPages}`:`Pages ${leftNum}${rightNum&&rightNum<=pdfDoc.numPages?'–'+rightNum:''} of ${pdfDoc.numPages}`;
-      prev.disabled=currentPage===1;
-      next.disabled=currentPage+(mobile?1:2)>pdfDoc.numPages;
-    }catch(err){loading.hidden=false;loading.textContent='The book could not be rendered. Use the PDF link below to open the original document.';console.error(err);}
-    spread.classList.remove('turning-next','turning-prev');rendering=false;
-    if(queuedPage!==null){const q=queuedPage;queuedPage=null;currentPage=q;showSpread();}
+  function mkEdge(side){const e=document.createElement('div');e.className='bk-edge '+side;book.appendChild(e);return e}
+  function face(kind,p){
+    const f=document.createElement('div');f.className='bk-face '+kind;
+    if(p){const c=document.createElement('canvas');c.dataset.page=p;c.setAttribute('aria-label','Page '+p);f.appendChild(c)}
+    const sh=document.createElement('div');sh.className='shade';f.appendChild(sh);return f;
   }
-  async function loadBook(){
-    if(pdfDoc)return;
-    if(!window.pdfjsLib){loading.hidden=true;spread.hidden=true;pdfFallback.style.display='block';pdfFallback.src=pdfUrl;return;}
+  function stack(){
+    leaves.forEach((l,i)=>{l.style.zIndex=i<cur?i+1:leaves.length*2-i});
+    let x=0;
+    if(!single){if(cur===0)x=-pw/2;else if(cur>=leaves.length&&!(N%2))x=pw/2;}
+    book.style.transform=`translateX(${x}px)`;
+    book.classList.toggle('closed',!single&&cur===0);book.classList.toggle('end',!single&&cur>=leaves.length&&!(N%2));book.classList.toggle('single',single);
+    if(edges.length){
+      const t=n=>Math.min(10,n*.8),l=cur,r=leaves.length-cur;
+      edges[0].style.width=t(l)+'px';edges[0].style.left=-t(l)+'px';edges[0].style.display=l>1?'block':'none';
+      edges[1].style.width=t(r)+'px';edges[1].style.left=pw*2+'px';edges[1].style.display=r>1?'block':'none';
+    }
+  }
+  function update(){
+    prev.disabled=cur===0;next.disabled=cur>=leaves.length;
+    if(single){count.textContent=`Page ${Math.min(cur+1,N)} of ${N}`;return}
+    if(cur===0)count.textContent='Cover';
+    else{const l=cur*2,r=cur*2+1;count.textContent=r<=N?`Pages ${l}–${r} of ${N}`:`Page ${l} of ${N}`;}
+  }
+  function turn(dir){
+    if(dir>0&&cur<leaves.length){const l=leaves[cur];l.style.zIndex=leaves.length*3;l.classList.add('turning','flipped');
+      if(single){l.style.transition='transform .95s cubic-bezier(.45,.05,.2,1),opacity .5s .45s';l.style.opacity=0}
+      cur++;}
+    else if(dir<0&&cur>0){cur--;const l=leaves[cur];l.style.zIndex=leaves.length*3;l.classList.add('turning');l.classList.remove('flipped');
+      if(single){l.style.transition='transform .95s cubic-bezier(.45,.05,.2,1),opacity .3s';l.style.opacity=1}}
+    else return;
+    const t=leaves[dir>0?cur-1:cur];setTimeout(()=>{t.classList.remove('turning');stack()},reduce?0:950);
+    if(!single)book.style.transform='';stack();update();renderAround();
+    hint.style.opacity=0;
+  }
+  async function renderPage(c){
+    const p=+c.dataset.page;if(rendered[p+'_'+pw])return;rendered[p+'_'+pw]=1;
+    const page=await pdf.getPage(p),dpr=Math.min(window.devicePixelRatio||1,2),v1=page.getViewport({scale:1});
+    const vp=page.getViewport({scale:pw*dpr/v1.width});c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+    await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise;
+  }
+  function renderAround(){
+    const cs=[...book.querySelectorAll('canvas')];
+    const near=cs.filter(c=>Math.abs(+c.dataset.page-(single?cur+1:cur*2))<=4),rest=cs.filter(c=>!near.includes(c));
+    (async()=>{for(const c of near)await renderPage(c);for(const c of rest)await renderPage(c)})().catch(e=>console.error(e));
+  }
+  async function load(){
+    if(pdf){layout();return}
+    if(!window.pdfjsLib){loading.hidden=true;book.hidden=true;hint.hidden=true;fallback.style.display='block';fallback.src=pdfUrl;return}
     pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    try{pdfDoc=await pdfjsLib.getDocument(pdfUrl).promise;pdfFallback.style.display='none';loading.hidden=true;spread.hidden=false;currentPage=1;await showSpread();}
-    catch(err){loading.hidden=true;spread.hidden=true;pdfFallback.style.display='block';pdfFallback.src=pdfUrl;console.error(err);}
+    try{
+      pdf=await pdfjsLib.getDocument(pdfUrl).promise;N=pdf.numPages;
+      const v=(await pdf.getPage(1)).getViewport({scale:1});ratio=v.width/v.height;
+      cur=0;loading.hidden=true;book.hidden=false;layout();
+      await renderPage(book.querySelector('canvas[data-page="1"]'));
+      if(!reduce)setTimeout(()=>{if(cur===0&&modal.classList.contains('open'))turn(1)},700);
+    }catch(e){console.error(e);loading.hidden=true;book.hidden=true;fallback.style.display='block';fallback.src=pdfUrl}
   }
-  function openBook(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeBtn.focus();loadBook();}
-  function closeBook(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
-  function turn(direction){if(!pdfDoc||rendering)return;const step=isMobile()?1:2;const target=currentPage+direction*step;if(target<1||target>pdfDoc.numPages)return;currentPage=target;showSpread(direction>0?'turning-next':'turning-prev');}
-  openBtn.addEventListener('click',openBook);if(location.hash==='#whitepaper-book')openBook();closeBtn.addEventListener('click',closeBook);prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
-  modal.addEventListener('click',e=>{if(e.target===modal)closeBook();});
-  document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeBook();if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);});
-  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(modal.classList.contains('open')&&pdfDoc)showSpread();},180);});
+  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeBtn.focus();requestAnimationFrame(load)}
+  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  openBtn.addEventListener('click',open);if(location.hash==='#whitepaper-book')open();
+  closeBtn.addEventListener('click',close);prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
+  book.addEventListener('click',e=>{const r=book.getBoundingClientRect();turn(single?(e.clientX-r.left<r.width*.3?-1:1):(e.clientX<r.left+r.width/2?-1:1))});
+  let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)turn(dx<0?1:-1);sx=null});
+  document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(pdf&&modal.classList.contains('open'))layout()},200)});
 })();
 </script>
 
