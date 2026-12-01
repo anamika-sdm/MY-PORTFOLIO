@@ -7,7 +7,7 @@
 <title>About — Anamika</title>
 <script>try{if(sessionStorage.getItem('envelope')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('unfolding')}sessionStorage.removeItem('envelope')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f4efe6;--paper2:#ebe3d5;--ink:#2a2622;--soft:#5d554d;--muted:#8a7b6c;--line:#d8cdbd;--accent:#b9581f;
@@ -205,6 +205,76 @@ html.unfolding body{animation:unfold 1.6s cubic-bezier(.22,.7,.18,1) both;transf
 html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:linear-gradient(transparent calc(33.3% - 1px),rgba(90,70,50,.18) 33.3%,transparent calc(33.3% + 14px)),linear-gradient(transparent calc(66.6% - 1px),rgba(90,70,50,.14) 66.6%,transparent calc(66.6% + 14px));animation:crease 2.2s ease both}
 @keyframes crease{0%,40%{opacity:1}100%{opacity:0}}
 
+
+/* II. The Insides: a closed book on the page */
+.from{display:block;font:italic 400 .95em 'Cormorant Garamond',serif;color:var(--muted);margin-top:6px}
+.poem small.from{font-size:1.05rem}
+.chapter .from{margin-top:10px;font-size:1.05rem}
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.ins-title{font-size:clamp(34px,5vw,58px);letter-spacing:.02em;line-height:1.05;margin:0 0 26px}
+.ins-title em{color:var(--accent)}
+.ins-copy{max-width:44ch;margin:0 0 16px}
+.ins-copy em{font-family:'Cormorant Garamond',serif;font-size:1.2em}
+#openInsides{margin-top:14px;border:0;cursor:pointer}
+.closed-book{position:relative;justify-self:center;width:min(300px,70vw);aspect-ratio:419/595;border:0;padding:0;background:none;cursor:pointer;perspective:1600px}
+.cb-pages{position:absolute;inset:4px -10px 4px 6px;border-radius:2px 6px 6px 2px;background:repeating-linear-gradient(90deg,#efe2cf 0 1px,#d8c6ad 1px 2px);box-shadow:0 30px 50px rgba(42,38,34,.28)}
+.cb-cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12% 10%;text-align:left;border-radius:2px 8px 8px 2px;background:#2a2622;color:#f4efe6;transform-origin:left center;transition:transform .8s cubic-bezier(.45,.05,.2,1);box-shadow:inset 8px 0 14px -8px rgba(0,0,0,.6)}
+.closed-book:hover .cb-cover,.closed-book:focus-visible .cb-cover{transform:rotateY(-26deg)}
+.cv-top{font:400 .58rem 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.cv-title{font:400 clamp(2.4rem,5vw,3.4rem)/.95 'Cormorant Garamond',serif}
+.cv-title span{font-style:italic;color:#e8a47c}
+.cv-sub{font:400 .62rem/1.7 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+
+/* the reader */
+.ins-modal{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 45%,#3a332d 0%,#221d1a 65%,#161210 100%);color:#efe6d8}
+.ins-modal.open{display:flex}
+.ins-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,3vw,32px)}
+.ins-mtitle{font:italic 400 clamp(22px,2.4vw,30px) 'Cormorant Garamond',serif}
+.ins-msub{font:400 .64rem 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#e8a47c;margin-top:4px}
+.ins-close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(239,230,216,.4);background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+.ins-close:hover,.ins-btn:hover:not(:disabled){background:#e8a47c;border-color:#e8a47c;color:#221d1a}
+.ins-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;perspective:2600px;touch-action:pan-y}
+.ins-book{position:relative;transition:transform .9s cubic-bezier(.45,.05,.2,1);transform-style:preserve-3d}
+.ins-leaf{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+.ins-leaf.flipped{transform:rotateY(-180deg)}
+.ins-face{container-type:size;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#f6efe3}
+.ins-face.back{transform:rotateY(180deg)}
+.ins-face.front::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(42,38,34,.22) 0,rgba(42,38,34,.06) 4%,transparent 12%)}
+.ins-face.back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(42,38,34,.22) 0,rgba(42,38,34,.06) 4%,transparent 12%)}
+.ins-leaf.turning .ins-face::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent 30%,rgba(42,38,34,.25))}
+.ins-hint{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:400 .6rem 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,230,216,.5);pointer-events:none}
+.ins-controls{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 16px 20px}
+.ins-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(239,230,216,.45);background:none;color:inherit;font-size:18px;cursor:pointer}.ins-btn:disabled{opacity:.3;cursor:default}
+.ins-count{min-width:140px;text-align:center;font:400 .7rem 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+
+/* a page: everything is sized to the page, so it reads the same at any size */
+.pg{position:absolute;inset:0;padding:9cqh 7.5cqw 8cqh 8.5cqw;color:#2a2622;background:#f6efe3;font-family:'Cormorant Garamond',serif}
+.pg p{max-width:none}
+.pg.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pg .verse{margin:0;font-size:2.6cqh;line-height:1.42}
+.pg .verse span{display:block;padding-left:1.4em;text-indent:-1.4em}
+.pg-run{margin:0 0 3.5cqh;font:400 1.5cqh 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#8a7b6c}
+.pg-kicker{margin:0 0 5cqh;font:400 1.6cqh 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#b9581f}
+.pg .prose{font-size:3cqh;line-height:1.55;margin:0 0 3cqh}
+.pg .epi{font-style:italic;font-size:4.1cqh;line-height:1.4;margin:0}
+.pg .from{font-size:2.4cqh;margin-top:3cqh}
+.title-pg .roman{font:400 2cqh 'DM Mono',monospace;letter-spacing:.3em;color:#b9581f;margin:0}
+.title-pg h3{font:400 7.5cqh/1.05 'Cormorant Garamond',serif;margin:3cqh 0}
+.title-pg .first{font-style:italic;font-size:3cqh;color:#5d554d;margin:0;max-width:30ch}
+.pg-leaf{width:24cqw;height:auto;color:#b9581f;margin-top:6cqh}
+.toc{list-style:none;padding:0;margin:4cqh 0 0;font-size:3.2cqh}
+.toc li{display:flex;align-items:baseline;gap:2cqw;padding:1.6cqh 0}
+.toc li span:first-child{width:8cqw;font:400 1.8cqh 'DM Mono',monospace;color:#b9581f}
+.toc i{flex:1;border-bottom:1px dotted #a89a8a}
+.toc b{font-weight:400;font-size:2.4cqh;color:#8a7b6c}
+.folio{position:absolute;bottom:4.5cqh;left:0;right:0;text-align:center;font:400 1.5cqh 'DM Mono',monospace;color:#a89a8a}
+.pg.cover,.pg.back{background:#2a2622;color:#f4efe6;display:flex;flex-direction:column;justify-content:space-between;padding:12cqh 10cqw}
+.pg.cover .cv-top{font-size:1.5cqh}.pg.cover .cv-title{font-size:13cqh}.pg.cover .cv-sub{font-size:1.7cqh}
+.pg.cover .cv-foot,.pg.back .cv-foot{font:400 1.5cqh 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#e8a47c}
+.pg.back{justify-content:center;gap:6cqh;text-align:center}.pg.back .epi{color:#f4efe6}
+@media(max-width:760px){.ins-grid{grid-template-columns:1fr;gap:50px}}
+@media(prefers-reduced-motion:reduce){.ins-book,.ins-leaf,.cb-cover{transition:none}}
+
 @media(max-width:760px){
   body{font-size:15px}
   .topbar{padding:16px 5%}
@@ -264,10 +334,10 @@ html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none
       <div class="hero-mark draw" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M50 7C43 25 63 29 49 43S39 62 52 73 56 86 49 94"/><path d="M50 40L31 29M50 55L70 42M50 69L30 76"/><circle cx="75" cy="19" r="3"/></svg></div>
       <div class="kicker">A small introduction / a work in progress</div>
       <h1>About</h1>
-      <p class="hero-sub">A designer by training.<br>A question-collector by habit.<br><em>Still learning what to make of it all.</em></p>
+      <p class="hero-sub">Nor one thing can hold me down,<br>neither one experience can define me.<br><em>— from Shape Shifter</em></p>
       <div class="columns reveal">
-        <p>I have a habit of looking twice. At the way people behave when nobody tells them what to do. At the little decisions that make a brand feel like itself. At the gap between what something promises and what it actually gives.</p>
-        <p>Somewhere between <em>visual communication</em> and <em>strategic design</em>, I found a question I keep returning to: what if the interesting part is not what we see, but what made it that way?</p>
+        <p>I see myself as someone who observes, questions, analyses and looks for connections between seemingly unrelated things. I approach problems through human behaviour, systems, experiences and underlying structures, and I value human-centred thinking over solutions that only look good on paper.</p>
+        <p>My understanding of design has evolved from creating visual outputs to understanding and shaping <em>systems, services, experiences</em> and <em>relationships</em>. And writing poetry has become one of my most honest ways of seeing myself.</p>
       </div>
 
       <figure class="stamp-scene reveal">
@@ -306,74 +376,90 @@ html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none
 
   <section class="section wrap" id="wonder">
     <div class="label reveal">I. / The things I wonder about</div>
-    <h2 class="center-title reveal">The obvious is a good place to <em>start.</em><br>Not always a good place to stop.</h2>
-    <p class="center-intro reveal">A few thoughts from the margins of my notebook.</p>
+    <h2 class="center-title reveal">The closer I look at anyone,<br>the less they fit <em>into simple categories.</em></h2>
+    <p class="center-intro reveal">I prefer understanding the reasons behind things to accepting ready-made answers.</p>
     <div class="poem-grid">
       <article class="poem reveal">
         <div class="sketch draw"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M60 103C58 81 63 61 60 41 58 28 62 17 60 10"/><path d="M60 37L43 24 48 39 60 48M60 55L79 38 72 57 61 65M60 72L40 61 46 77 60 84M60 87L77 75 70 91"/><circle cx="60" cy="5" r="2"/></svg></div>
         <div class="number">NOTE 01 — OBSERVE</div>
-        <h3>Small things, long shadows.</h3>
-        <p>A queue that bends without instruction.<br>A room that makes everyone whisper.<br>A brand recognised before its name is read.<br><br>I collect these small <em>hows</em> and <em>whys</em> — little clues to the systems we move through without noticing.</p>
+        <h3>Look closer.</h3>
+        <p>The more closer I look at someone,<br>My vision &amp; perception falls in that grey area.<br><small class="from">— from Shades of Grey</small><br><br>Understanding different perspectives without assuming that everyone experiences things the same way.</p>
       </article>
       <article class="poem reveal">
         <div class="sketch draw"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 82C30 80 34 60 52 62 68 64 66 80 84 76 98 73 100 60 110 58"/><circle cx="72" cy="38" r="6"/></svg></div>
         <div class="number">NOTE 02 — QUESTION</div>
-        <h3>There is usually another why.</h3>
-        <p>Who decided this was the way?<br>Who does it work for?<br>What have we mistaken for normal?<br><br>I trust a useful question more than a quick answer. Certainty is tidy; reality, rather inconveniently, is not.</p>
+        <h3>Question the given.</h3>
+        <p>I can only comprehend to the extent<br>Of my understanding &amp; clarity<br>And that doesn’t make my interpretation<br>The absolute either.<br><small class="from">— from Morality</small><br><br>I would rather question the rules, and understand the circumstances behind someone’s choices, than label them.</p>
       </article>
     </div>
   </section>
 
   <section class="section wrap" style="padding-top:40px">
     <div class="scattered">
-      <div class="large-quote reveal">“Perhaps design begins where the first explanation ends.”
+      <div class="large-quote reveal">“Impact doesn’t always have to be massive; even improving one person’s experience can be worthwhile.”
         <svg class="draw" viewBox="0 0 150 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 60H104C104 84 92 98 72 98S40 84 40 60Z"/><path d="M104 66C116 64 120 72 116 80S104 86 100 84"/><path d="M30 100H112"/><path d="M62 50C56 42 68 36 62 26M76 50C70 42 82 36 76 26"/></svg>
       </div>
       <div class="book-copy reveal">
         <div class="sketch draw" style="width:80px;height:80px"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8L66 40 50 92 34 40Z"/><path d="M50 40V60"/><circle cx="50" cy="64" r="4"/><path d="M38 44H62"/></svg></div>
         <p>I studied Fashion Communication at NIFT Delhi, where I began thinking about how stories take shape through images, words and identity. Working with a brand brought those questions into practice: how do all the little pieces come together to feel like one recognisable voice?</p>
         <p>At NID Gandhinagar, my questions have widened. I am exploring human behaviour, services and systems — the things that shape an experience long before anyone calls it design.</p>
-        <p>Different scales, perhaps. The same instinct: look closer, question the given, try another way.</p>
+        <p>I don’t want work to be just a means of earning money; I want it to be one of the ways I think, learn and express who I am.</p>
       </div>
     </div>
     <div class="folio">— 6 —</div>
   </section>
 
+  <section class="section wrap insides" id="insides">
+    <div class="label reveal">II. / The Insides</div>
+    <div class="ins-grid">
+      <div class="reveal">
+        <h2 class="ins-title">Poems &amp; <em>reflections.</em></h2>
+        <p class="ins-copy">I write poems. In <em>The Insides</em>, I set them beside my answers on work, life and leadership. The answers are what I could say clearly; the poems are what sat underneath them.</p>
+        <p class="ins-copy">Here are five of them: The Unknown Path, Dream, Shades of Grey, Morality and Shape Shifter.</p>
+        <button class="pill" type="button" id="openInsides">Open the book</button>
+      </div>
+      <button class="closed-book reveal" type="button" id="openInsidesBook" aria-label="Open The Insides, a book of poems by Anamika">
+        <span class="cb-pages" aria-hidden="true"></span>
+        <span class="cb-cover"><span class="cv-top">no. 01 — what sits underneath</span><span class="cv-title">The<br><span>Insides</span></span><span class="cv-sub">poems &amp; reflections<br>written by Anamika</span></span>
+      </button>
+    </div>
+  </section>
+
   <section class="interlude" id="habits">
     <div class="wrap">
-      <div class="interlude-head reveal"><div class="kicker">II. / A field guide to my head</div><h2>Three recurring habits.</h2><p>Not quite a method. More like the route my mind takes when left to wander.</p></div>
+      <div class="interlude-head reveal"><div class="kicker">III. / A field guide to my head</div><h2>Three things I am learning.</h2><p>Leadership also involves managing myself, understanding people and creating an environment where others can contribute.</p></div>
       <div class="three-notes">
         <article class="note reveal">
           <div class="sketch draw"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="42" cy="42" r="20"/><path d="M57 57L78 78"/><circle cx="42" cy="42" r="8"/><path d="M42 12V20M12 42H20M64 21L59 27"/></svg></div>
-          <h3>i. Notice</h3>
-          <p>The detail that doesn't quite belong. The pause before an answer. The unofficial way people use a space. Sometimes the footnote is the story.</p>
+          <h3>i. Listen</h3>
+          <p>A good leader should be able to listen, question, communicate and make decisions without assuming that they always have the right answer.</p>
         </article>
         <article class="note reveal">
           <div class="sketch draw"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92V20"/><path d="M50 30L32 46M50 30L68 46M50 46L28 64M50 46L72 64M50 62L30 80M50 62L70 80"/></svg></div>
-          <h3>ii. Unpick</h3>
-          <p>Pull at the thread. Test the assumption. Ask the awkward question gently — or not so gently, depending on the assumption.</p>
+          <h3>ii. Shift shape</h3>
+          <p>I have always changed shape to fit in; I want to do it consciously, because the situation needs it.</p>
         </article>
         <article class="note reveal">
           <div class="sketch draw"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 69C26 38 38 81 51 48S76 34 86 18"/><path d="M72 18H86V32"/><circle cx="19" cy="74" r="4"/></svg></div>
-          <h3>iii. Try</h3>
-          <p>Make a version. Follow the strange idea for a while. Let the first attempt be a question, not a verdict. See what happens.</p>
+          <h3>iii. Choose</h3>
+          <p>Overthinking often keeps me standing at the turn of the road for too long; I want to choose and keep walking.</p>
         </article>
       </div>
     </div>
   </section>
 
   <section class="section after-wave" id="chapters"><div class="wrap">
-    <div class="journey-head reveal"><div class="kicker">III. / So far, so good</div><h2>A few chapters.<br><em>Many drafts.</em></h2><p>The short version of how I arrived here — with plenty left unwritten.</p></div>
+    <div class="journey-head reveal"><div class="kicker">IV. / So far, so good</div><h2>A few chapters.<br><em>Many drafts.</em></h2><p>Identity can remain fluid. I can discover myself through choices, experiences and changing perspectives.</p></div>
     <div class="chapters">
       <article class="chapter reveal"><div class="n">i.<small>2020 – 2024</small></div><div><h3>NIFT New Delhi</h3><div class="sub">B.Des · Fashion Communication</div><p>Learning how images, language and identity can tell a story — and how the same story changes depending on how it is told.</p></div></article>
       <article class="chapter quiet reveal"><div class="n">ii.<small>2022 – 2025</small></div><div><h3>Along the way</h3><div class="sub">Internships · freelance</div><p>Graphic design, photography and art direction across five internships, and a year shaping a young apparel brand, Etihasik, as a freelance visual designer.</p></div></article>
       <article class="chapter reveal"><div class="n">iii.<small>2025 – 2028</small></div><div><h3>NID Gandhinagar</h3><div class="sub">M.Des · Strategic Design Management</div><p>Learning to look beyond the artefact: at behaviour, services, business realities and the systems that quietly shape everyday experience.</p></div></article>
-      <article class="chapter blank reveal"><div class="n">iv.</div><div><h3><em>Unwritten.</em></h3><div class="sub">To be continued</div></div></article>
+      <article class="chapter blank reveal"><div class="n">iv.</div><div><h3><em>Unwritten.</em></h3><div class="sub">To be continued</div><p class="from">Steering through fog, in search of a ray. — from The Unknown Path</p></div></article>
     </div>
   </div></section>
 
   <section class="section wrap" id="margins" style="padding-top:40px">
-    <div class="label reveal">IV. / In the margins</div>
+    <div class="label reveal">V. / In the margins</div>
     <h2 class="center-title reveal">What I carry <em>in my bag.</em></h2>
     <p class="center-intro reveal">Tools, methods and habits of hand, picked up chapter by chapter.</p>
     <div class="margins">
@@ -414,9 +500,9 @@ html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none
           <path d="M58 216C60 208 90 208 92 216Z"/>
         </g>
       </svg>
-      <div class="kicker">V. / A note left in the margin</div>
-      <h2>Still asking.<br><em>Still becoming.</em></h2>
-      <p class="last-copy">I like my pages spacious, my ideas a little unruly, and my answers open to revision. I believe in structure with room to wander, in looking twice, and in the possibility that a better question can change the whole shape of a problem.</p>
+      <div class="kicker">VI. / A note left in the margin</div>
+      <h2>Pause, breathe,<br><em>inhale &amp; depart.</em></h2>
+      <p class="last-copy">I want to remain curious, allow myself to change and take responsibility for the choices I make. I don’t want to spend my entire life preparing to live it. I want to participate in it.</p>
       <p class="last-copy">If you have an interesting problem, an unfinished thought, or a question with no obvious answer — we might have something to talk about.</p>
 
       <div class="card">
@@ -442,6 +528,12 @@ html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none
 
 <footer class="footer"><span>© Anamika / Notes on design &amp; everything</span><span><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="Anamika_CV.pdf" data-cv>CV</a> &nbsp;·&nbsp; <a href="#top">Back to the beginning ↑</a></span></footer>
 
+<div class="ins-modal" id="insModal" role="dialog" aria-modal="true" aria-labelledby="insTitle" aria-hidden="true">
+  <div class="ins-top"><div><div class="ins-mtitle" id="insTitle">The Insides</div><div class="ins-msub">Poems by Anamika · a selection</div></div><button class="ins-close" id="insClose" aria-label="Close the book">×</button></div>
+  <div class="ins-stage" id="insStage"><div class="ins-book" id="insBook"></div><p class="ins-hint" id="insHint">Click a page, swipe, or use ← → to turn</p></div>
+  <div class="ins-controls"><button class="ins-btn" id="insPrev" aria-label="Previous page" disabled>←</button><span class="ins-count" id="insCount" aria-live="polite">Cover</span><button class="ins-btn" id="insNext" aria-label="Next page">→</button></div>
+</div>
+
 <div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
   <div class="cv-sheet">
     <div class="cv-bar"><div><strong id="cvTitle">Curriculum vitae</strong><small>Anamika · one page</small></div><div class="cv-actions"><a href="Anamika_CV.pdf" download>Download</a><a href="Anamika_CV.pdf" target="_blank" rel="noopener">Open in new tab ↗</a><button type="button" id="cvClose" aria-label="Close CV">×</button></div></div>
@@ -456,5 +548,51 @@ const canEmbed=()=>('pdfViewerEnabled' in navigator?navigator.pdfViewerEnabled:t
 function open(e){const a=e.target.closest('[data-cv]');if(!a)return;e.preventDefault();if(!canEmbed()){window.open('Anamika_CV.pdf','_blank','noopener');return}last=a;frame.src='Anamika_CV.pdf#view=FitH';modal.hidden=false;document.body.style.overflow='hidden';close.focus()}
 function shut(){modal.hidden=true;frame.src='about:blank';document.body.style.overflow='';if(last)last.focus()}
 document.addEventListener('click',open);close.addEventListener('click',shut);modal.addEventListener('click',e=>{if(e.target===modal)shut()});document.addEventListener('keydown',e=>{if(!modal.hidden&&e.key==='Escape')shut()})})();</script>
+<script>
+(()=>{
+  const PAGES=[`<div class="pg cover"><div class="cv-top">no. 01 — what sits underneath</div><div class="cv-title">The<br><span>Insides</span></div><div class="cv-sub">poems &amp; reflections<br>written by Anamika</div><div class="cv-foot">A selection · 2026</div></div>`,`<div class="pg center"><p class="epi">Nor one thing can hold me down,<br>neither one experience can define me.</p><p class="from">from Shape Shifter</p></div>`,`<div class="pg"><p class="pg-kicker">How to read this book</p><p class="prose">Every poem in it was written by me.</p><p class="prose">The full book sets my answers on work, life and leadership beside my poems. The answers are what I could say clearly, and the poems are what sat underneath them.</p><p class="prose">Here are five of those poems.</p><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg></div>`,`<div class="pg"><p class="pg-kicker">Contents</p><ol class="toc"><li><span>I</span><span>The Unknown Path</span><i></i><b>6</b></li><li><span>II</span><span>Dream</span><i></i><b>12</b></li><li><span>III</span><span>Shades of Grey</span><i></i><b>16</b></li><li><span>IV</span><span>Morality</span><i></i><b>22</b></li><li><span>V</span><span>Shape Shifter</span><i></i><b>30</b></li></ol><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">4</span></div>`,`<div class="pg center blank-pg"><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">5</span></div>`,`<div class="pg center title-pg"><p class="roman">I</p><h3>The Unknown Path</h3><p class="first">Choices I made came with a price,</p><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">6</span></div>`,`<div class="pg poem-pg"><p class="pg-run">The Unknown Path</p><p class="verse"><span>Choices I made came with a price,</span><span>The price of overthinking my decisions</span><span>There is no manual I can refer to</span><span>Or comparison I can draw</span><span>Against my parallel life on a different road</span><span>Both paths were unknown and imponderable</span><span>At the turn, I could flip the coin,</span><span>Leave it to luck or trust my gut to choose</span><span>But will it be right?</span></p><span class="folio">7</span></div>`,`<div class="pg poem-pg"><p class="pg-run">The Unknown Path, continued</p><p class="verse"><span>The pathway is anyway gonna be a fight</span><span>Will my persistence pay off</span><span>Or am I walking towards a dead end?</span><span>I met many travellers along the way</span><span>They were merely passing by,</span><span>Having their own trajectory to follow</span><span>Am I the only one walking into the unknown?</span></p><span class="folio">8</span></div>`,`<div class="pg poem-pg"><p class="pg-run">The Unknown Path, continued</p><p class="verse"><span>What if I had chosen differently?</span><span>Could my journey be better?</span><span>Would I be happier?</span><span>Could it have been easier?</span><span>Definitely I would meet different travellers</span><span>Shaped by different stories</span><span>Moulded by different experiences</span><span>But would it be better &amp; more peaceful,</span><span>Or am I just grieving it because</span><span>I am struggling now?</span><span>&nbsp;</span><span>If the thread of the matrix slips &amp; I get to see</span><span>The other passage,</span><span>Will it make me happy, jealous, regretful or content?</span><span>What if I am living the other life?</span></p><span class="folio">9</span></div>`,`<div class="pg poem-pg"><p class="pg-run">The Unknown Path, continued</p><p class="verse"><span>What if I saw it &amp; came back</span><span>To choose this path?</span><span>Everything exists at once, so</span><span>The other road was not for me to go,</span><span>Sitting on tree whispered by a crow</span><span>Guided or misled? That’s for me to know.</span><span>&nbsp;</span><span>Leaving behind the thought of the other way</span><span>Steering through fog, in search of a ray.</span></p></div>`,`<div class="pg center blank-pg"><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">11</span></div>`,`<div class="pg center title-pg"><p class="roman">II</p><h3>Dream</h3><p class="first">Cottage house of stone &amp; wood, near a river</p><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">12</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Dream</p><p class="verse"><span>Cottage house of stone &amp; wood, near a river</span><span>Garden filled with lilies, hyacinths &amp; sunflowers</span><span>Stone slabs, kettle boiling, wind chime clinking</span><span>Golden hour shimmering through tinted glass in gallery</span><span>&nbsp;</span><span>Reflections all over my canvas, I rushed towards</span><span>kitchen, poured my tea &amp; sat on porch stairs</span><span>Taking in all the fragrant air with my garden view</span><span>&nbsp;</span><span>Bit of vapour making my breath &amp; palm warm</span><span>&nbsp;</span><span>The cup of comfort with rumbling of rivers in sight</span><span>Honey eyes, Hazel hair, sparkling skin</span><span>Reflecting through sun</span></p><span class="folio">13</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Dream, continued</p><p class="verse"><span>But no one to witness this breathtaking beauty</span><span>It’s all tucked away in neverland</span><span>Far from everyone, a world no one could travel</span><span>Untouched by humans</span><span>&nbsp;</span><span>It’s where I reside, not a damsel</span><span>Nor isolated, Just unreachable</span><span>At peace with everything I am &amp; everything I have.</span></p><span class="folio">14</span></div>`,`<div class="pg center blank-pg"><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">15</span></div>`,`<div class="pg center title-pg"><p class="roman">III</p><h3>Shades of Grey</h3><p class="first">As a child I was taught, either it’s good or bad.</p><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">16</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Shades of Grey</p><p class="verse"><span>As a child I was taught, either it’s good or bad.</span><span>Heroes or Villains, Fairy or Witch, Alliance or</span><span>enemy.</span><span>&nbsp;</span><span>But what about the in-betweens</span><span>The grey area, the transition zone between</span><span>Black &amp; white.</span><span>&nbsp;</span><span>The more closer I look at someone,</span><span>My vision &amp; perception falls in that grey area.</span><span>&nbsp;</span><span>The safety box we create &amp; claim our place as good</span><span>Is just a facade.</span></p><span class="folio">17</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Shades of Grey, continued</p><p class="verse"><span>A lie that we dance on for others &amp; remind ourselves.</span><span>And when conscience demands an answer at</span><span>our weakest moments</span><span>&nbsp;</span><span>The white box is there for us to fall.</span><span>Doesn’t matter if we abide by it or not</span><span>The illusion remains, so does our existence.</span><span>&nbsp;</span><span>But the more I see, the more I realise</span><span>There is no black &amp; white, no line separating them</span><span>They intertwine, entangle and exist together in</span><span>shades of grey.</span></p><span class="folio">18</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Shades of Grey, continued</p><p class="verse"><span>The dominance will decide the shade, but it’s always</span><span>a shade.</span><span>The more I wanna box it, the more it spills.</span><span>&nbsp;</span><span>Maybe we were never supposed to have boxes</span><span>Or labels or clear distinction.</span><span>&nbsp;</span><span>What if we were not supposed to figure out</span><span>the end &amp; the beginning</span><span>And picture it as a whole combination.</span><span>&nbsp;</span><span>But maybe we are scared of complexity</span><span>It doesn’t lead us straight to an answer</span><span>Fear keeps us hanging in the unknown to discover,</span></p></div>`,`<div class="pg poem-pg"><p class="pg-run">Shades of Grey, continued</p><p class="verse"><span>Our soul, character, ideas and still not box</span><span>them.</span><span>&nbsp;</span><span>Flowing freely, without permission to exist</span><span>Still sustaining, adapting to change and</span><span>breaking the boxes.</span><span>&nbsp;</span><span>Contradiction might be the word, but no</span><span>I won’t let the world, or others define it.</span><span>&nbsp;</span><span>Evolution is what I would term it, &amp; it</span><span>just doesn’t happen through generations.</span><span>&nbsp;</span><span>It happens within us, every experience, interaction,</span><span>&amp; story, sums to what we are.</span></p><span class="folio">20</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Shades of Grey, continued</p><p class="verse"><span>We can never be untouched by our surrounding</span><span>Choosing the shade of grey is something we</span><span>can do.</span><span>&nbsp;</span><span>And now when I look at myself,</span><span>I clearly am neither white or black</span><span>Cluster of both colours, existing in different lights</span><span>A beautiful shade of grey I would say</span><span>&nbsp;</span><span>If I may.</span></p><span class="folio">21</span></div>`,`<div class="pg center title-pg"><p class="roman">IV</p><h3>Morality</h3><p class="first">What I once thought was wrong no longer</p><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">22</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Morality</p><p class="verse"><span>What I once thought was wrong no longer</span><span>Seems the same</span><span>Nothing is simple, no end, no beginning.</span><span>I can only comprehend to the extent</span><span>Of my understanding &amp; clarity</span><span>And that doesn’t make my interpretation</span><span>The absolute either.</span><span>&nbsp;</span><span>Then how can someone draw a line</span><span>Of morality?</span><span>Isn’t it just shaped by our society,</span><span>The convenience we find ourselves in?</span><span>How can anyone know the outcome of a situation</span><span>They never faced, with its disadvantages?</span></p><span class="folio">23</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Morality, continued</p><p class="verse"><span>The judgement itself is skewed.</span><span>Are we just trained to be obedient in the</span><span>Name of morality and values?</span><span>They say take responsibility for our choices</span><span>But is everything in our hands?</span><span>&nbsp;</span><span>Labelling someone guilty in the name of justice</span><span>Is not as simple as it seems.</span><span>Circumstances, environment &amp; internal beliefs</span><span>Drive them to make certain decisions.</span><span>We call them selfish, but aren’t we selfish</span><span>As well?</span></p><span class="folio">24</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Morality, continued</p><p class="verse"><span>Hanging them naked because it didn’t fit</span><span>The imaginary belief we abide by?</span><span>A handful of minds with power &amp; influence</span><span>Wrote what seemed fit to them</span><span>And we? We covered our eyes &amp; decided to</span><span>Walk according to them.</span><span>&nbsp;</span><span>Whoever didn’t became a threat,</span><span>An outcast, guilty, punishable by the mob.</span><span>But aren’t we the ones who say a mob has no mind?</span><span>Then how are morality, virtue &amp; value</span><span>Protected by the same mindless mob?</span></p></div>`,`<div class="pg poem-pg"><p class="pg-run">Morality, continued</p><p class="verse"><span>And I think empathy is separate from morality</span><span>Every new life stage, its problems and exposure</span><span>Change my definition of morality.</span><span>Each culture is fighting over different morals</span><span>So if morals were absolute, there would be</span><span>No feud regarding them.</span></p><span class="folio">26</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Morality, continued</p><p class="verse"><span>Every definition would fit</span><span>Seeing eye to eye, everyone together might sit</span><span>And agree, but it’s all made-up chains</span><span>So every now and then we have someone to blame</span><span>For amusement, we drag them in shame</span><span>It doesn’t align with me, morality as a name</span><span>The rules made, spread &amp; played like a game</span><span>And no, I have no interest in fighting</span><span>To prove or change</span><span>&nbsp;</span><span>I just want to question the existence,</span><span>The core &amp; the minds it tames.</span><span>My question is for everyone who thinks their</span><span>Morality should stand:</span><span>Then what about the one who differs?</span></p><span class="folio">27</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Morality, continued</p><p class="verse"><span>What about your inexperience,</span><span>The perspective you could never comprehend?</span><span>Doesn’t it make us part of the mob,</span><span>Mindless &amp; obedient to one sound?</span><span>It’s all a web of decisions, circumstances</span><span>&amp; habits we deny or accept</span><span>It’s not to convince, it’s my interpretation</span><span>And yes, it is not absolute as well</span><span>It’s all the outcome of a mirage, and inside</span><span>It we all fell.</span></p><span class="folio">28</span></div>`,`<div class="pg center blank-pg"><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">29</span></div>`,`<div class="pg center title-pg"><p class="roman">V</p><h3>Shape Shifter</h3><p class="first">A shape shifter, having nothing of its own.</p><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">30</span></div>`,`<div class="pg poem-pg"><p class="pg-run">Shape Shifter</p><p class="verse"><span>A shape shifter, having nothing of its own.</span><span>Jumping from form to form, to hide or disguise</span><span>Who knows, what’s the intention</span><span>We just know to fear it &amp; run away</span><span>They are unpredictable, &amp; we fear unknown</span><span>Living in uncertainty, creeps our soul</span><span>&nbsp;</span><span>But what if it feels free &amp; exhilarating</span><span>Having multiple perspectives for same thing</span><span>Present at every angle to watch the stage</span><span>Knowing the frontline &amp; backstage all at once</span><span>Sounds scary right. Then we might not</span><span>be able to conclude anything.</span><span>The feeling of ambiguity will consume us</span><span>So that we assume, But</span></p></div>`,`<div class="pg poem-pg"><p class="pg-run">Shape Shifter, continued</p><p class="verse"><span>I am a shape shifter, nothing of its own</span><span>Jumping from form to form, to hide or disguise</span><span>Intentions unknown &amp; so is life</span><span>I replicate, relive, reform, reframe &amp; redefine</span><span>To understand, they try to label me</span><span>And expect me to chain myself to it.</span><span>&nbsp;</span><span>But I am a shape shifter, nothing of my own</span><span>Nor one thing can hold me down, neither one experience</span><span>can define me.</span><span>Stopping is not me. Pause, breathe, inhale &amp; depart</span><span>To reform as something else for something new</span><span>Or something old for change in perception.</span></p><span class="folio">32</span></div>`,`<div class="pg center"><p class="pg-kicker">The life I want to build</p><p class="epi">I don’t want to spend my entire life preparing to live it.<br>I want to participate in it.</p><svg class="pg-leaf" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22C30 14 52 26 80 20S110 16 116 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18C30 10 38 8 44 9C40 16 34 19 26 18ZM58 22C62 29 70 32 76 30C72 24 66 21 58 22Z" fill="currentColor" opacity=".7"/></svg><span class="folio">33</span></div>`,`<div class="pg back"><p class="epi">Pause, breathe, inhale &amp; depart<br>To reform as something else for something new.</p><p class="cv-foot">The Insides · Anamika</p></div>`];
+  const modal=document.getElementById('insModal'),stage=document.getElementById('insStage'),book=document.getElementById('insBook');
+  const prev=document.getElementById('insPrev'),next=document.getElementById('insNext'),count=document.getElementById('insCount'),hint=document.getElementById('insHint');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,N=PAGES.length,ratio=419/595;
+  let single=false,leaves=[],cur=0,pw=0,lastFocus=null;
+  function face(kind,i){const f=document.createElement('div');f.className='ins-face '+kind;if(i<N&&PAGES[i])f.innerHTML=PAGES[i];return f}
+  function layout(){
+    single=stage.clientWidth<720;
+    const sw=stage.clientWidth*(single?.88:.92),sh=stage.clientHeight-56;
+    let ph=Math.min(sh,(single?sw:sw/2)/ratio);pw=Math.round(ph*ratio);ph=Math.round(ph);
+    book.style.width=(single?pw:pw*2)+'px';book.style.height=ph+'px';book.innerHTML='';leaves=[];
+    const per=single?1:2,n=Math.ceil(N/per);
+    for(let k=0;k<n;k++){const l=document.createElement('div');l.className='ins-leaf';l.style.left=(single?0:pw)+'px';l.style.width=pw+'px';
+      l.appendChild(face('front',k*per));l.appendChild(face('back',single?N:k*per+1));book.appendChild(l);leaves.push(l)}
+    cur=Math.min(cur,leaves.length);leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);if(single&&i<cur)l.style.opacity=0});stack();update();
+  }
+  function stack(){
+    leaves.forEach((l,i)=>{l.style.zIndex=i<cur?i+1:leaves.length*2-i});
+    let x=0;if(!single){if(cur===0)x=-pw/2;else if(cur>=leaves.length)x=pw/2}
+    book.style.transform=`translateX(${x}px)`;
+  }
+  function update(){
+    prev.disabled=cur===0;next.disabled=cur>=leaves.length;
+    if(single){count.textContent=cur>=N?'The end':`Page ${cur+1} of ${N}`;return}
+    count.textContent=cur===0?'Cover':cur>=leaves.length?'Back cover':`Pages ${cur*2}–${cur*2+1}`;
+  }
+  function turn(d){
+    if(d>0&&cur<leaves.length){const l=leaves[cur];l.style.zIndex=leaves.length*3;l.classList.add('turning','flipped');if(single){l.style.transition='transform .95s cubic-bezier(.45,.05,.2,1),opacity .5s .45s';l.style.opacity=0}cur++}
+    else if(d<0&&cur>0){cur--;const l=leaves[cur];l.style.zIndex=leaves.length*3;l.classList.add('turning');l.classList.remove('flipped');if(single){l.style.transition='transform .95s cubic-bezier(.45,.05,.2,1),opacity .3s';l.style.opacity=1}}
+    else return;
+    const t=leaves[d>0?cur-1:cur];setTimeout(()=>{t.classList.remove('turning');stack()},reduce?0:950);stack();update();hint.style.opacity=0;
+  }
+  function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('insClose').focus();
+    cur=0;requestAnimationFrame(()=>{layout();if(!reduce)setTimeout(()=>{if(cur===0&&modal.classList.contains('open'))turn(1)},800)})}
+  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  document.getElementById('openInsides').addEventListener('click',open);document.getElementById('openInsidesBook').addEventListener('click',open);
+  document.getElementById('insClose').addEventListener('click',close);prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
+  book.addEventListener('click',e=>{const r=book.getBoundingClientRect();turn(single?(e.clientX-r.left<r.width*.3?-1:1):(e.clientX<r.left+r.width/2?-1:1))});
+  let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)turn(dx<0?1:-1);sx=null});
+  document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(modal.classList.contains('open'))layout()},200)});
+})();
+</script>
 </body>
 </html>
