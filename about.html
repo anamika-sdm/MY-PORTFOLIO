@@ -332,6 +332,10 @@ html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none
   .cv-actions a[target]{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.draw path,.draw circle,.draw line,.draw ellipse{stroke-dashoffset:0}.ink{opacity:1}}
+
+/* footer links: same set on every page */
+.footer .pf-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}
+.footer .pf-links a{text-decoration:none}.footer .pf-links a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -340,11 +344,10 @@ html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu +</button>
   <nav class="nav" id="nav" aria-label="Main navigation">
     <a href="index.html">Home</a>
-    <a href="index.html#work">Selected work</a>
-    <a href="#top" aria-current="page">About</a>
-    <a href="#write">Contact</a>
+    <a href="index.html#work">Work</a>
+    <a href="about.html" aria-current="page">About</a>
     <a href="#cv" data-cv>CV</a>
-    <a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="#write">Contact</a>
   </nav>
 </header>
 
@@ -563,7 +566,7 @@ html.unfolding body::after{content:"";position:fixed;inset:0;pointer-events:none
   </section>
 </main>
 
-<footer class="footer"><span>© Anamika / Notes on design &amp; everything</span><span><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="Anamika_CV.pdf" data-cv>CV</a> &nbsp;·&nbsp; <a href="#top">Back to the beginning ↑</a></span></footer>
+<footer class="footer"><span>© 2026 · Anamika · Design portfolio</span><nav class="pf-links" aria-label="Portfolio"><a href="index.html#work">← All projects</a><a href="about.html">About</a><a href="#cv" data-cv>CV</a><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a><a href="#">Back to top ↑</a></nav></footer>
 
 <div class="ins-modal" id="insModal" role="dialog" aria-modal="true" aria-labelledby="insTitle" aria-hidden="true">
   <div class="ins-top"><div><div class="ins-mtitle" id="insTitle">The Insides</div><div class="ins-msub">Poems by Anamika · a selection</div></div><button class="ins-close" id="insClose" aria-label="Close the book">×</button></div>

@@ -153,15 +153,24 @@ section h2::after{content:"";display:block;width:96px;height:20px;margin-top:14p
   .hero{padding-bottom:20px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* portfolio bar + footer links: same content on every page */
+.top-corners nav.r{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 18px}
+.top-corners a{text-decoration:none}.top-corners a:hover{text-decoration:underline}
+footer .pfx-wrap{padding-bottom:30px}
+.pfx-links{display:flex;flex-wrap:wrap;gap:10px 26px;font:500 .78rem var(--s);letter-spacing:.12em;text-transform:uppercase}
+.pfx-links a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.9}
+.pfx-copy{margin:18px 0 0;font:500 .66rem var(--s);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+@media (max-width:640px){.top-corners{grid-template-columns:1fr auto}.top-corners nav.r{display:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cactus" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6C70 24 82 44 50 94 18 44 30 24 50 6z"/><path d="M50 18V94M50 44L34 30M50 56L68 40M50 70L36 60"/></g></symbol><symbol id="bird" viewBox="0 0 40 16"><path d="M2 12Q10 0 20 10Q30 0 38 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol></svg>
 
-<div class="corners">
-  <div>Design<br>project<br>2025</div>
-  <div class="c">Wellness<br>tourism in India</div>
-  <div class="r"><a href="../index.html#work">Back to<br>portfolio</a></div>
+<div class="corners top-corners">
+  <div><a href="../index.html#work">← Anamika<br>Portfolio</a></div>
+  <div class="c">Project 03<br>Wellness systems</div>
+  <nav class="r" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../index.html#cv">CV</a><a href="../index.html#contact">Contact</a></nav>
 </div>
 
 <header class="top">
@@ -315,6 +324,7 @@ section h2::after{content:"";display:block;width:96px;height:20px;margin-top:14p
     <div>Wellness<br>tourism in India</div>
     <div class="r">Anamika<br>Navisha Rai<br>Sanchi Sikka</div>
   </div>
+  <div class="wrap pfx-wrap"><nav class="pfx-links" aria-label="Portfolio"><a href="../index.html#work">← All projects</a><a href="../about.html">About</a><a href="../index.html#cv">CV</a><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a><a href="#">Back to top ↑</a></nav><p class="pfx-copy">© 2026 · Anamika · Design portfolio</p></div>
 </footer>
 </body>
 </html>

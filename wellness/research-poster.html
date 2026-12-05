@@ -99,9 +99,24 @@ hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:16px 0}
 .out b{display:block;font-size:14px;margin-bottom:2px}
 .out b::before{content:"→ ";color:var(--terra)}
 @media print{html,body{background:none}}
+
+/* portfolio bar + footer (same content on every page) */
+.pfx-bar{position:relative;z-index:20;background:var(--pfx-bg);color:var(--pfx-fg);font:600 .72rem/1.3 var(--pfx-font,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase}
+.pfx-bar .pfx-in{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:42px}
+.pfx-bar a{color:inherit;text-decoration:none;opacity:.9}.pfx-bar a:hover{opacity:1;text-decoration:underline}
+.pfx-bar nav{display:flex;gap:20px}.pfx-bar .pfx-tag{opacity:.7}
+.pfx-foot{background:var(--pfx-bg);color:var(--pfx-fg);font-family:var(--pfx-font,system-ui,sans-serif);padding:36px 0 30px}
+.pfx-foot .pfx-in{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.pfx-foot .pfx-sign{margin:0 0 18px;font-size:1.05rem;opacity:.9}
+.pfx-links{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.92rem;font-weight:600}
+.pfx-links a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.9}.pfx-links a:hover{opacity:1}
+.pfx-copy{margin:18px 0 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+@media (max-width:720px){.pfx-bar nav,.pfx-bar .pfx-tag{display:none}}
+:root{--pfx-bg:#10271b;--pfx-fg:#f6f3e8;--pfx-font:"DM Sans",system-ui,sans-serif}
 </style>
 </head>
 <body>
+<div class="pfx-bar"><div class="pfx-in"><a href="../index.html#work">← Anamika · Portfolio</a><span class="pfx-tag">Project 03 · Wellness Systems</span><nav aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../index.html#cv">CV</a><a href="../index.html#contact">Contact</a></nav></div></div>
 <div class="stage" id="stage">
 <div class="poster" id="poster">
 
@@ -224,6 +239,7 @@ hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:16px 0}
 </div>
 </div>
 </div>
+<footer class="pfx-foot"><div class="pfx-in"><p class="pfx-sign">Beyond Wellbeing · Research poster</p><nav class="pfx-links" aria-label="Portfolio"><a href="../index.html#work">← All projects</a><a href="../about.html">About</a><a href="../index.html#cv">CV</a><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a><a href="#">Back to top ↑</a></nav><p class="pfx-copy">© 2026 · Anamika · Design portfolio</p></div></footer>
 <script>
 (function(){var s=document.getElementById('stage'),p=document.getElementById('poster');
 function fit(){var k=Math.min(1,s.clientWidth/1920);p.style.transform='scale('+k+')';s.style.height=(p.offsetHeight*k)+'px'}

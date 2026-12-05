@@ -149,7 +149,14 @@
     .cv-page{padding:clamp(10px,2.5vw,24px)}
     .cv-page img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(30,74,60,.15)}
     @media (max-width:650px){.cv-view{padding:12px 8px}.cv-top{padding:14px 12px 14px 18px}.cv-top b{font-size:1.1rem}.cv-acts{gap:6px}.cv-acts a,.cv-acts button{padding:8px 10px;letter-spacing:.08em;font-size:.58rem}}
-  </style>
+  
+    /* footer links: same set on every page */
+    footer{grid-template-columns:auto 1fr!important;align-items:start}
+    footer .tagline{opacity:.75;text-transform:none;letter-spacing:.04em}
+    .pf-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 22px}
+    .pf-links a{text-align:left}
+    @media (max-width:650px){.pf-links{justify-content:flex-start}}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cactus" viewBox="0 0 60 140"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M30 134V26" stroke-width="18"/><path d="M30 98H14V68" stroke-width="12"/><path d="M30 82h16V52" stroke-width="12"/></g></symbol></svg>
@@ -157,10 +164,11 @@
   <nav>
     <a class="logo" href="#">ANAMIKA<span class="logo-rest"> · DESIGN / THINKING</span></a>
     <div class="navlinks">
+      <a href="#">Home</a>
       <a href="#work">Work</a>
       <a href="about.html" data-envelope>About</a>
-      <a href="Anamika_CV.pdf" target="_blank" rel="noopener" data-cv-view>CV</a>
-      <a href="#contact">Contact ↗</a>
+      <a href="#cv" data-cv-view>CV</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
@@ -319,9 +327,8 @@
   <div class="site-end">
     <div class="wrap">
       <footer>
-        <span>© 2026 · Anamika · Design Portfolio</span>
-        <span>Made with curiosity, not certainty.</span>
-        <a href="#">Back to top ↑</a>
+        <span>© 2026 · Anamika · Design portfolio<br><span class="tagline">Made with curiosity, not certainty.</span></span>
+        <div class="pf-links" role="navigation" aria-label="Portfolio"><a href="index.html#work">← All projects</a><a href="about.html">About</a><a href="#cv" data-cv-view>CV</a><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a><a href="#">Back to top ↑</a></div>
       </footer>
     </div>
   </div>
@@ -433,6 +440,7 @@
   closeBtn.addEventListener('click', close);
   box.addEventListener('click', e => { if (e.target === box) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+  if (location.hash === '#cv') open(document.querySelector('[data-cv-view]'));
 })();
 </script>
 </body>

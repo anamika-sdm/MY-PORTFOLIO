@@ -110,9 +110,25 @@ svg text{font-family:var(--sans)}
 .btn:hover{background:var(--olive);color:var(--ink)}
 @media (max-width:900px){#rail{display:none}.w{padding:0 20px}.bar{padding:18px 20px}.two,.flower,.mt{grid-template-columns:1fr}section{padding:72px 0}.tag{margin:-40px 10px 0}.tiles{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* portfolio bar + footer (same content on every page) */
+.pfx-bar{position:relative;z-index:20;background:var(--pfx-bg);color:var(--pfx-fg);font:600 .72rem/1.3 var(--pfx-font,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase}
+.pfx-bar .pfx-in{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:42px}
+.pfx-bar a{color:inherit;text-decoration:none;opacity:.9}.pfx-bar a:hover{opacity:1;text-decoration:underline}
+.pfx-bar nav{display:flex;gap:20px}.pfx-bar .pfx-tag{opacity:.7}
+.pfx-foot{background:var(--pfx-bg);color:var(--pfx-fg);font-family:var(--pfx-font,system-ui,sans-serif);padding:36px 0 30px}
+.pfx-foot .pfx-in{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.pfx-foot .pfx-sign{margin:0 0 18px;font-size:1.05rem;opacity:.9}
+.pfx-links{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.92rem;font-weight:600}
+.pfx-links a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.9}.pfx-links a:hover{opacity:1}
+.pfx-copy{margin:18px 0 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+@media (max-width:720px){.pfx-bar nav,.pfx-bar .pfx-tag{display:none}}
+:root{--pfx-bg:#10271b;--pfx-fg:#f6f3e8;--pfx-font:"DM Sans",system-ui,sans-serif}
+#rail{top:42px}
 </style>
 </head>
 <body>
+<div class="pfx-bar"><div class="pfx-in"><a href="../index.html#work">← Anamika · Portfolio</a><span class="pfx-tag">Project 03 · Wellness Systems</span><nav aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../index.html#cv">CV</a><a href="../index.html#contact">Contact</a></nav></div></div>
 <div id="rail" aria-hidden="true"><span id="rl"></span><div id="rt"><div id="rp"></div><div id="rk"></div></div></div>
 
 <section class="dark hero" style="padding:0" data-ph="">
@@ -375,6 +391,7 @@ svg text{font-family:var(--sans)}
 <section class="dark" data-ph="" style="min-height:90vh;display:flex;align-items:center">
   <div class="w two"><div><h2 style="font-size:clamp(3rem,8vw,6rem)">Thank <em>you</em></h2><p>Presented by Anamika · Navisha Rai · Sanchi Sikka</p><a class="btn" href="./">Case study</a><a class="btn" href="https://miro.com/app/board/uXjVGwrkvhQ=/?share_link_id=6981979690" target="_blank" rel="noopener">Miro board</a></div><img class="ph" src="images/team.jpg" alt="The three team members taking a selfie, in black and white" style="aspect-ratio:4/3"></div>
 </section>
+<footer class="pfx-foot"><div class="pfx-in"><p class="pfx-sign">Beyond Wellbeing · Wellness tourism in India</p><nav class="pfx-links" aria-label="Portfolio"><a href="../index.html#work">← All projects</a><a href="../about.html">About</a><a href="../index.html#cv">CV</a><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a><a href="#">Back to top ↑</a></nav><p class="pfx-copy">© 2026 · Anamika · Design portfolio</p></div></footer>
 
 <script>
 const J=[['Research / Trigger',['India is frequently compared against Bali, Thailand, Sri Lanka'],['No specific wellness vocabulary']],
