@@ -1,446 +1,1199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anamika — Strategic Design Management Portfolio</title>
-  <meta name="description" content="Design portfolio exploring strategy, people, systems and experiences.">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Space+Grotesk:wght@500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root{--rust:#a34a0a;--green:#1e4a3c;--gold:#d9a23f;--cream:#f4eadf;--terra:#b9581f;--d:'Fraunces',Georgia,serif;--s:'Space Grotesk',system-ui,sans-serif;--b:'DM Sans',system-ui,sans-serif;
-    --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V32C180 0 360 6 560 28S960 56 1200 14V60z'/%3E%3C/svg%3E")}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--cream);color:var(--green);font:18px/1.65 var(--b)}
-    a{color:inherit;text-decoration:none}
-    :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-    .wrap{max-width:1000px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-    h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.1;margin:0}
-    em{font-style:italic}
-    p{margin:0 0 1rem;max-width:62ch}
-    .eyebrow{font:500 .72rem/1.35 var(--s);letter-spacing:.22em;text-transform:uppercase;margin:0 0 1rem}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anamika — The Case Files</title>
+<meta name="description" content="Anamika — Strategic Design Management portfolio. Looking closer. Thinking deeper.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/latin-500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/latin-600.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/latin-700.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/latin-400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/latin-500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/latin-600.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/latin-400-italic.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/latin-500-italic.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english/latin-400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english/latin-400-italic.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/special-elite/latin-400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/latin-500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/latin-600.css" media="print" onload="this.media='all'">
+<style>
+:root{
+  --night:#0b1118;
+  --deep:#0f1a21;
+  --teal:#132a2f;
+  --parch:#e7d9b9;
+  --parch-l:#f2e8d2;
+  --parch-d:#c9b48a;
+  --ink:#2a2118;
+  --ink-s:#6a5842;
+  --gold:#c6a15b;
+  --gold-l:#ead197;
+  --gold-d:#7c5d26;
+  --red:#9b1d24;
+  --red-l:#c4363e;
+  --display:'Cinzel', 'Trajan Pro', serif;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --fell:'IM Fell English', Georgia, serif;
+  --type:'Special Elite', 'Courier New', monospace;
+  --hand:'Caveat', cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--night);color:var(--parch);font-family:var(--serif);overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(30,62,68,.55), transparent 70%),
+    linear-gradient(180deg, var(--teal) 0%, var(--deep) 30%, var(--night) 60%, var(--deep) 85%, var(--night) 100%);
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 45% at 15% 30%,rgba(28,58,64,.45),transparent 70%),radial-gradient(ellipse 55% 45% at 85% 75%,rgba(28,58,64,.35),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' preserveAspectRatio='none'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .007' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .65 0 0 0 0 .65 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+a{color:inherit}
+::selection{background:var(--red);color:var(--parch-l)}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
-    /* wavy section edges, as in wellness-tourism.html */
-    section,.ticker{position:relative;padding:96px 0 72px;background:var(--bg,var(--cream));color:var(--fg,var(--green))}
-    section::before,.ticker::before{content:"";position:absolute;left:0;right:0;top:-59px;height:60px;background:var(--bg,var(--cream));-webkit-mask:var(--wave) bottom/100% 100% no-repeat;mask:var(--wave) bottom/100% 100% no-repeat}
-    .ticker{--bg:var(--green);--fg:var(--gold)}
-    #about{--bg:var(--gold)}
-    .contact{--bg:var(--green);--fg:var(--cream)}
+/* atmosphere overlays */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%)}
+.cloth{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .7 0 0 0 0 .7 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E")}
 
-    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px max(24px,calc(50% - 476px));font:500 .72rem/1.35 var(--s);letter-spacing:.22em;text-transform:uppercase;background:var(--rust);color:var(--cream)}
-    .navlinks{display:flex;gap:28px}
-    nav a:hover{text-decoration:underline}
+/* paper */
+.paper{position:relative;color:var(--ink);isolation:isolate;background:none}
+.paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;filter:url(#paperEdge);
+  background-color:var(--tint,var(--parch));
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .26 0 0 0 0 .1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='x'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .25 0 0 0 0 .08 0 0 0 9 -5.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23x)' opacity='.18'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .1 0 0 0 -1.7 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.5'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 42% 38%, rgba(255,250,235,.4), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(110,68,22,.32) 100%);
+}
+.paper.creased::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(97deg,transparent 46%,rgba(255,255,255,.22) 48.5%,rgba(70,45,15,.16) 49.5%,transparent 52%)}
+.pin{position:absolute;width:16px;height:16px;border-radius:50%;z-index:6;
+  background:radial-gradient(circle at 35% 30%, #fbe7ad, var(--gold) 45%, var(--gold-d) 85%);
+  box-shadow:0 5px 6px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.3)}
+.pin.red{background:radial-gradient(circle at 35% 30%, #ff9a9a, var(--red-l) 45%, #4f0d11 90%)}
+.typed{font-family:var(--type)}
+.hand{font-family:var(--hand)}
 
-    header.top{position:relative;background:var(--rust);color:var(--cream);overflow:hidden}
-    .hero{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:64px 24px 200px}
-    .hero h1{font-size:clamp(2.8rem,9vw,6.2rem);letter-spacing:-.02em;margin:18px 0 0}
-    .hero h1 em{color:var(--gold)}
-    .hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-top:26px}
-    .intro{font-size:1.15rem;max-width:36ch;margin:0}
-    .scroll{font:500 .72rem var(--s);letter-spacing:.22em;white-space:nowrap}
-    .scroll:hover{text-decoration:underline}
-    .hero{pointer-events:none}.hero a{pointer-events:auto}
-    .sun{cursor:pointer;transition:transform .4s cubic-bezier(.3,.8,.3,1),box-shadow .4s}
-    .sun:hover,.sun:focus-visible{transform:scale(1.05);box-shadow:0 0 0 14px rgba(217,162,63,.25)}
-    .sun{position:absolute;z-index:1;right:9%;top:50px;width:clamp(150px,26vw,290px);aspect-ratio:1;border-radius:50%;background:var(--gold)}
-    .hills{position:absolute;left:0;bottom:-1px;width:100%;height:150px;z-index:1}
-    .cactus{position:absolute;z-index:1;left:min(6%,60px);bottom:96px;width:56px;height:130px;color:var(--green)}
+.kicker{font-family:var(--display);font-size:.72rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold)}
+.ornament::before,.ornament::after{content:"";height:1px;width:min(160px,18vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{transform:scaleX(-1)}
+.ornament svg{width:22px;height:12px}
 
-    .ticker{padding:22px 0 80px;overflow:hidden;white-space:nowrap;font:500 .78rem var(--s);letter-spacing:.22em}
-    .ticker .words{display:flex;justify-content:space-between;align-items:center;gap:12px}
-    .ticker span{color:var(--cream)}
-    .ticker b{font-weight:500}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
-    .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:36px}
-    .section-head h2,.about h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.01em}
-    .section-head p{font:500 .72rem var(--s);letter-spacing:.22em;margin:0}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:28px 5vw;transition:all .5s}
+nav.scrolled{padding:16px 5vw;background:linear-gradient(180deg,rgba(11,17,24,.92),rgba(11,17,24,.75));backdrop-filter:blur(8px)}
+.logo{font-family:var(--display);font-size:.8rem;letter-spacing:.42em;text-decoration:none;color:var(--parch)}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{font-family:var(--display);font-size:.68rem;letter-spacing:.32em;text-decoration:none;color:rgba(231,217,185,.7);position:relative;padding:4px 0;transition:color .3s}
+nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--gold);transition:right .4s}
+nav ul a:hover{color:var(--gold-l)}
+nav ul a:hover::after{right:0}
+.menu-btn{display:none;font-family:var(--display);font-size:.7rem;letter-spacing:.3em;color:var(--parch)}
 
-    .projects{display:grid;grid-template-columns:1fr 1fr;gap:44px 24px}
-    .project{display:block}
-    .projects>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
-    .project-visual{min-height:280px;aspect-ratio:1.2;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:180px 180px 16px 16px;transition:transform .35s}
-    .project:hover .project-visual{transform:translateY(-5px)}
-    .visual-one{background:var(--terra);color:var(--cream)}
-    .visual-two{background:var(--gold);color:var(--green)}
-    .visual-three{background:var(--green);color:var(--cream)}
-    .visual-four{background:var(--rust);color:var(--cream)}
-    .visual-five{background:#b7c4a0;color:var(--green)}
-    .orb{width:145px;height:145px;border-radius:50%;background:var(--gold);box-shadow:35px 20px 0 var(--cream),-25px 40px 0 var(--rust);transition:transform .5s}
-    .project:hover .orb{transform:rotate(35deg) scale(1.08)}
-    .visual-two .orb{background:var(--rust);box-shadow:35px 20px 0 var(--cream),-25px 40px 0 var(--green)}
-    .visual-three .orb{background:var(--terra);box-shadow:35px 20px 0 var(--gold),-25px 40px 0 var(--cream)}
-    .visual-four .orb{background:var(--green);box-shadow:35px 20px 0 var(--gold),-25px 40px 0 var(--terra)}
-    .visual-five .orb{background:var(--terra);box-shadow:35px 20px 0 var(--cream),-25px 40px 0 var(--green)}
-    .project-number{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:500 .68rem var(--s);letter-spacing:.2em}
-    .project-meta{display:flex;justify-content:space-between;gap:15px;margin-top:18px;align-items:start}
-    .project-meta h3{font-size:1.4rem}
-    .project-meta p{margin:6px 0 0;font:500 .72rem/1.5 var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
-    .project-arrow{font-size:22px;color:var(--rust)}
-    .project-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-    .project-links a{padding:9px 16px;border:2px solid var(--green);font:500 .68rem var(--s);letter-spacing:.18em;text-transform:uppercase}
-    .project-links a:hover{background:var(--green);color:var(--cream)}
+section{position:relative}
 
-    .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px}
-    .about-copy{font-size:1rem;line-height:1.8;max-width:460px}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
-    .tags span{border:2px solid var(--green);padding:8px 14px;border-radius:99px;font:500 .68rem var(--s);letter-spacing:.14em;text-transform:uppercase}
+/* ================= HERO ================= */
+#hero{height:100vh;min-height:680px;overflow:hidden;cursor:crosshair}
+#hero .layer{position:absolute;inset:0}
+#hero .dim{opacity:.2;filter:blur(1.4px) saturate(.6)}
+#hero .sharp{will-change:clip-path,transform;clip-path:circle(0 at 50% 50%)}
+.clue{position:absolute}
+.clue.note{padding:14px 18px;font-family:var(--hand);font-size:1.5rem;line-height:1.05;width:200px}
+.clue.card{padding:12px 16px;font-family:var(--type);font-size:.78rem;letter-spacing:.1em;line-height:1.6}
+.clue.card b{color:var(--red);font-weight:normal}
+.clue.photo{padding:10px 10px 34px;background:var(--parch-l)}
+.clue.photo .cap{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:1.2rem;color:var(--ink)}
+.gold-lines{position:absolute;inset:0;width:100%;height:100%}
+.gold-lines path{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.8}
+.gold-lines circle{fill:var(--gold)}
+.gold-lines .string{stroke:var(--red);stroke-width:1.8;opacity:1}
 
-    .contact{padding-bottom:90px}
-    .contact h2{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;letter-spacing:-.02em;margin:10px 0 32px}
-    .contact h2 em{color:var(--gold)}
-    .contact a.email{display:inline-block;padding:15px 28px;border:2px solid var(--cream);font:500 .78rem var(--s);letter-spacing:.14em}
-    .contact-links{display:flex;flex-wrap:wrap;gap:12px}
-    .contact a.email:hover{background:var(--gold);border-color:var(--gold);color:var(--green)}
+.hero-title{position:absolute;left:0;right:0;top:15vh;text-align:center;z-index:5;pointer-events:none;padding:0 20px}
+.hero-title .kicker{display:block;margin-bottom:22px;opacity:0;animation:fade 1.6s .3s forwards}
+.hero-title h1{font-family:var(--display);font-weight:600;font-size:clamp(3.4rem,11vw,9.5rem);line-height:.9;letter-spacing:.06em;color:var(--parch);
+  text-shadow:0 2px 0 rgba(0,0,0,.4),0 20px 50px rgba(0,0,0,.6);opacity:0;animation:rise 1.8s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-title .ornament{margin:26px 0 18px;opacity:0;animation:fade 1.6s 1.1s forwards}
+.hero-title .tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.4vw,1.9rem);color:rgba(231,217,185,.85);opacity:0;animation:fade 1.6s 1.3s forwards}
+.hero-title .tag em{color:var(--gold-l)}
+@keyframes rise{from{opacity:0;transform:translateY(30px);letter-spacing:.14em}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+.hero-foot{position:absolute;left:0;right:0;bottom:5vh;display:flex;justify-content:space-between;align-items:flex-end;padding:0 5vw;z-index:5;pointer-events:none}
+.hero-foot .meta{font-family:var(--display);font-size:.66rem;letter-spacing:.42em;color:rgba(231,217,185,.55);line-height:2}
+.hero-foot .scroll{pointer-events:auto;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--display);font-size:.62rem;letter-spacing:.4em;color:var(--gold)}
+.hero-foot .scroll i{width:1px;height:54px;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hint{position:absolute;z-index:7;font-family:var(--hand);font-size:1.35rem;color:var(--gold-l);pointer-events:none;transition:opacity .6s;white-space:nowrap}
 
-    .site-end{background:var(--green);color:var(--cream)}
-    footer{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;padding:25px 0;border-top:1px solid rgba(244,234,223,.3);font:500 .68rem/1.4 var(--s);letter-spacing:.18em;text-transform:uppercase}
-    footer a{text-align:right}
-    footer a:hover{text-decoration:underline}
+.lens{position:absolute;left:0;top:0;width:260px;height:260px;z-index:8;pointer-events:none;will-change:transform}
+.lens svg{position:absolute;left:-12px;top:-12px;width:430px;height:430px;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
 
-    .reveal{animation:appear .8s both}
-    @keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+/* ================= STATEMENT ================= */
+#statement{padding:26vh 8vw 22vh;text-align:center}
+#statement .kicker{display:block;margin-bottom:40px}
+#statement blockquote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.7rem,3.6vw,3rem);line-height:1.3;max-width:900px;margin:0 auto;color:var(--parch)}
+#statement blockquote em{font-style:normal;color:var(--gold-l)}
+.method{display:flex;justify-content:center;align-items:center;gap:clamp(14px,3vw,40px);margin-top:60px;flex-wrap:wrap}
+.method span{font-family:var(--display);font-size:.78rem;letter-spacing:.4em;color:rgba(231,217,185,.6)}
+.method span.on{color:var(--red-l);position:relative}
+.method .note{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font-family:var(--hand);font-size:1.45rem;letter-spacing:0;color:var(--gold-l);display:flex;flex-direction:column;align-items:center;gap:2px}
+.method .note svg{width:26px;height:20px}
+.method{padding-bottom:70px}
+.loop{font-family:var(--hand);font-size:1.6rem;color:var(--gold-l);transform:rotate(-2deg);display:inline-block;margin:6px 0 22px}
+.method i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);opacity:.7}
 
-    @media (max-width:650px){
-      body{font-size:16px}
-      section{padding:80px 0 56px}
-      nav{font-size:.6rem;letter-spacing:.14em}
-      .navlinks{gap:14px}
-      .navlinks a{white-space:nowrap}
-      .logo-rest{display:none}
-      .ticker{letter-spacing:.12em;font-size:.68rem}
-      .hero{padding-bottom:170px}
-      .hero-bottom{align-items:start;flex-direction:column;gap:20px}
-      .projects,.about .wrap{grid-template-columns:1fr}
-      .projects{gap:36px}
-      .projects>:last-child:nth-child(odd){width:auto;justify-self:stretch}
-      .project-visual{min-height:230px}
-            .about .wrap{gap:28px}
-      .section-head{flex-direction:column;gap:6px}
-      footer{grid-template-columns:1fr;text-align:left}
-      footer a{text-align:left}
-    }
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}}
+/* ================= MAP ================= */
+#work{padding:10vh 5vw 18vh}
+.head{text-align:center;margin-bottom:9vh}
+.head h2{font-family:var(--display);font-weight:500;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.08em;color:var(--parch);margin:18px 0 22px;line-height:1}
+.head h2 em{font-style:normal;color:var(--red-l)}
+.head p{font-style:italic;font-size:1.25rem;color:rgba(231,217,185,.6);margin-top:20px}
+.investigation{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,.85fr);gap:clamp(30px,4vw,70px);align-items:center}
+.map-frame{position:relative;transform:rotate(-.8deg)}
+.map-frame .sheet{padding:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 660' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-2%25' y='-2%25' width='104%25' height='104%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3C/filter%3E%3Crect x='8' y='8' width='984' height='644' fill='%23000' filter='url(%23r)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 660' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-2%25' y='-2%25' width='104%25' height='104%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3C/filter%3E%3Crect x='8' y='8' width='984' height='644' fill='%23000' filter='url(%23r)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.map-frame .pin{top:14px}
+.map-frame .shadow{position:absolute;inset:14px -10px -18px 10px;background:rgba(0,0,0,.55);filter:blur(22px);z-index:-1}
+#map{display:block;width:100%;height:auto}
+#map .marker{cursor:pointer}
+#map .marker .dot{transition:r .3s}
+#map .marker .num{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+#map .marker:hover .num,#map .marker:focus .num{transform:scale(1.25)}
+.zoom-out{position:absolute;left:28px;top:30px;z-index:7;font-family:var(--type);font-size:.72rem;letter-spacing:.14em;color:var(--parch-l);background:rgba(20,26,34,.82);border:1px solid rgba(198,161,91,.6);padding:9px 14px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:all .4s}
+.zoom-out.show{opacity:1;pointer-events:auto;transform:none}
+.zoom-out:hover{background:var(--red)}
+.map-hint{position:absolute;right:30px;bottom:26px;z-index:7;font-family:var(--hand);font-size:1.3rem;color:var(--ink);pointer-events:none}
+#map .marker:focus{outline:none}
+#map .label{font-family:var(--fell);font-style:italic;font-size:20px;fill:var(--ink);stroke:#e6d7b3;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+#map .halo text{stroke:#e6d7b3;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+#map .marker.active .label{fill:var(--red)}
+#map .ring{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;opacity:0}
+#map .marker.active .ring{opacity:1;stroke-dasharray:420;stroke-dashoffset:420;animation:ring .9s ease forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+#route{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+#route.go{transition:stroke-dashoffset 3.6s ease-in-out;stroke-dashoffset:0}
 
-    /* About: the sun becomes the seal of an envelope */
-    .env-overlay{position:fixed;inset:0;z-index:200;background:rgba(244,234,223,0);perspective:1400px}
-    .env{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-    .env-back,.env-front,.env-flap{position:absolute;left:0;right:0;border-radius:6px}
-    .env-back{top:0;bottom:0;background:#e4cfb1;box-shadow:0 24px 50px rgba(30,74,60,.18)}
-    .env-front{top:0;bottom:0;z-index:3;background:#efdfc8;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
-    .env-flap{top:0;height:56%;z-index:4;background:#e9d6bb;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;backface-visibility:visible}
-    .env-letter{position:absolute;left:7%;right:7%;top:7%;height:86%;z-index:2;background:#f4efe6;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#2a2622;box-shadow:0 2px 10px rgba(60,45,30,.12)}
-    .env-letter small{font:500 .55rem 'Space Grotesk',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8a7b6c}
-    .env-letter b{font:700 clamp(1.4rem,5vw,2rem) Fraunces,Georgia,serif;letter-spacing:.2em;text-indent:.2em}
-    .env-letter i{font:italic .8rem 'DM Sans',sans-serif;color:#a34a0a}
-    .env-seal{position:fixed;z-index:6;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#f2c56a 0%,#d9a23f 40%,#b9781f 74%,#8e5410 100%);box-shadow:0 4px 10px rgba(60,30,0,.28),inset 0 -3px 6px rgba(80,40,0,.25)}
-    .env-seal::before{content:"";position:absolute;inset:-7%;z-index:-1;background:inherit;border-radius:47% 53% 51% 49%/53% 47% 53% 47%;filter:brightness(.92)}
-    .env-seal .sunface{position:absolute;inset:0;border-radius:50%;background:var(--gold)}
-    .env-seal span{position:absolute;inset:16%;border-radius:50%;border:1px solid rgba(110,60,10,.35);display:grid;place-items:center;font:700 1.35rem Fraunces,Georgia,serif;color:rgba(110,60,10,.6);text-shadow:0 1px 0 rgba(255,225,160,.55);opacity:0}
-    /* CV viewer */
-    .cv-view{position:fixed;inset:0;z-index:300;background:rgba(30,74,60,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:3vh 16px;overflow-y:auto}
-    .cv-view[hidden]{display:none}
-    .cv-sheet{width:min(860px,100%);background:var(--cream);border-radius:28px 28px 16px 16px;overflow:hidden;box-shadow:0 30px 70px rgba(20,40,32,.35);animation:appear .35s both}
-    .cv-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 16px 24px;background:var(--green);color:var(--cream);position:sticky;top:0}
-    .cv-top b{font:700 1.25rem var(--d)}
-    .cv-top small{display:block;font:500 .64rem var(--s);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:2px}
-    .cv-acts{display:flex;flex-wrap:wrap;gap:8px}
-    .cv-acts a,.cv-acts button{font:500 .66rem var(--s);letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:2px solid var(--cream);background:none;color:var(--cream);border-radius:99px;cursor:pointer}
-    .cv-acts a:hover,.cv-acts button:hover{background:var(--gold);border-color:var(--gold);color:var(--green)}
-    .cv-page{padding:clamp(10px,2.5vw,24px)}
-    .cv-page img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(30,74,60,.15)}
-    @media (max-width:650px){.cv-view{padding:12px 8px}.cv-top{padding:14px 12px 14px 18px}.cv-top b{font-size:1.1rem}.cv-acts{gap:6px}.cv-acts a,.cv-acts button{padding:8px 10px;letter-spacing:.08em;font-size:.58rem}}
-  
-    /* footer links: same set on every page */
-    footer{grid-template-columns:auto 1fr!important;align-items:start}
-    footer .tagline{opacity:.75;text-transform:none;letter-spacing:.04em}
-    .pf-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 22px}
-    .pf-links a{text-align:left}
-    @media (max-width:650px){.pf-links{justify-content:flex-start}}
+/* case file card */
+.file{position:relative;transform:rotate(1.2deg)}
+.file .tab{position:absolute;top:-30px;left:26px;height:34px;padding:0 22px;display:flex;align-items:center;
+  font-family:var(--type);font-size:.78rem;letter-spacing:.2em;color:var(--ink);background:#c9a96b;border-radius:6px 6px 0 0;box-shadow:0 -2px 8px rgba(0,0,0,.25)}
+.file .folder{background:#c9a96b;padding:12px;border-radius:2px 8px 8px 8px;box-shadow:0 34px 60px -20px rgba(0,0,0,.8),0 10px 20px rgba(0,0,0,.35)}
+.file .doc{padding:28px 28px 22px;min-height:560px;display:flex;flex-direction:column}
+.file .doc.swap{animation:swap .6s ease}
+@keyframes swap{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+.file .photo{cursor:zoom-in;position:relative;background:var(--parch-l);padding:9px 9px 9px;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(-1.5deg);margin-bottom:34px}
+.file .photo svg{display:block;width:100%;height:auto}
+.file .clip{position:absolute;top:-14px;left:26px;width:20px;height:52px;border:2.5px solid #8a8f95;border-radius:10px;border-bottom-color:transparent}
+.file .meta{font-family:var(--type);font-size:.74rem;letter-spacing:.18em;color:var(--ink-s);display:flex;justify-content:space-between}
+.file .meta b{color:var(--red);font-weight:normal}
+.file h3{font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1.05;margin:10px 0 4px;letter-spacing:.03em}
+.file .loc{font-family:var(--fell);font-style:italic;color:var(--ink-s);font-size:1.05rem;margin-bottom:12px}
+.file p.desc{font-size:1.2rem;line-height:1.45;flex:1}
+.file ul{list-style:none;margin-top:18px;border-top:1px solid rgba(42,33,24,.25)}
+.file li a{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid rgba(42,33,24,.25);text-decoration:none;font-family:var(--type);font-size:.85rem;letter-spacing:.06em;transition:color .25s,padding .25s}
+.file li a:hover{color:var(--red);padding-left:10px}
+.file li:first-child a{color:var(--red)}
+.file .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-family:var(--type);font-size:.8rem;letter-spacing:.2em;color:var(--ink-s)}
+.file .nav button{width:38px;height:38px;border:1px solid rgba(42,33,24,.4);border-radius:50%;font-size:1.1rem;color:var(--ink);transition:all .25s}
+.file .nav button:hover{background:var(--ink);color:var(--parch)}
+
+/* ledger */
+.ledger{max-width:1100px;margin:16vh auto 0}
+.ledger .kicker{display:block;text-align:center;margin-bottom:34px}
+.ledger table{width:100%;border-collapse:collapse}
+.ledger tr{border-top:1px solid rgba(198,161,91,.22);transition:background .3s}
+.ledger tr:last-child{border-bottom:1px solid rgba(198,161,91,.22)}
+.ledger tr:hover{background:rgba(198,161,91,.05)}
+.ledger td{padding:22px 10px;vertical-align:baseline}
+.ledger .no{font-family:var(--display);color:var(--gold);font-size:.9rem;letter-spacing:.2em;width:70px}
+.ledger .t a{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em;text-decoration:none;color:var(--parch);transition:color .3s}
+.ledger tr:hover .t a{color:var(--gold-l)}
+.ledger .c{font-family:var(--fell);font-style:italic;color:rgba(231,217,185,.55);font-size:1.05rem}
+.ledger .e{text-align:right}
+.ledger .e a{font-family:var(--type);font-size:.72rem;letter-spacing:.12em;color:rgba(231,217,185,.55);text-decoration:none;margin-left:16px;white-space:nowrap;transition:color .25s}
+.ledger .e a:hover{color:var(--red-l)}
+
+/* ================= GAP ================= */
+#gap{padding:20vh 6vw;text-align:center}
+.gap-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(20px,5vw,80px);max-width:1100px;margin:0 auto}
+.gap-row .side{font-family:var(--fell);font-style:italic;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.25;color:rgba(231,217,185,.75)}
+.gap-row .side small{display:block;font-family:var(--type);font-style:normal;font-size:.7rem;letter-spacing:.3em;color:var(--gold);margin-bottom:14px}
+.gap-row .left{text-align:right}.gap-row .right{text-align:left}
+.vs{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:.9rem;letter-spacing:.1em;color:var(--parch-l);
+  background:radial-gradient(circle at 35% 30%,#d24a52,var(--red) 55%,#4f0d11);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+#gap h3{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,4vw,3.2rem);letter-spacing:.06em;margin-top:10vh;color:var(--parch)}
+#gap h3 em{font-style:normal;color:var(--red-l)}
+
+/* ================= PROFILE ================= */
+#about{padding:12vh 6vw 20vh}
+.profile{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.dossier{position:relative;transform:rotate(-2deg)}
+.dossier .tab{position:absolute;top:-28px;right:40px;height:32px;padding:0 20px;display:flex;align-items:center;background:#c9a96b;border-radius:6px 6px 0 0;font-family:var(--type);font-size:.72rem;letter-spacing:.2em;color:var(--ink)}
+.dossier .folder{background:#c9a96b;padding:14px;border-radius:8px 2px 8px 8px;box-shadow:0 34px 60px -20px rgba(0,0,0,.8)}
+.dossier .doc{padding:30px 30px 26px}
+.dossier .top{display:flex;gap:22px;align-items:flex-start;border-bottom:1.5px dashed rgba(42,33,24,.35);padding-bottom:20px;margin-bottom:14px}
+.polaroid{flex:0 0 120px;background:var(--parch-l);padding:7px 7px 26px;box-shadow:0 6px 12px rgba(0,0,0,.25);transform:rotate(-4deg);position:relative}
+.polaroid svg{display:block;width:100%;height:auto}
+.polaroid span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:1.1rem}
+.dossier h3{font-family:var(--display);font-size:2rem;font-weight:600;letter-spacing:.04em}
+.dossier .sub{font-family:var(--type);font-size:.72rem;letter-spacing:.2em;color:var(--ink-s);margin-top:6px}
+.dossier .row{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid rgba(42,33,24,.15);font-family:var(--type);font-size:.82rem}
+.dossier .row span:first-child{color:var(--ink-s);letter-spacing:.1em}
+.stamp{display:inline-block;margin-top:18px;font-family:var(--type);color:var(--red);border:2.5px solid var(--red);padding:.25em .7em;letter-spacing:.15em;font-size:.85rem;transform:rotate(-5deg);opacity:.8;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
+.testimony .kicker{display:block;margin-bottom:26px}
+.testimony h3{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.15;letter-spacing:.03em;margin-bottom:28px}
+.testimony h3 em{font-style:normal;color:var(--gold-l)}
+.testimony p{font-size:1.3rem;line-height:1.6;color:rgba(231,217,185,.78);margin-bottom:18px;max-width:560px}
+.testimony .more{display:inline-block;margin-top:10px;font-family:var(--display);font-size:.7rem;letter-spacing:.35em;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(198,161,91,.5);padding-bottom:6px}
+.tags-line{position:relative;margin-top:60px;height:150px}
+.tags-line .wire{position:absolute;left:0;right:0;top:0;height:30px}
+.tags-line .wire path{fill:none;stroke:rgba(198,161,91,.6);stroke-width:1.2}
+.luggage{position:absolute;top:14px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+.luggage:nth-child(odd){animation-duration:6s;animation-delay:-2s}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.luggage .s{display:block;width:1px;height:26px;background:rgba(198,161,91,.7);margin:0 auto}
+.luggage .t{padding:10px 14px 12px 14px;font-family:var(--type);font-size:.74rem;letter-spacing:.06em;text-align:center;width:112px;
+  clip-path:polygon(18% 0,82% 0,100% 16%,100% 100%,0 100%,0 16%)}
+.luggage .t b{display:block;color:var(--red);font-weight:normal;font-size:.66rem;letter-spacing:.2em;margin-bottom:3px}
+.luggage .t{padding-top:22px}
+.luggage .t::after{content:"";position:absolute;left:50%;top:8px;margin-left:-4px;width:8px;height:8px;border-radius:50%;background:var(--night);box-shadow:0 0 0 2px var(--gold) inset}
+
+/* ================= CONTACT ================= */
+#contact{padding:14vh 6vw 16vh;text-align:center;overflow:hidden}
+#contact .lamp{position:absolute;left:50%;top:10%;width:1100px;height:900px;margin-left:-550px;background:radial-gradient(ellipse at 50% 40%,rgba(234,209,151,.13),transparent 60%);pointer-events:none}
+.desk{position:relative;max-width:1100px;margin:0 auto;height:620px}
+.envelope{position:absolute;left:50%;top:40px;width:min(560px,90vw);margin-left:calc(min(560px,90vw)/-2);transform:rotate(-1.5deg);padding:200px 48px 40px;text-align:left;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(100,60,20,.3) 100%),linear-gradient(170deg,#dcc59a,#c4a874);color:var(--ink);box-shadow:0 40px 70px -20px rgba(0,0,0,.85)}
+.envelope::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(170deg,#e6d3ae,#d1b686);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.seal{position:absolute;left:50%;top:104px;width:78px;height:78px;margin-left:-39px;border-radius:47% 53% 50% 50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#d34650,var(--red) 50%,#4f0d11);box-shadow:0 6px 10px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.35);
+  font-family:var(--display);font-size:1.8rem;color:#efb3b3;z-index:2}
+.seal::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px solid rgba(255,200,200,.35)}
+.envelope .k{font-family:var(--type);font-size:.72rem;letter-spacing:.25em;color:var(--ink-s);margin-top:20px}
+.envelope h3{font-family:var(--display);font-weight:600;font-size:2.1rem;line-height:1.1;margin:10px 0 12px}
+.envelope p{font-size:1.2rem;line-height:1.45;margin-bottom:22px}
+.cline{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px dashed rgba(42,33,24,.45);text-decoration:none;font-family:var(--type);transition:padding .25s,color .25s}
+.cline:last-child{border-bottom:1px dashed rgba(42,33,24,.45)}
+.cline:hover{padding-left:8px;color:var(--red)}
+.cline small{font-size:.7rem;letter-spacing:.22em;color:var(--ink-s)}
+.bag{position:absolute;left:2%;top:150px;width:250px;transform:rotate(-9deg);padding:30px 18px 20px;text-align:left;
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(1.5px);box-shadow:0 26px 40px rgba(0,0,0,.45)}
+.bag::before{content:"";position:absolute;left:0;right:0;top:12px;height:7px;border-top:2px solid rgba(255,255,255,.28);border-bottom:2px solid rgba(255,255,255,.28)}
+.bag .lbl{padding:14px 14px 12px;transform:rotate(2deg)}
+.bag .lbl .typed{font-size:.74rem;letter-spacing:.12em;line-height:1.7}
+.bag .lbl .typed b{color:var(--red);font-weight:normal}
+.bag .lbl strong{display:block;font-family:var(--display);font-size:1.3rem;margin:2px 0 10px}
+.bag .btns{display:flex;gap:8px}
+.bag .btns a,.bag .btns button{font-family:var(--type);font-size:.68rem;letter-spacing:.12em;padding:8px 10px;border:1px solid var(--ink);text-decoration:none;color:var(--ink);transition:all .2s}
+.bag .btns a:hover,.bag .btns button:hover{background:var(--ink);color:var(--parch)}
+.prop-key{position:absolute;right:4%;top:300px;width:170px;transform:rotate(-24deg);filter:drop-shadow(0 12px 12px rgba(0,0,0,.6))}
+.prop-tag{position:absolute;right:8%;top:110px;transform:rotate(12deg);padding:10px 16px 10px 30px;font-family:var(--type);font-size:.85rem;letter-spacing:.12em;clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%)}
+.prop-tag::after{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--night)}
+
+footer{text-align:center;padding:0 20px 70px}
+footer .end{font-family:var(--display);font-size:1.1rem;letter-spacing:.3em;color:rgba(231,217,185,.75)}
+footer .end em{font-style:normal;color:var(--red-l)}
+footer .small{margin-top:18px;font-family:var(--display);font-size:.6rem;letter-spacing:.4em;color:rgba(231,217,185,.38)}
+footer .small a{color:var(--gold);text-decoration:none}
+
+.modal{position:fixed;inset:0;z-index:100;background:rgba(6,9,13,.88);display:none;align-items:center;justify-content:center;padding:30px}
+.modal.open{display:flex}
+.modal .sheet{max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.modal .sheet img,.modal .sheet #planBig svg{width:100%;display:block;height:auto}
+.file .enlarge{position:absolute;right:12px;bottom:-24px;font-family:var(--hand);font-size:1.1rem;color:var(--ink-s);transition:color .2s}
+.file .photo:hover .enlarge{color:var(--red)}
+.modal .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;font-family:var(--type);font-size:.8rem;letter-spacing:.12em}
+.modal .bar a,.modal .bar button{font-family:var(--type);font-size:.72rem;letter-spacing:.12em;padding:8px 12px;border:1px solid var(--ink);text-decoration:none;color:var(--ink);margin-left:6px}
+
+/* responsive */
+@media (max-width:1050px){
+  .investigation{grid-template-columns:1fr}
+  .file{max-width:560px;margin:30px auto 0;width:100%}
+  .file .doc{min-height:0}
+  .profile{grid-template-columns:1fr}
+  .dossier{max-width:520px}
+}
+@media (max-width:720px){
+  nav ul{display:none;position:absolute;top:100%;right:5vw;flex-direction:column;gap:18px;background:rgba(11,17,24,.96);padding:22px 26px;border:1px solid rgba(198,161,91,.3)}
+  nav ul.open{display:flex}
+  .menu-btn{display:block}
+  #hero{cursor:auto}
+  .hint{display:none}
+  .clue{transform-origin:center;scale:.72}
+  .hero-foot .meta{display:none}
+  .hero-foot{justify-content:center}
+  .lens{width:180px;height:180px}
+  .lens svg{width:300px;height:300px;left:-8px;top:-8px}
+  .gap-row{grid-template-columns:1fr}
+  .gap-row .left,.gap-row .right{text-align:center}
+  .vs{margin:0 auto}
+  .ledger .c{display:none}
+  .ledger .e{display:none}
+  .tags-line{height:auto;display:flex;flex-wrap:wrap;gap:10px}
+  .tags-line .wire{display:none}
+  .luggage{position:static;animation:none}
+  .desk{height:auto;display:flex;flex-direction:column;align-items:center;gap:40px}
+  .envelope,.bag{position:relative;left:auto;top:auto;margin:0;transform:none}
+  .envelope{padding:190px 24px 30px}
+  .prop-key,.prop-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  .hero-title *{opacity:1 !important}
+  #route{stroke-dashoffset:0}
+}
+/* keep the page from sliding sideways on phones */
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cactus" viewBox="0 0 60 140"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M30 134V26" stroke-width="18"/><path d="M30 98H14V68" stroke-width="12"/><path d="M30 82h16V52" stroke-width="12"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="paperEdge" x="-6%" y="-6%" width="112%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="6" result="coarse"/>
+  <feDisplacementMap in="SourceGraphic" in2="coarse" scale="7" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2" result="fine"/>
+  <feDisplacementMap in="d1" in2="fine" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d2"/>
+  <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".55"/>
+</filter></svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 
-  <nav>
-    <a class="logo" href="#">ANAMIKA<span class="logo-rest"> · DESIGN / THINKING</span></a>
-    <div class="navlinks">
-      <a href="#">Home</a>
-      <a href="#work">Work</a>
-      <a href="about.html" data-envelope>About</a>
-      <a href="#cv" data-cv-view>CV</a>
-      <a href="#contact">Contact</a>
+<nav id="nav">
+  <a href="#" class="logo">ANAMIKA <span>◆</span></a>
+  <button class="menu-btn" id="menuBtn">MENU</button>
+  <ul id="menu">
+    <li><a href="#work">Cases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <!-- hidden board: cloned into a dim layer + a sharp layer revealed by the lens -->
+  <template id="board">
+    <svg class="gold-lines" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M160 640 H420 V820 H700"/><path d="M420 640 V560 H560"/><path d="M1180 600 H1320 V780 H1460"/><path d="M1000 830 H1180 V600"/>
+      <path d="M700 820 V900 H1000 V830"/><path d="M1320 600 V500 H1480"/><path d="M160 640 V860 H300"/>
+      <circle cx="420" cy="640" r="4"/><circle cx="700" cy="820" r="4"/><circle cx="1180" cy="600" r="4"/><circle cx="1320" cy="780" r="4"/><circle cx="1000" cy="830" r="4"/><circle cx="560" cy="560" r="4"/><circle cx="1480" cy="500" r="4"/><circle cx="300" cy="860" r="4"/>
+      <path class="string" d="M250 610 Q600 700 1090 640"/><path class="string" d="M1090 640 Q1250 760 1390 735"/><path class="string" d="M610 790 Q800 880 1040 800"/>
+    </svg>
+    <div class="clue note paper" style="left:9%;top:58%;transform:rotate(-4deg)"><span class="pin red" style="left:50%;top:-6px"></span>She notices what others walk past.</div>
+    <div class="clue card paper" style="left:33%;top:74%;transform:rotate(2deg)"><span class="pin" style="left:46%;top:-6px"></span>EXHIBITS <b>A-01 → A-05</b><br>see the map below</div>
+    <div class="clue photo" style="left:64%;top:57%;width:170px;transform:rotate(5deg);box-shadow:0 18px 30px rgba(0,0,0,.6)">
+      <span class="pin" style="left:46%;top:-6px"></span>
+      <svg viewBox="0 0 150 120"><rect width="150" height="120" fill="#1b2a30"/><circle cx="105" cy="30" r="10" fill="#efe2c2"/><path d="M0 95 L35 70 L55 82 L90 55 L150 90 V120 H0z" fill="#0d171b"/><path d="M58 60h34v30H58z" fill="#0d171b"/><path d="M62 52l13-12 13 12z" fill="#0d171b"/><rect x="68" y="66" width="6" height="7" fill="#e8c46a"/><rect x="78" y="66" width="6" height="7" fill="#e8c46a" opacity=".5"/></svg>
+      <span class="cap">where it began</span>
     </div>
-  </nav>
+    <div class="clue paper" style="left:84%;top:66%;width:150px;padding:10px;transform:rotate(-6deg)">
+      <span class="pin red" style="left:44%;top:-6px"></span>
+      <svg viewBox="0 0 130 110"><g fill="none" stroke="#2a2118" stroke-width="1.1"><path d="M10 20 Q40 10 60 30 T120 25"/><path d="M15 60 Q50 40 70 70 T125 60" stroke-dasharray="3 3"/><path d="M20 95 Q60 80 120 100"/></g><circle cx="60" cy="30" r="6" fill="none" stroke="#9b1d24" stroke-width="1.6"/><circle cx="70" cy="70" r="6" fill="none" stroke="#9b1d24" stroke-width="1.6"/><path d="M60 30 L70 70" stroke="#9b1d24" stroke-dasharray="4 3"/></svg>
+      <div class="typed" style="font-size:.66rem;letter-spacing:.14em;margin-top:4px">ROUTE · SHEET 03</div>
+    </div>
+    <div class="clue card paper" style="left:76%;top:84%;transform:rotate(1deg)">OBSERVE → QUESTION<br>→ <b>CONNECT</b> → REIMAGINE</div>
+    <div class="clue" style="left:22%;top:79%;width:70px;opacity:.75">
+      <svg viewBox="0 0 70 80" fill="none" stroke="#e7d9b9" stroke-width="1.2"><path d="M35 10c-14 0-24 10-24 26 0 10 2 18 6 26"/><path d="M35 16c-10 0-18 8-18 20 0 12 3 22 9 32"/><path d="M35 22c-7 0-12 6-12 14 0 14 4 24 10 34"/><path d="M35 28c-4 0-6 4-6 8 0 12 3 24 8 32"/><path d="M35 34c0 14 2 26 8 36"/><path d="M35 10c14 0 24 10 24 26 0 8-1 16-4 24"/><path d="M35 16c10 0 18 8 18 20 0 10-2 20-5 28"/><path d="M35 22c7 0 12 6 12 14 0 12-2 22-6 32"/></svg>
+    </div>
+    <div class="clue card paper" style="left:3%;top:84%;transform:rotate(-2deg)">CASE № <b>SDM-25</b><br>STATUS: OPEN</div>
+    <div class="clue note paper" style="left:47%;top:55%;width:170px;font-size:1.3rem;--tint:#a9bcb0;transform:rotate(3deg)"><span class="pin" style="left:48%;top:-6px"></span>Why is it designed <u>this</u> way?</div>
+    <div class="clue paper" style="left:21%;top:63%;width:190px;padding:10px 12px;transform:rotate(3deg)">
+      <span class="pin" style="left:46%;top:-6px"></span>
+      <div style="font-family:var(--display);font-size:.95rem;letter-spacing:.12em;border-bottom:1.5px solid #2a2118;padding-bottom:3px">THE CHRONICLE</div>
+      <div style="font-family:var(--display);font-size:.78rem;line-height:1.15;margin:6px 0 5px;font-weight:700">DESIGNER ASKS: “WHO WAS THIS BUILT FOR?”</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><i style="height:30px;background:repeating-linear-gradient(#2a211855 0 1px,transparent 1px 5px)"></i><i style="height:30px;background:#2a211833"></i></div>
+    </div>
+    <div class="clue paper" style="left:53%;top:79%;width:200px;padding:10px;transform:rotate(-2deg)">
+      <span class="pin red" style="left:46%;top:-6px"></span>
+      <div class="typed" style="font-size:.62rem;letter-spacing:.16em;text-align:center;margin-bottom:4px">THE STUDIO · FIRST FLOOR</div>
+      <svg viewBox="0 0 180 80" fill="none" stroke="#2a2118" stroke-width="1.6"><rect x="4" y="4" width="172" height="72"/><path d="M60 4V50M120 4V76M4 50H60M60 40H120M150 40H176"/><path d="M60 62v14" stroke-width="1"/><circle cx="92" cy="60" r="4" fill="#9b1d24" stroke="none"/><g font-family="Special Elite" font-size="7" fill="#2a2118" stroke="none"><text x="12" y="26">RESEARCH</text><text x="70" y="24">IDEAS</text><text x="128" y="24">PROTOS</text><text x="12" y="66">ARCHIVE</text></g></svg>
+    </div>
+    <div class="clue card paper" style="left:39%;top:62%;transform:rotate(-3deg)"><span class="pin" style="left:46%;top:-6px"></span>CLUE NOTE <b>#7</b><br><span style="font-family:var(--hand);font-size:1.3rem;letter-spacing:0">the answer is rarely<br>where everyone looks</span></div>
+    <div class="clue paper" style="left:79%;top:40%;width:150px;padding:12px;text-align:center;transform:rotate(4deg)">
+      <span class="pin red" style="left:46%;top:-6px"></span>
+      <svg viewBox="0 0 120 70" fill="none" stroke="#2a2118" stroke-width="1.5"><path d="M20 34 H100 V64 H20Z" fill="#c9a96b"/><path d="M14 22 L106 10 L108 22 L16 34Z" fill="#d8bf8a" transform="rotate(-8 20 30)"/><path d="M52 50h16" /><g stroke="#9b1d24" stroke-width="1.2"><path d="M40 20 l-6 -10M60 16 v-12M80 18 l8 -10"/></g><text x="60" y="60" font-family="Special Elite" font-size="7" fill="#2a2118" stroke="none" text-anchor="middle">PROBLEMS · DO NOT OPEN</text></svg>
+      <div style="font-family:var(--hand);font-size:1.25rem;line-height:1;margin-top:4px">opened it anyway.</div>
+    </div>
+  </template>
+  <div class="layer dim" id="dim"></div>
+  <div class="layer sharp" id="sharp"></div>
 
-  <header class="top">
-    <div class="hero reveal">
-      <p class="eyebrow">Strategic Design Management · Portfolio</p>
-      <h1>Looking closer.<br>Thinking <em>deeper.</em></h1>
-      <div class="hero-bottom">
-        <p class="intro">Hi, I’m <strong>Anamika</strong>. I explore the connections between people, systems and experiences — using design to question what exists and imagine what could be.</p>
-        <a class="scroll" href="#work">SCROLL TO EXPLORE ↓</a>
+  <div class="hero-title">
+    <span class="kicker">The case files of</span>
+    <h1>ANAMIKA</h1>
+    <div class="ornament"><svg viewBox="0 0 22 12"><path d="M11 0l5 6-5 6-5-6z" fill="currentColor"/></svg></div>
+    <p class="tag">Looking closer. <em>Thinking deeper.</em></p>
+  </div>
+
+  <div class="hint" id="hint">move the glass — look closer</div>
+
+  <div class="lens" id="lens" aria-hidden="true">
+    <svg viewBox="-10 -10 430 430">
+      <defs>
+        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".35" stop-color="#c6a15b"/><stop offset=".7" stop-color="#7c5d26"/><stop offset="1" stop-color="#d8b670"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a2f1c"/><stop offset=".5" stop-color="#2e160c"/><stop offset="1" stop-color="#4a2414"/></linearGradient>
+        <radialGradient id="glass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#9fc" stop-opacity=".06"/></radialGradient>
+      </defs>
+      <g transform="translate(240 240) rotate(45)">
+        <rect x="-14" y="-8" width="28" height="34" rx="4" fill="url(#brass)"/>
+        <rect x="-17" y="24" width="34" height="12" rx="3" fill="url(#brass)"/>
+        <rect x="-15" y="34" width="30" height="130" rx="14" fill="url(#wood)"/>
+        <rect x="-15" y="34" width="8" height="130" rx="4" fill="#fff" opacity=".08"/>
+        <rect x="-17" y="160" width="34" height="10" rx="4" fill="url(#brass)"/>
+      </g>
+      <circle cx="130" cy="130" r="130" fill="url(#glass)"/>
+      <circle cx="130" cy="130" r="130" fill="none" stroke="url(#brass)" stroke-width="16"/>
+      <circle cx="130" cy="130" r="122" fill="none" stroke="#3b2a10" stroke-width="2" opacity=".6"/>
+      <circle cx="130" cy="130" r="138" fill="none" stroke="#2a1d08" stroke-width="1.5" opacity=".5"/>
+      <path d="M45 85 A100 100 0 0 1 110 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+    </svg>
+  </div>
+
+  <div class="hero-foot">
+    <div class="meta">STRATEGIC DESIGN MANAGEMENT<br>NATIONAL INSTITUTE OF DESIGN</div>
+    <a href="#statement" class="scroll">OPEN THE FILE<i></i></a>
+    <div class="meta" style="text-align:right">FIVE CASES<br>ONE WAY OF LOOKING</div>
+  </div>
+</section>
+
+<!-- ================= STATEMENT ================= -->
+<section id="statement">
+  <span class="kicker reveal">Statement of the investigator</span>
+  <blockquote class="reveal">“I explore the connections between <em>people, systems and experiences</em> — using design to question what exists, and to imagine what could be.”</blockquote>
+  <div class="method reveal"><span>OBSERVE</span><i></i><span>QUESTION</span><i></i><span class="on">CONNECT<span class="note"><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M14 19 C10 12 16 7 12 1"/><path d="M8 5 L12 1 L15 6"/></svg>where the string ties together</span></span><i></i><span>REIMAGINE</span></div>
+</section>
+
+<!-- ================= WORK / MAP ================= -->
+<section id="work">
+  <div class="head reveal">
+    <span class="kicker">Selected work</span>
+    <h2>The <em>Investigation</em></h2>
+    <div class="ornament"><svg viewBox="0 0 22 12"><path d="M11 0l5 6-5 6-5-6z" fill="currentColor"/></svg></div>
+    <p>Five cases, charted across one realm. Select a landmark to travel there and open its file.</p>
+  </div>
+
+  <div class="investigation">
+    <div class="map-frame reveal">
+      <div class="shadow"></div>
+      <span class="pin" style="left:22px"></span><span class="pin red" style="right:22px"></span>
+      <button class="zoom-out" id="zoomOut">⤢ &nbsp;VIEW THE WHOLE REALM</button>
+      <div class="paper sheet"><svg id="map" viewBox="0 0 1400 900" role="img" aria-label="Illustrated map of the five project locations"></svg></div>
+    </div>
+
+    <div class="file reveal" id="file">
+      <div class="tab">CASE FILE · <span id="fTab">01</span></div>
+      <div class="folder">
+        <div class="paper doc creased" id="fDoc"></div>
       </div>
-    </div>
-    <a class="sun" href="about.html" data-envelope aria-label="About Anamika" title="About me"></a><svg class="cactus" aria-hidden="true"><use href="#cactus"/></svg><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#1e4a3c" d="M0 150V70C150 20 300 30 450 80S800 125 1200 40V150z"/><path fill="#b9581f" d="M0 150V108C250 72 500 132 760 102S1050 82 1200 102V150z"/></svg>
-  </header>
-
-  <div class="ticker">
-    <div class="wrap words">
-      <span>OBSERVE</span><b>✳</b><span>QUESTION</span><b>✳</b><span>CONNECT</span><b>✳</b><span>REIMAGINE</span>
     </div>
   </div>
 
-  <main>
-    <section id="work">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Selected work<span style="color:var(--gold)">.</span></h2>
-          <p>01 — 05 / PROJECTS</p>
+  <div class="ledger reveal">
+    <span class="kicker">Case index</span>
+    <table id="ledger"></table>
+  </div>
+</section>
+
+<!-- ================= GAP ================= -->
+<section id="gap">
+  <div class="gap-row reveal">
+    <div class="side left"><small>PEOPLE SAY</small>“This is what we actually need.”</div>
+    <div class="vs">VS.</div>
+    <div class="side right"><small>THE WORLD SAYS</small>“This is how it was designed.”</div>
+  </div>
+  <h3 class="reveal">My work lives in <em>the gap.</em></h3>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section id="about">
+  <div class="profile">
+    <div class="dossier reveal">
+      <div class="tab">SUBJECT 01</div>
+      <div class="folder"><div class="paper doc creased">
+        <div class="top">
+          <div class="polaroid">
+            <svg viewBox="0 0 100 110"><rect width="100" height="110" fill="#b9a27a"/><circle cx="50" cy="44" r="20" fill="#3a3128"/><path d="M29 42c0-17 11-26 22-26s23 9 22 28c-2-6-6-9-10-10-8 5-21 5-28 1-3 2-5 4-6 7z" fill="#211b15"/><path d="M10 110c4-24 21-34 40-34s36 10 40 34z" fill="#3a3128"/><path d="M29 44c-4 13-2 29 2 37l-8 2c-4-11-3-28 6-39zM71 44c4 13 2 29-2 37l8 2c4-11 3-28-6-39z" fill="#211b15"/></svg>
+            <span>A.</span>
+          </div>
+          <div><h3>Anamika</h3><div class="sub">PERSON OF INTEREST</div><span class="stamp">UNDER INVESTIGATION</span></div>
         </div>
-
-        <div class="projects">
-          <div>
-            <a class="project" href="./service-design/">
-              <div class="project-visual visual-three">
-                <span class="project-number">01 / SERVICE DESIGN</span>
-                <div class="orb"></div>
-              </div>
-              <div class="project-meta">
-                <div><h3>Designing Connections</h3><p>From Hinge to Belong · Service design &amp; companionship</p></div>
-                <span class="project-arrow">↗</span>
-              </div>
-            </a>
-            <div class="project-links">
-              <a href="./service-design/">Case study</a>
-              <a href="./service-design/#prototypes">Prototyping</a>
-              <a href="./service-design/#designing">App prototype</a>
-              <a href="./service-design/#ecosystem">Service blueprint</a>
-            </div>
-          </div>
-
-          <div>
-            <a class="project" href="./terms-and-conditions/">
-              <div class="project-visual visual-one">
-                <span class="project-number">02 / HUMAN BEHAVIOUR</span>
-                <div class="orb"></div>
-              </div>
-              <div class="project-meta">
-                <div><h3>Reading a Place</h3><p>Human Behaviour · Tourism & public spaces</p></div>
-                <span class="project-arrow">↗</span>
-              </div>
-            </a>
-            <div class="project-links">
-              <a href="./terms-and-conditions/">Case study</a>
-              <a href="./terms-and-conditions/#resources">Poster</a>
-              <a href="./terms-and-conditions/#whitepaper-book">White paper</a>
-            </div>
-          </div>
-
-          <div>
-            <a class="project" href="./wellness/">
-              <div class="project-visual visual-two">
-                <span class="project-number">03 / WELLNESS SYSTEMS</span>
-                <div class="orb"></div>
-              </div>
-              <div class="project-meta">
-                <div><h3>Beyond Wellbeing</h3><p>Wellness Tourism · Systems & strategy</p></div>
-                <span class="project-arrow">↗</span>
-              </div>
-            </a>
-            <div class="project-links">
-              <a href="./wellness/">Case study</a>
-              <a href="./wellness/presentation.html">Full presentation</a>
-              <a href="./wellness/research-poster.html">Poster</a>
-            </div>
-          </div>
-
-          <div>
-            <a class="project" href="./koo-and-kie/">
-              <div class="project-visual visual-four">
-                <span class="project-number">04 / BRAND & STRATEGY</span>
-                <div class="orb"></div>
-              </div>
-              <div class="project-meta">
-                <div><h3>Koo &amp; Kie</h3><p>Brand &amp; product · Identity &amp; go-to-market</p></div>
-                <span class="project-arrow">↗</span>
-              </div>
-            </a>
-            <div class="project-links">
-              <a href="./koo-and-kie/">Case study</a>
-              <a href="./koo-and-kie/#identity">Brand identity</a>
-              <a href="./koo-and-kie/#packaging">Packaging</a>
-            </div>
-          </div>
-          <div>
-            <a class="project" href="./pocketgami/">
-              <div class="project-visual visual-five">
-                <span class="project-number">05 / DESIGN FOR ONE</span>
-                <div class="orb"></div>
-              </div>
-              <div class="project-meta">
-                <div><h3>Pocketgami</h3><p>Design for One · Anxiety, ritual &amp; origami</p></div>
-                <span class="project-arrow">↗</span>
-              </div>
-            </a>
-            <div class="project-links">
-              <a href="./pocketgami/">Case study</a>
-              <a href="./pocketgami/#prototypes">Prototypes</a>
-              <a href="./pocketgami/poster.html">Poster</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow">A little about me</p>
-          <h2>Curious by nature.<br><em>Strategic by design.</em></h2>
-        </div>
-        <div class="about-copy">
-          <p>I'm a design student exploring how design can make sense of complex problems, reveal overlooked perspectives and create more thoughtful experiences.</p>
-          <p>My approach brings together observation, research, creative thinking and systems-level perspectives. I'm interested in the space between what people need and how the world is designed.</p>
-          <div class="tags">
-            <span>Design Strategy</span><span>Service Design</span>
-            <span>Systems Thinking</span><span>Brand Strategy</span>
-            <span>Human Behaviour</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="eyebrow">Have a project or opportunity?</p>
-      <h2>Let's make<br>something <em>matter.</em></h2>
-      <div class="contact-links">
-        <a class="email" href="mailto:anamika_a@nid.edu">anamika_a@nid.edu ↗</a>
-        <a class="email" href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="email" href="Anamika_CV.pdf" target="_blank" rel="noopener" data-cv-view>View CV ↗</a>
-        <a class="email" href="Anamika_CV.pdf" download="Anamika_CV.pdf">Download CV ↓</a>
-      </div>
+        <div class="row"><span>DISCIPLINE</span><span>Strategic Design Management</span></div>
+        <div class="row"><span>LAST SEEN</span><span>National Institute of Design</span></div>
+        <div class="row"><span>BATCH</span><span>SDM · 2025</span></div>
+        <div class="row"><span>PRIOR</span><span>NIFT</span></div>
+        <div class="row"><span>MOTIVE</span><span>The gap between need &amp; design</span></div>
+        <div class="row"><span>KNOWN HABIT</span><span>Questions everything. Overthinks — on purpose.</span></div>
+        <div class="row"><span>SIGNATURE</span><span>Leaves no loop open</span></div>
+        <div class="row" style="border:none"><span>METHOD</span><span>Observe · Question · Connect · Reimagine</span></div>
+      </div></div>
     </div>
-  </section>
 
-  <div class="site-end">
-    <div class="wrap">
-      <footer>
-        <span>© 2026 · Anamika · Design portfolio<br><span class="tagline">Made with curiosity, not certainty.</span></span>
-        <div class="pf-links" role="navigation" aria-label="Portfolio"><a href="index.html#work">← All projects</a><a href="about.html">About</a><a href="#cv" data-cv-view>CV</a><a href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a><a href="#">Back to top ↑</a></div>
-      </footer>
+    <div class="testimony reveal">
+      <span class="kicker">Subject profile</span>
+      <h3>Question everything.<br><em>Close every loop.</em></h3>
+      <p>I'm something of a Pandora's box. Lift the lid on one question and a dozen problems come tumbling out — the ones hiding behind what everyone else accepts as “just how it is.”</p>
+      <p>I put that overthinking to work. I trace each problem back to its cause, follow the threads between people and systems, and design solutions that close the loop instead of leaving loose ends.</p>
+      <span class="loop">overthinking, put to good use ↺</span><br>
+      <a class="more" href="about.html">READ THE FULL FILE →</a>
+      <div class="tags-line" id="tags">
+        <svg class="wire" viewBox="0 0 600 30" preserveAspectRatio="none"><path d="M0 4 Q300 30 600 4"/></svg>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="lamp"></div>
+  <div class="head reveal" id="cv" style="margin-bottom:6vh">
+    <span class="kicker">Final exhibit</span>
+    <h2>Have a <em>lead?</em></h2>
+    <div class="ornament"><svg viewBox="0 0 22 12"><path d="M11 0l5 6-5 6-5-6z" fill="currentColor"/></svg></div>
+  </div>
+  <div class="desk reveal">
+    <div class="bag">
+      <div class="paper lbl">
+        <div class="typed">EVIDENCE · ITEM <b>A-17</b></div>
+        <strong>Curriculum Vitae</strong>
+        <div class="typed" style="font-size:.66rem;margin-bottom:12px">FOUND AT: NID · NIFT</div>
+        <div class="btns"><button id="openCv">VIEW</button><a href="Anamika_CV.pdf" download>DOWNLOAD ↓</a></div>
+      </div>
+    </div>
+    <div class="paper prop-tag">NID · SDM '25</div>
+    <svg class="prop-key" viewBox="0 0 220 80" aria-hidden="true">
+      <defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset=".5" stop-color="#b8924a"/><stop offset="1" stop-color="#6b4f1d"/></linearGradient></defs>
+      <circle cx="40" cy="40" r="28" fill="none" stroke="url(#kg)" stroke-width="9"/><circle cx="40" cy="40" r="11" fill="none" stroke="url(#kg)" stroke-width="4"/>
+      <rect x="66" y="35" width="142" height="10" rx="4" fill="url(#kg)"/><path d="M180 45h10v20h-10zM196 45h12v14h-12zM164 45h8v10h-8z" fill="url(#kg)"/>
+    </svg>
+    <div class="envelope">
+      <span class="seal">A</span>
+      <div class="k">SEND A TIP · CONFIDENTIAL</div>
+      <h3>Let's open a new case together.</h3>
+      <p>Working on a problem that needs a closer look? I'd love to hear about it.</p>
+      <a class="cline" href="mailto:anamika_a@nid.edu"><small>EMAIL</small><span>anamika_a@nid.edu ↗</span></a>
+      <a class="cline" href="https://www.linkedin.com/in/anamika-sdm" target="_blank" rel="noopener"><small>LINKEDIN</small><span>/in/anamika-sdm ↗</span></a>
+      <a class="cline" href="Anamika_CV.pdf" target="_blank" rel="noopener"><small>CV · PDF</small><span>Open file ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="end">THIS CASE REMAINS <em>OPEN</em></div>
+  <div class="small">© <span id="yr"></span> ANAMIKA · <a href="#">BACK TO TOP ↑</a></div>
+</footer>
+
+<div class="modal" id="planModal" role="dialog" aria-modal="true" aria-label="District plan"><div class="paper sheet" style="max-width:1000px"><div class="bar"><span id="planTitle">DISTRICT PLAN</span><span><button id="closePlan">CLOSE ×</button></span></div><div id="planBig"></div></div></div>
+<div class="modal" id="cvModal" role="dialog" aria-modal="true" aria-label="CV preview">
+  <div class="paper sheet">
+    <div class="bar"><span>EVIDENCE A-17 · CURRICULUM VITAE</span><span>
+      <a href="Anamika_CV.pdf" target="_blank" rel="noopener">OPEN PDF ↗</a>
+      <a href="Anamika_CV.pdf" download>DOWNLOAD ↓</a>
+      <button id="closeCv">CLOSE ×</button></span></div>
+    <img src="images/anamika-cv.png" alt="Anamika's CV — education at NID and NIFT, academic projects and experience">
+  </div>
+</div>
+
 <script>
-(() => {
-  // Clicking "About" turns the hero sun into an envelope seal, opens the
-  // envelope and hands over to about.html, which unfolds the letter.
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ease = 'cubic-bezier(.22,.7,.18,1)';
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+(function(){
+const B = '';
+const INK = '#2a2118';
+const CASES = [
+  {n:'01', title:'Hinge to Belong', cat:'Service Design', place:'Hinge Crossing', x:468, y:188, lx:-10, ly:-24, anchor:'end',
+   desc:'Designing connections — a service that rethinks companionship and how people come to feel they belong.',
+   links:[['Case study',B+'service-design/'],['Prototyping',B+'service-design/#prototypes'],['App prototype',B+'service-design/#designing'],['Service blueprint',B+'service-design/#ecosystem']],
+   art:`<circle cx="95" cy="80" r="34"/><circle cx="205" cy="80" r="34"/><circle cx="95" cy="70" r="11"/><path d="M75 102c4-16 36-16 40 0"/><circle cx="205" cy="70" r="11"/><path d="M185 102c4-16 36-16 40 0"/><path d="M129 80 C150 55 150 105 171 80" stroke="#9b1d24" stroke-width="2.2"/><circle cx="150" cy="80" r="5" fill="#9b1d24" stroke="none"/><path d="M40 150 H260" stroke-dasharray="2 5"/>`},
+  {n:'02', title:'Reading a Place', cat:'Human Behaviour', place:'Old Town Square', x:648, y:262, lx:16, ly:-16, anchor:'start',
+   desc:'How visitors and locals read, use and quietly reshape public space — through field research, a poster and a white paper.',
+   links:[['Case study',B+'terms-and-conditions/'],['Poster',B+'terms-and-conditions/#resources'],['White paper',B+'terms-and-conditions/#whitepaper-book']],
+   art:`<path d="M20 40 H280 M20 90 H280 M20 140 H280 M70 20 V160 M150 20 V160 M230 20 V160" opacity=".5"/><rect x="88" y="50" width="44" height="28" fill="url(#hatch)"/><rect x="168" y="100" width="44" height="28" fill="url(#hatch)"/><circle cx="110" cy="115" r="4" fill="${INK}"/><circle cx="122" cy="120" r="4" fill="${INK}"/><circle cx="190" cy="62" r="4" fill="${INK}"/><path d="M110 115 Q150 70 190 62" stroke="#9b1d24" stroke-dasharray="5 4" stroke-width="1.8"/><circle cx="190" cy="62" r="12" stroke="#9b1d24" stroke-width="1.8"/>`},
+  {n:'03', title:'Beyond Wellbeing', cat:'Wellness Systems', place:'Wellness Springs', x:808, y:392, lx:0, ly:34, anchor:'middle',
+   desc:'Investigating the wellness-tourism system — who it serves, what it sells, and what it quietly leaves out.',
+   links:[['Case study',B+'wellness/'],['Full presentation',B+'wellness/presentation.html'],['Research poster',B+'wellness/research-poster.html']],
+   art:`<circle cx="150" cy="90" r="20"/><circle cx="150" cy="90" r="38"/><circle cx="150" cy="90" r="56" stroke-dasharray="3 4"/><circle cx="150" cy="90" r="74" opacity=".5"/><path d="M150 68 C166 80 166 100 150 112 C134 100 134 80 150 68z" fill="url(#hatch)"/><path d="M150 68 V112"/><circle cx="206" cy="90" r="5" fill="#9b1d24" stroke="none"/><circle cx="111" cy="52" r="5" fill="#9b1d24" stroke="none"/>`},
+  {n:'04', title:'Koo & Kie', cat:'Brand & Strategy', place:'Koo & Kie Market', x:566, y:470, lx:16, ly:6, anchor:'start',
+   desc:'Building a brand from the ground up — identity, packaging and a go-to-market strategy.',
+   links:[['Case study',B+'koo-and-kie/'],['Brand identity',B+'koo-and-kie/#identity'],['Packaging',B+'koo-and-kie/#packaging']],
+   art:`<path d="M100 60 L150 40 L200 60 L200 130 L150 150 L100 130 Z"/><path d="M100 60 L150 80 L200 60 M150 80 V150"/><path d="M150 80 L200 60 L200 130 L150 150Z" fill="url(#hatch)"/><text x="125" y="122" font-family="Cinzel,serif" font-size="18" fill="${INK}" stroke="none" text-anchor="middle" transform="skewY(14) translate(0 -30)">K&amp;K</text><path d="M118 49 L168 69" stroke="#9b1d24" stroke-width="2"/>`},
+  {n:'05', title:'Pocketgami', cat:'Design for One', place:'Isle of One', x:178, y:478, lx:0, ly:36, anchor:'middle',
+   desc:'A pocket-sized ritual — origami as a calm, tactile response to anxiety, designed around one person.',
+   links:[['Case study',B+'pocketgami/'],['Prototypes',B+'pocketgami/#prototypes'],['Poster',B+'pocketgami/poster.html']],
+   art:`<path d="M150 25 L205 90 L150 155 L95 90 Z"/><path d="M150 25 L205 90 H150 Z" fill="url(#hatch)"/><path d="M150 25 V155 M95 90 H205"/><path d="M95 90 L150 155 L150 90Z" opacity=".6"/><circle cx="240" cy="45" r="4" fill="#9b1d24" stroke="none"/><path d="M240 45 Q220 70 205 90" stroke="#9b1d24" stroke-dasharray="4 4"/>`}
+];
 
-  document.querySelectorAll('a[data-envelope]').forEach(a => a.addEventListener('click', e => {
-    if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault();
-    play(a.href);
-  }));
+document.getElementById('yr').textContent = new Date().getFullYear();
 
-  async function play(href) {
-    const vw = innerWidth, vh = innerHeight;
-    const W = Math.min(380, vw * .82), H = W * .64, S = Math.round(W * .2);
-    const sun = document.querySelector('.sun');
-    const from = sun ? sun.getBoundingClientRect() : {left: vw / 2 - 60, top: vh / 2 - 60, width: 120, height: 120};
+/* nav */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const menu = document.getElementById('menu');
+document.getElementById('menuBtn').onclick = () => menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
 
-    const ov = document.createElement('div');
-    ov.className = 'env-overlay';
-    ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = `<div class="env" style="width:${W}px;height:${H}px;margin:${-H / 2}px 0 0 ${-W / 2}px;opacity:0">
-        <div class="env-back"></div>
-        <div class="env-letter"><small>A note for you</small><b>About</b><i>— Anamika</i></div>
-        <div class="env-front"></div><div class="env-flap"></div></div>
-      <div class="env-seal" style="left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px"><div class="sunface"></div><span>A.</span></div>`;
-    document.body.appendChild(ov);
-    document.body.style.overflow = 'hidden';
-    if (sun) sun.style.visibility = 'hidden';
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    const env = ov.querySelector('.env'), seal = ov.querySelector('.env-seal');
-    const flap = ov.querySelector('.env-flap'), letter = ov.querySelector('.env-letter');
-    const sealX = vw / 2 - S / 2, sealY = vh / 2 - H / 2 + H * .56 - S / 2;
-
-    // 1. the sun travels to the centre and settles as a wax seal
-    ov.animate([{background: 'rgba(244,234,223,0)'}, {background: 'rgba(244,234,223,.97)'}], {duration: 700, fill: 'forwards'});
-    env.animate([{opacity: 0, transform: 'scale(.9) translateY(14px)'}, {opacity: 1, transform: 'none'}], {duration: 650, delay: 450, easing: ease, fill: 'forwards'});
-    await seal.animate([{left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px'},
-                        {left: sealX + 'px', top: sealY + 'px', width: S + 'px', height: S + 'px'}],
-                       {duration: 850, easing: ease, fill: 'forwards'}).finished;
-    seal.querySelector('.sunface').animate([{opacity: 1}, {opacity: 0}], {duration: 350, fill: 'forwards'});
-    await seal.querySelector('span').animate([{opacity: 0, transform: 'scale(1.2)'}, {opacity: 1, transform: 'none'}], {duration: 350, fill: 'forwards'}).finished;
-
-    // 2. press, then break the seal and lift the flap
-    await seal.animate([{transform: 'scale(1)'}, {transform: 'scale(.9)'}, {transform: 'scale(1)'}], {duration: 320, easing: 'ease-in-out'}).finished;
-    await wait(60);
-    seal.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-10px) scale(1.15) rotate(-8deg)'}], {duration: 380, easing: 'ease-in', fill: 'forwards'});
-    const open = flap.animate([{transform: 'rotateX(0deg)'}, {transform: 'rotateX(180deg)'}], {duration: 600, easing: ease, fill: 'forwards'});
-    await wait(280);
-    flap.style.zIndex = 1;
-    await open.finished;
-
-    // 3. the letter rises out of the envelope...
-    const lh = letter.offsetHeight, rise = -lh * .62;
-    await letter.animate([{transform: 'translateY(0)'}, {transform: `translateY(${rise}px)`}], {duration: 560, easing: ease, fill: 'forwards'}).finished;
-    letter.style.zIndex = 5;
-
-    // ...and opens out to fill the page
-    const r = letter.getBoundingClientRect();
-    const dx = vw / 2 - (r.left + r.width / 2), dy = vh / 2 - (r.top + r.height / 2);
-    const scale = Math.max(vw / r.width, vh / r.height) * 1.15;
-    for (const el of [ov.querySelector('.env-back'), ov.querySelector('.env-front'), flap]) el.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'});
-    [...letter.children].forEach(c => c.animate([{opacity: 1}, {opacity: 0}], {duration: 300, fill: 'forwards'}));
-    await letter.animate([{transform: `translateY(${rise}px)`}, {transform: `translate(${dx}px, ${rise + dy}px) scale(${scale})`}], {duration: 600, easing: ease, fill: 'forwards'}).finished;
-
-    try { sessionStorage.setItem('envelope', '1'); } catch (e) {}
-    location.href = href;
+/* ================= HERO LENS ================= */
+const hero = document.getElementById('hero');
+const tpl = document.getElementById('board');
+const dim = document.getElementById('dim'), sharp = document.getElementById('sharp');
+dim.appendChild(tpl.content.cloneNode(true)); sharp.appendChild(tpl.content.cloneNode(true));
+const lens = document.getElementById('lens'), hint = document.getElementById('hint');
+const ZOOM = 1.45;
+let tx, ty, cx, cy, userMoved = false, lastMove = 0, t0 = performance.now();
+const R = () => lens.offsetWidth/2;
+function rest(){ const w = hero.clientWidth, h = hero.clientHeight; return [w*0.6, h*0.72]; }
+[tx,ty] = rest(); cx = tx; cy = ty;
+function follow(clientX, clientY){
+  const r = hero.getBoundingClientRect();
+  if(clientY < r.top || clientY > r.bottom || clientX < r.left || clientX > r.right) return;
+  tx = clientX - r.left; ty = clientY - r.top; lastMove = performance.now();
+  if(!userMoved){ userMoved = true; hint.style.opacity = 0; }
+}
+// listen on the whole window so overlays or iframes never swallow the movement
+addEventListener('mousemove', e => follow(e.clientX, e.clientY), {passive:true});
+addEventListener('pointermove', e => { if(e.pointerType !== 'touch') follow(e.clientX, e.clientY); }, {passive:true});
+// touch: tap or drag on the hero to move the glass
+hero.addEventListener('touchmove', e => { const t = e.touches[0]; if(t) follow(t.clientX, t.clientY); }, {passive:true});
+hero.addEventListener('touchstart', e => { const t = e.touches[0]; if(t) follow(t.clientX, t.clientY); }, {passive:true});
+function frame(now){
+  if(userMoved && performance.now() - lastMove > 4000){ userMoved = false; t0 = performance.now() - 0; }
+  if(!userMoved){ // idle drift
+    const t = (now - t0)/1000, [rx,ry] = rest(), w = hero.clientWidth;
+    tx = rx + Math.sin(t*.35)*w*.22; ty = ry + Math.sin(t*.7)*40;
   }
+  cx += (tx-cx)*.12; cy += (ty-cy)*.12;
+  const r = R();
+  lens.style.transform = `translate(${cx-r}px,${cy-r}px)`;
+  sharp.style.transformOrigin = `${cx}px ${cy}px`;
+  sharp.style.transform = `scale(${ZOOM})`;
+  sharp.style.clipPath = `circle(${(r-6)/ZOOM}px at ${cx}px ${cy}px)`;
+  if(!userMoved){ hint.style.left = (cx + r*.75) + 'px'; hint.style.top = (cy - r - 10) + 'px'; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 
-  // coming back with the browser's back button: put the sun back
-  addEventListener('pageshow', e => {
-    if (!e.persisted) return;
-    document.querySelectorAll('.env-overlay').forEach(o => o.remove());
-    document.body.style.overflow = '';
-    const sun = document.querySelector('.sun');
-    if (sun) sun.style.visibility = '';
-  });
-})();
-</script>
-  <div class="cv-view" id="cvView" hidden role="dialog" aria-modal="true" aria-labelledby="cvViewTitle">
-    <div class="cv-sheet">
-      <div class="cv-top">
-        <div><b id="cvViewTitle">Curriculum vitae</b><small>Anamika · one page</small></div>
-        <div class="cv-acts">
-          <a href="Anamika_CV.pdf" download="Anamika_CV.pdf">Download PDF ↓</a>
-          <a href="Anamika_CV.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
-          <button type="button" id="cvViewClose" aria-label="Close CV">Close ×</button>
-        </div>
-      </div>
-      <div class="cv-page"><img src="images/anamika-cv.png" width="1489" height="2105" alt="Anamika’s CV: professional summary, core skills, education at NID and NIFT, academic projects and experience" loading="lazy"></div>
-    </div>
-  </div>
-<script>
-(() => {
-  // View the CV in place; download stays a separate choice.
-  const box = document.getElementById('cvView'), closeBtn = document.getElementById('cvViewClose');
-  let last = null;
-  const open = a => { last = a; box.hidden = false; document.body.style.overflow = 'hidden'; box.scrollTop = 0; closeBtn.focus(); };
-  const close = () => { box.hidden = true; document.body.style.overflow = ''; last && last.focus(); };
-  document.querySelectorAll('[data-cv-view]').forEach(a => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); open(a);
-  }));
-  closeBtn.addEventListener('click', close);
-  box.addEventListener('click', e => { if (e.target === box) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
-  if (location.hash === '#cv') open(document.querySelector('[data-cv-view]'));
+/* ================= REALM MAP ================= */
+const f1 = v => (+v).toFixed(1);
+function rng(s){ return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function blob(cx,cy,rx,ry,seed,amp,n=140,kmax=16,pw=.75){
+  const r = rng(seed), h = [];
+  for(let k=2;k<=kmax;k++) h.push({k, a:(r()*2-1)*amp/Math.pow(k,pw), p:r()*6.283});
+  const pts = [];
+  for(let i=0;i<n;i++){ const t=i/n*6.283; let f=1; h.forEach(o=>f+=o.a*Math.sin(o.k*t+o.p)); pts.push([cx+rx*f*Math.cos(t), cy+ry*f*Math.sin(t)]); }
+  return pts;
+}
+function smooth(p, closed=true){
+  const n=p.length; let d=`M${f1(p[0][0])},${f1(p[0][1])}`;
+  const last = closed ? n : n-1;
+  for(let i=0;i<last;i++){
+    const g = j => closed ? p[(j+n)%n] : p[Math.max(0,Math.min(n-1,j))];
+    const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+    d+=` C${f1(p1[0]+(p2[0]-p0[0])/6)},${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)},${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])},${f1(p2[1])}`;
+  }
+  return closed ? d+'Z' : d;
+}
+function inside(pt, poly){ let c=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi]=poly[i],[xj,yj]=poly[j]; if(((yi>pt[1])!=(yj>pt[1])) && (pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi)) c=!c; } return c; }
+function meander(pts, seed, amp=7, sub=4){
+  const r = rng(seed), out=[];
+  for(let i=0;i<pts.length-1;i++){
+    const [ax,ay]=pts[i],[bx,by]=pts[i+1], dx=bx-ax, dy=by-ay, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L;
+    for(let k=0;k<sub;k++){ const t=k/sub, o=(k? (r()-.5)*2*amp : 0); out.push([ax+dx*t+nx*o, ay+dy*t+ny*o]); }
+  }
+  out.push(pts[pts.length-1]); return out;
+}
+
+const W=1400, H=900, SEA='#cbc0a0', LAND='#e8d9b5', WATER='#a9b9ac', RED='#9b1d24';
+const GEO = [
+  {x:640, y:410, icon:'castle', lab:58},
+  {x:770, y:232, icon:'walled', lab:54},
+  {x:1040,y:478, icon:'temple', lab:50},
+  {x:830, y:640, icon:'market', lab:48},
+  {x:150, y:772, icon:'light',  lab:52}
+];
+
+const main = blob(600,440,390,320,9,.075,320,40,.5);
+const north = blob(860,215,140,80,74,.08,140,24,.5);
+const south = blob(680,690,240,115,72,.08,180,30,.5);
+const east = blob(1170,470,170,320,73,.08,260,36,.5);
+const ne = blob(1150,250,150,110,71,.09,140,24,.5);
+const pen  = blob(1150,700,150,100,15,.09,140,24,.5);
+const west = blob(330,335,150,118,21,.09,140,24,.5);
+const isle = blob(150,772,105,66,31,.09,140,24,.5);
+const smalls = [[300,92,44,22,41],[1355,250,30,40,42],[990,58,40,16,43],[1300,845,30,16,44],[92,560,24,30,45],[1352,520,22,34,46],[330,860,26,12,47],[70,330,30,18,48]].map(a=>blob(a[0],a[1],a[2],a[3],a[4],.18,50,8));
+const masses = [main,north,south,east,ne,pen,west,isle,...smalls];
+const continent = [main,north,south,east,ne,pen,west];
+const onLand = p => continent.some(m=>inside(p,m)) || inside(p,isle);
+const massD = masses.map(m=>smooth(m));
+const lakeD = smooth(blob(880,330,48,22,51,.1,50,6));
+
+let s = `<defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8"/></filter>
+  <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+  <filter id="stain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .14 0 0 0 -2.2 1.05"/></filter>
+  <filter id="fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="1"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .28 0"/></filter>
+  <pattern id="waves" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 5 Q4 2 8 5 T16 5" fill="none" stroke="${INK}" stroke-width=".45" opacity=".3"/></pattern>
+  <pattern id="hatchM" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0 V4" stroke="${INK}" stroke-width=".7" opacity=".7"/></pattern>
+  <pattern id="hatchL" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0 V5" stroke="${INK}" stroke-width=".5" opacity=".45"/></pattern>
+  <radialGradient id="edge" cx=".5" cy=".5" r=".72"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#4a3015" stop-opacity=".5"/></radialGradient>
+  <linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#3a2510" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset=".53" stop-color="#000" stop-opacity="0"/></linearGradient>
+  <linearGradient id="foldH" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#3a2510" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset=".53" stop-color="#000" stop-opacity="0"/></linearGradient>
+  <clipPath id="landClip">${continent.concat([isle]).map(m=>`<path d="${smooth(m)}"/>`).join('')}</clipPath>
+  <g id="pine"><path d="M0,-12 L5,0 L2,0 L7,7 L-7,7 L-2,0 L-5,0Z" fill="${LAND}" stroke="${INK}" stroke-width=".8" stroke-linejoin="round"/><path d="M0,-12 L5,0 L2,0 L7,7 L0,7Z" fill="url(#hatchM)"/><path d="M0 7V10" stroke="${INK}" stroke-width=".9"/></g>
+  <g id="oak"><path d="M-6,2 C-10,-2 -7,-9 -2,-8 C-1,-12 6,-12 6,-7 C10,-6 10,2 5,3 C3,6 -4,6 -6,2Z" fill="${LAND}" stroke="${INK}" stroke-width=".8"/><path d="M5,-6 C8,-4 8,1 4,2 C3,4 0,4 -1,4" fill="none" stroke="${INK}" stroke-width=".5"/><path d="M0 4V9" stroke="${INK}" stroke-width=".9"/></g>
+  <g id="hill"><path d="M-10,0 Q0,-10 10,0" fill="${LAND}" stroke="${INK}" stroke-width="1"/><path d="M2,-5 Q6,-3 7,0 M0,-3 Q3,-2 4,0" fill="none" stroke="${INK}" stroke-width=".6"/></g>
+  <g id="town"><path d="M-7,3 V-2 L-4,-5 L-1,-2 V3Z M1,3 V-4 L4,-7 L7,-4 V3Z" fill="${LAND}" stroke="${INK}" stroke-width=".8"/><circle cx="0" cy="7" r="2" fill="${INK}"/></g>
+  <g id="wave"><path d="M-8,0 Q-4,-4 0,0 T8,0" fill="none" stroke="${INK}" stroke-width=".8" opacity=".55"/></g>
+</defs>
+<rect width="${W}" height="${H}" fill="${SEA}"/>
+<rect width="${W}" height="${H}" fill="url(#waves)"/>`;
+
+// rhumb lines from the compass
+const CX=118, CY=128;
+s += `<g stroke="${INK}" stroke-width=".5" opacity=".22">`;
+for(let i=0;i<32;i++){ const a=i/32*6.283; s += `<path d="M${CX},${CY} L${f1(CX+Math.cos(a)*2000)},${f1(CY+Math.sin(a)*2000)}"${i%4?' stroke-dasharray="6 5"':''}/>`; }
+s += `</g>`;
+// graticule
+s += `<g stroke="${INK}" stroke-width=".5" opacity=".2">`;
+for(let x=140;x<W;x+=140) s += `<path d="M${x} 26V${H-26}"/>`;
+for(let y=150;y<H;y+=150) s += `<path d="M26 ${y}H${W-26}"/>`;
+s += `</g>`;
+// sea wave glyphs
+{ const r=rng(77); let n=0,g=0; s+='<g>';
+  while(n<70 && g++<3000){ const p=[40+r()*(W-80), 40+r()*(H-80)]; if(masses.some(m=>inside(p,m))) continue; if(Math.hypot(p[0]-CX,p[1]-CY)<95) continue;
+    let near=false; for(const m of masses){ for(let k=0;k<m.length;k+=6){ if(Math.hypot(m[k][0]-p[0],m[k][1]-p[1])<48){near=true;break;} } if(near)break; } if(near) continue;
+    s+=`<use href="#wave" x="${f1(p[0])}" y="${f1(p[1])}"/>`; n++; }
+  s+='</g>'; }
+
+// coast rings, coast line, land
+const rings = [[46,.14],[40,0],[30,.22],[25,0],[16,.32],[11,0]];
+s += `<g filter="url(#rough)">`;
+rings.forEach(([w,o]) => massD.forEach(d => s += `<path d="${d}" fill="none" stroke="${o?INK:SEA}" stroke-opacity="${o||1}" stroke-width="${w}" stroke-linejoin="round"/>`));
+massD.forEach(d => s += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4.6" stroke-linejoin="round"/>`);
+massD.forEach(d => s += `<path d="${d}" fill="${LAND}"/>`);
+// relief tint patches
+[[1000,260,190,110,81],[430,330,80,120,82],[1180,600,70,90,83]].forEach(a => s += `<path d="${smooth(blob(a[0],a[1],a[2],a[3],a[4],.2,60,8))}" fill="#d9c69b" opacity=".45"/>`);
+s += `</g>`;
+
+// rivers (clipped to land)
+const rivers = [
+  {pts:[[905,245],[890,290],[882,330],[800,365],[700,388],[640,410],[560,452],[470,502],[380,532],[250,562],[190,572]], w:4.8, seed:3},
+  {pts:[[455,350],[480,400],[515,430],[560,452]], w:2.6, seed:4},
+  {pts:[[1150,440],[1112,520],[1070,590],[1085,690],[1120,780],[1140,840]], w:3.8, seed:5},
+  {pts:[[790,258],[786,310],[800,365]], w:2.4, seed:6},
+];
+s += `<g clip-path="url(#landClip)" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+rivers.forEach(rv => { const d = smooth(meander(rv.pts, rv.seed, 6, 4), false); s += `<path d="${d}" stroke="${INK}" stroke-width="${rv.w+2.4}"/><path d="${d}" stroke="${WATER}" stroke-width="${rv.w}"/>`; });
+s += `</g>`;
+s += `<g filter="url(#rough2)"><path d="${lakeD}" fill="${WATER}" stroke="${INK}" stroke-width="1.6"/><path d="${lakeD}" fill="none" stroke="${INK}" stroke-width=".5" transform="translate(880 330) scale(.75) translate(-880 -330)" opacity=".6"/></g>`;
+
+// hills
+{ const r=rng(91); s+='<g>'; const hs=[];
+  [[560,575,70,30],[990,640,55,30],[610,170,40,22],[300,640,40,24],[1250,560,40,40],[930,450,40,25]].forEach(([hx,hy,rx,ry]) => { for(let i=0;i<9;i++){ const p=[hx+(r()-.5)*2*rx, hy+(r()-.5)*2*ry]; if(onLand(p)) hs.push(p);} });
+  hs.sort((a,b)=>a[1]-b[1]).forEach(p => s+=`<use href="#hill" x="${f1(p[0])}" y="${f1(p[1])}"/>`); s+='</g>'; }
+
+// mountains
+const spines = [ [[860,150],[960,168],[1060,228],[1128,318],[1168,420]], [[392,250],[428,330],[468,410]], [[1180,560],[1215,650]], [[120,742],[136,760]] ];
+const mts = []; { const r=rng(17);
+  spines.forEach((sp,si) => { for(let i=0;i<sp.length-1;i++){ const [ax,ay]=sp[i],[bx,by]=sp[i+1], L=Math.hypot(bx-ax,by-ay), nx=-(by-ay)/L, ny=(bx-ax)/L; const steps=Math.floor(L/(si===3?14:20));
+    for(let k=0;k<steps;k++){ const t=k/steps, rows = si===3?1:(r()<.6?2:3);
+      for(let q=0;q<rows;q++){ const off=(r()-.5)*(si===3?10:70), big=si===3?.55:1, sz=(13+r()*15)*big*(1-Math.abs(off)/120);
+        const p=[ax+(bx-ax)*t+nx*off+(r()-.5)*8, ay+(by-ay)*t+ny*off+(r()-.5)*8]; if(onLand(p) && !GEO.some(g=>Math.hypot(g.x-p[0],g.y-p[1])<50)) mts.push([p[0],p[1],sz,r()]); } } } }); }
+s += `<g stroke-linejoin="round">`;
+mts.sort((a,b)=>a[1]-b[1]).forEach(([x,y,sz,j]) => {
+  const px=x+(j-.5)*sz*.35, py=y-sz*1.25;
+  s += `<path d="M${f1(x-sz)},${f1(y)} L${f1(px)},${f1(py)} L${f1(x+sz)},${f1(y)}Z" fill="${LAND}"/>`
+    + `<path d="M${f1(px)},${f1(py)} L${f1(x+sz)},${f1(y)} L${f1(x+sz*.12)},${f1(y)} L${f1(px+sz*.05)},${f1(py+sz*.5)}Z" fill="url(#hatchM)"/>`
+    + `<path d="M${f1(x-sz)},${f1(y)} L${f1(px)},${f1(py)} L${f1(x+sz)},${f1(y)}" fill="none" stroke="${INK}" stroke-width="1.2"/>`
+    + `<path d="M${f1(px)},${f1(py)} L${f1(px+sz*.05)},${f1(py+sz*.5)} L${f1(x+sz*.12)},${f1(y)}" fill="none" stroke="${INK}" stroke-width=".7"/>`
+    + `<path d="M${f1(px-sz*.25)},${f1(py+sz*.4)} l${f1(-sz*.12)},${f1(sz*.18)} M${f1(px-sz*.45)},${f1(py+sz*.75)} l${f1(-sz*.12)},${f1(sz*.18)}" stroke="${INK}" stroke-width=".6"/>`;
+});
+s += `</g>`;
+
+// farmland & windmills
+const FIELDS = [[575,478,81],[760,700,82],[700,190,83],[1010,560,84],[415,590,85],[1180,330,86]];
+s += `<g stroke="${INK}" stroke-width=".55" stroke-linejoin="round">`;
+FIELDS.forEach(([fx,fy,sd]) => { const r=rng(sd); for(let i=0;i<3;i++) for(let j=0;j<2;j++){ if(r()<.15) continue;
+  const x=fx+i*15-22+(r()-.5)*3, y=fy+j*13-13+(r()-.5)*3, sk=(r()-.5)*5;
+  s += `<path d="M${f1(x)},${f1(y)} l13,${f1(sk*.3)} l${f1(sk*.4)},11 l-13,${f1(-sk*.3)}Z" fill="url(#${(i+j)%2?'hatchL':'hatchM'})" fill-opacity=".9"/>`; } });
+s += `</g>`;
+const windmill = (x,y) => `<g stroke="${INK}" stroke-width=".8" fill="${LAND}"><path d="M${x-3},${y+6} L${x-2},${y-4} H${x+2} L${x+3},${y+6}Z"/><path d="M${x},${y-5} l-7,-7 M${x},${y-5} l7,-7 M${x},${y-5} l-7,7 M${x},${y-5} l7,7" stroke-width="1.1"/><circle cx="${x}" cy="${y-5}" r="1.2" fill="${INK}"/></g>`;
+s += windmill(612,492) + windmill(790,712) + windmill(1040,575) + windmill(440,604);
+// Hinge Crossing: the bridge and the twin town on the far bank
+s += `<g transform="translate(676 404) rotate(72)"><rect x="-17" y="-5" width="34" height="10" fill="${LAND}" stroke="${INK}" stroke-width="1"/><path d="M-17,-1.5 H17 M-17,1.5 H17" stroke="${INK}" stroke-width=".4"/>${[-12,-4,4,12].map(v=>`<path d="M${v-3},5 Q${v},1 ${v+3},5" fill="none" stroke="${INK}" stroke-width=".6"/>`).join('')}</g>`;
+s += `<g>${[[700,436],[716,446],[690,452],[730,432],[708,462]].map(([x,y])=>`<use href="#town" x="${x}" y="${y}" transform="translate(${x} ${y}) scale(.75) translate(${-x} ${-y})"/>`).join('')}</g>`;
+// forests
+const TOWNS = [['Fieldnote',520,248],['Why Ford',548,476],['Little Insight',905,398],['Iteration',905,575],["Draft's End",1148,732],['Old Habit',470,645],['Prototype Point',1215,335],['Brief Harbour',305,498],['Hmm-on-Sea',650,722],['Notice',662,150],['Second Look',356,408]];
+const forests = [ {c:[585,198],rx:105,ry:48,t:'pine',sd:61}, {c:[770,548],rx:140,ry:52,t:'oak',sd:62}, {c:[352,445],rx:52,ry:90,t:'oak',sd:63}, {c:[1240,455],rx:42,ry:110,t:'pine',sd:64}, {c:[1108,708],rx:85,ry:42,t:'oak',sd:65}, {c:[940,150],rx:60,ry:30,t:'pine',sd:66}, {c:[195,795],rx:34,ry:18,t:'oak',sd:67}, {c:[520,700],rx:70,ry:40,t:'oak',sd:68} ];
+{ const trees=[];
+  forests.forEach(fo => { const poly=blob(fo.c[0],fo.c[1],fo.rx,fo.ry,fo.sd,.22,60,8), r=rng(fo.sd*3);
+    for(let x=fo.c[0]-fo.rx*1.3;x<fo.c[0]+fo.rx*1.3;x+=10) for(let y=fo.c[1]-fo.ry*1.3;y<fo.c[1]+fo.ry*1.3;y+=9){
+      const p=[x+(r()-.5)*6+((y/9)%2?5:0), y+(r()-.5)*5]; if(!inside(p,poly)||!onLand(p)) continue;
+      if(GEO.some(g=>Math.hypot(g.x-p[0],g.y-p[1])<52)) continue; if(TOWNS.some(t=>Math.hypot(t[1]-p[0],t[2]-p[1])<24)) continue;
+      if(mts.some(m=>Math.hypot(m[0]-p[0],m[1]-p[1])<m[2]*.9)) continue;
+      if(FIELDS.some(f=>Math.hypot(f[0]-p[0],f[1]-p[1])<36)) continue;
+      trees.push([p[0],p[1],fo.t]); } });
+  // scattered lone trees
+  const r=rng(5); for(let i=0;i<60;i++){ const p=[260+r()*1000, 140+r()*640]; if(onLand(p) && !GEO.some(g=>Math.hypot(g.x-p[0],g.y-p[1])<60) && !mts.some(m=>Math.hypot(m[0]-p[0],m[1]-p[1])<m[2]*1.3) && !FIELDS.some(f=>Math.hypot(f[0]-p[0],f[1]-p[1])<36)) trees.push([p[0],p[1],r()<.5?'oak':'pine']); }
+  s += '<g>'; trees.sort((a,b)=>a[1]-b[1]).forEach(([x,y,t]) => s += `<use href="#${t}" x="${f1(x)}" y="${f1(y)}"/>`); s += '</g>'; }
+
+// roads
+const road = (a,b,bend=0) => { const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, L=Math.hypot(b[0]-a[0],b[1]-a[1]); const cx=mx-(b[1]-a[1])/L*bend, cy=my+(b[0]-a[0])/L*bend; return `M${f1(a[0])},${f1(a[1])} Q${f1(cx)},${f1(cy)} ${f1(b[0])},${f1(b[1])}`; };
+const P = i => [GEO[i].x, GEO[i].y+6], T = n => { const t=TOWNS.find(t=>t[0]===n); return [t[1],t[2]]; };
+const roads = [road(P(0),P(1),30), road(P(0),P(3),-40), road(P(3),P(2),30), road(P(1),T('Little Insight'),-30), road(T('Little Insight'),P(2),20), road(P(0),T('Why Ford'),10), road(T('Why Ford'),T('Brief Harbour'),-20), road(P(3),T('Old Habit'),20), road(P(2),T('Prototype Point'),-20), road(P(3),T('Iteration'),-15), road(T('Iteration'),T("Draft's End"),15), road(P(1),T('Notice'),15), road(P(1),T('Fieldnote'),-20), road(T('Hmm-on-Sea'),P(3),15), road(T('Second Look'),P(0),-20)];
+s += `<g fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray=".1 5.5" stroke-linecap="round" opacity=".85">${roads.map(d=>`<path d="${d}"/>`).join('')}</g>`;
+
+// towns
+s += `<g class="halo" font-family="IM Fell English,serif" font-style="italic" font-size="13" fill="${INK}">`;
+TOWNS.forEach(([n,x,y]) => s += `<use href="#town" x="${x}" y="${y}"/><text x="${x}" y="${y+22}" text-anchor="middle">${n}</text>`);
+s += `</g>`;
+
+// region + sea labels
+const curved = (id,d,txt,size,ls,extra='') => `<path id="${id}" d="${d}" fill="none"/><text font-size="${size}" letter-spacing="${ls}" ${extra}><textPath href="#${id}" startOffset="50%" text-anchor="middle">${txt}</textPath></text>`;
+s += `<g class="halo" font-family="Cinzel,serif" fill="${INK}" opacity=".62">
+  ${curved('rg1','M520,122 Q760,92 1000,124','OBSERVATION',24,16)}
+  ${curved('rg2','M450,300 Q590,276 760,296','CONNECTION',20,12)}
+  ${curved('rg3','M1290,230 Q1318,420 1286,620','QUESTIONING',20,12)}
+  ${curved('rg4','M600,792 Q820,822 1040,792','REIMAGINING',22,14)}
+</g>
+<g font-family="IM Fell English,serif" font-style="italic" fill="${INK}" opacity=".72">
+  ${curved('sea1','M380,866 Q700,848 1040,868','Sea of Assumptions',26,9)}
+  ${curved('sea2','M42,700 Q28,560 52,420','The Shallows of Habit',17,5)}
+  ${curved('strait','M974,590 Q962,440 976,290','The Narrow Sea of Doubt',13,3)}
+  <text x="1378" y="700" font-size="15" letter-spacing="3" text-anchor="middle" transform="rotate(-90 1378 700)">Bay of Insight</text>
+  <text x="880" y="337" font-size="10" text-anchor="middle" opacity=".9">Lake Pause</text>
+  <text x="440" y="548" font-size="12" transform="rotate(-22 440 548)">River Why</text>
+  <text x="1110" y="632" font-size="12" transform="rotate(72 1110 632)">The Long Maybe</text>
+  <text x="770" y="595" font-size="13" text-anchor="middle" letter-spacing="3">Thinking Woods</text>
+  <text x="585" y="262" font-size="12" text-anchor="middle" letter-spacing="2">Pinewood of Patience</text>
+  <text x="1010" y="210" font-size="12" letter-spacing="3" transform="rotate(28 1010 210)">The Overthinking Peaks</text>
+</g>`;
+
+// ships, creatures
+const ship = (x,y,sc,flip) => `<g transform="translate(${x} ${y}) scale(${flip?-sc:sc} ${sc})" stroke="${INK}" stroke-width="1" fill="${LAND}" stroke-linejoin="round">
+  <path d="M-30,8 Q0,20 30,8 L24,0 H-24Z" /><path d="M-26,4 H26" fill="none" stroke-width=".6"/>
+  <path d="M-4,0 V-42 M12,0 V-30" fill="none"/><path d="M-3,-40 Q14,-28 -3,-12Z"/><path d="M-5,-38 Q-24,-26 -5,-10Z"/><path d="M13,-28 Q24,-20 13,-8Z"/>
+  <path d="M-4,-42 l10,3 -10,3" fill="${RED}" stroke="none"/><path d="M-36,14 Q-26,10 -16,14 M14,15 Q24,11 34,15" fill="none" opacity=".6"/></g>`;
+s += ship(100,430,1,false) + ship(1010,852,.9,true) + ship(1350,395,.75,true);
+s += `<g fill="none" stroke="${INK}" stroke-width="1.3" stroke-linecap="round">
+  <path d="M240,872 q12,-22 24,0 q12,22 24,0 q12,-22 24,0 q10,18 20,4" /><path d="M326,872 q8,-10 16,-4 l6,-6" /><circle cx="341" cy="866" r="1.4" fill="${INK}"/>
+  <path d="M232,880 q50,8 120,0" stroke-width=".6" opacity=".6"/>
+  <path d="M1318,700 q-10,-24 6,-34 q-6,14 10,12 q-4,-10 8,-16 q-2,22 -14,30 q8,4 2,10" fill="${LAND}" stroke-width="1"/><path d="M1300,712 q30,8 60,0" stroke-width=".6" opacity=".6"/>
+</g>`;
+
+// compass rose
+s += `<g transform="translate(${CX} ${CY})" stroke="${INK}" stroke-width=".9">
+  <circle r="80" fill="${LAND}" fill-opacity=".55"/><circle r="80" fill="none"/><circle r="74" fill="none" stroke-dasharray="1 3"/><circle r="52" fill="none" opacity=".6"/><circle r="30" fill="none" opacity=".5"/>
+  ${Array.from({length:64},(_,i)=>`<path d="M0 -74 V-${i%8?78:i%4?80:86}" transform="rotate(${i*5.625})"/>`).join('')}
+  ${[22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5].map(a=>`<g transform="rotate(${a})"><path d="M0 -44 L5 0 L0 0Z" fill="${INK}"/><path d="M0 -44 L-5 0 L0 0Z" fill="${LAND}"/></g>`).join('')}
+  ${[45,135,225,315].map(a=>`<g transform="rotate(${a})"><path d="M0 -56 L8 0 L0 0Z" fill="${INK}"/><path d="M0 -56 L-8 0 L0 0Z" fill="${LAND}"/></g>`).join('')}
+  ${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><path d="M0 -76 L12 0 L0 0Z" fill="${INK}"/><path d="M0 -76 L-12 0 L0 0Z" fill="${LAND}"/></g>`).join('')}
+  <circle r="7" fill="${RED}"/><circle r="3" fill="${LAND}"/>
+  <path d="M-9 -98 Q0 -112 9 -98 Q0 -104 -9 -98Z" fill="${RED}" stroke="none"/>
+  <text y="-114" text-anchor="middle" font-family="Cinzel,serif" font-size="15" fill="${INK}" stroke="none">N</text>
+</g>`;
+
+// title cartouche
+s += `<g transform="translate(1080 34)">
+  <path d="M0,10 Q-14,30 0,50 L-18,62 L8,62 L22,52 H262 L276,62 H302 L284,50 Q298,30 284,10 Z" fill="${LAND}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M-18,62 L0,50 M302,62 L284,50" stroke="${INK}" stroke-width="1"/>
+  <rect x="10" y="4" width="264" height="44" fill="${LAND}" stroke="${INK}" stroke-width="1.2"/><rect x="15" y="9" width="254" height="34" fill="none" stroke="${INK}" stroke-width=".6"/>
+  <text x="142" y="25" text-anchor="middle" font-family="Cinzel,serif" font-size="12" letter-spacing="2" fill="${INK}">THE KNOWN REALM OF CASES</text>
+  <text x="142" y="39" text-anchor="middle" font-family="IM Fell English,serif" font-style="italic" font-size="11" fill="${INK}">charted by A. · SDM 2025</text>
+</g>`;
+// scale bar
+s += `<g transform="translate(1110 852)" font-family="IM Fell English,serif" fill="${INK}">
+  <rect width="200" height="7" fill="none" stroke="${INK}"/>${[0,1,2,3,4].map(i=>`<rect x="${i*40}" width="20" height="7" fill="${INK}"/>`).join('')}
+  <text y="-6" font-size="12" font-style="italic" letter-spacing="2">Scale of Curiosity</text><text y="20" font-size="10">0</text><text x="196" y="20" font-size="10">5 cases</text></g>`;
+
+// route
+const routeD = `M640,400 Q672,300 760,262 Q940,300 1030,456 Q980,600 852,632 Q560,700 420,730 Q300,770 186,768`;
+s += `<path id="route" d="${routeD}" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`;
+s += `<path id="routeDash" d="${routeD}" fill="none" stroke="${LAND}" stroke-width="3.4" stroke-dasharray="9 8" opacity="0"/>`;
+
+// landmark icons
+function icon(kind,x,y){
+  const k = `fill="${LAND}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"`;
+  if(kind==='castle') return `<g ${k}>
+    <path d="M${x-26},${y} V${y-16} H${x+26} V${y}Z"/><path d="M${x-26},${y-16} h4 v-4 h4 v4 h4 v-4 h4 v4 h4 v-4 h4 v4 h4 v-4 h4 v4 h4 v-4 h4 v4 h4 v-4 h2 v4" fill="none"/>
+    <rect x="${x-30}" y="${y-34}" width="11" height="34"/><path d="M${x-32},${y-34} L${x-24.5},${y-48} L${x-17},${y-34}Z" fill="url(#hatchM)"/>
+    <rect x="${x+19}" y="${y-34}" width="11" height="34"/><path d="M${x+17},${y-34} L${x+24.5},${y-48} L${x+32},${y-34}Z" fill="url(#hatchM)"/>
+    <rect x="${x-7}" y="${y-44}" width="14" height="44"/><path d="M${x-9},${y-44} L${x},${y-62} L${x+9},${y-44}Z" fill="url(#hatchM)"/>
+    <path d="M${x},${y-62} V${y-74}" fill="none"/><path d="M${x},${y-74} l12,3 -12,4Z" fill="${RED}" stroke="none"/>
+    <path d="M${x-4},${y} V${y-8} Q${x},${y-13} ${x+4},${y-8} V${y}" fill="${INK}"/>
+    <rect x="${x-26.5}" y="${y-26}" width="3" height="5" fill="${INK}" stroke="none"/><rect x="${x+23.5}" y="${y-26}" width="3" height="5" fill="${INK}" stroke="none"/><rect x="${x-1.5}" y="${y-34}" width="3" height="6" fill="${INK}" stroke="none"/>
+</g>`;
+  if(kind==='walled'){ const r=rng(8); let h=''; for(let i=0;i<16;i++){ const a=r()*6.283, d=6+r()*14; const hx=x+Math.cos(a)*d, hy=y-16+Math.sin(a)*d*.6; h+=`<rect x="${f1(hx-2.5)}" y="${f1(hy-2)}" width="5" height="4" fill="url(#hatchM)" stroke-width=".6"/>`; }
+    return `<g ${k}><ellipse cx="${x}" cy="${y-16}" rx="28" ry="19" stroke-width="3.2"/><ellipse cx="${x}" cy="${y-16}" rx="28" ry="19" stroke="${LAND}" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/>
+      ${h}<rect x="${x-5}" y="${y-21}" width="10" height="8" fill="${LAND}" stroke-width=".8"/><circle cx="${x}" cy="${y-17}" r="2" fill="${RED}" stroke="none"/>
+      ${[0,1,2,3,4,5].map(i=>{const a=i/6*6.283; return `<circle cx="${f1(x+Math.cos(a)*28)}" cy="${f1(y-16+Math.sin(a)*19)}" r="3.2"/>`;}).join('')}
+      <rect x="${x-3}" y="${y+1}" width="6" height="6" fill="${INK}"/></g>`; }
+  if(kind==='temple') return `<g ${k}>
+    <ellipse cx="${x-34}" cy="${y-4}" rx="12" ry="6" fill="${WATER}"/><ellipse cx="${x+34}" cy="${y-2}" rx="10" ry="5" fill="${WATER}"/>
+    <path d="M${x-36},${y-14} q-3,-5 0,-9 q3,-5 0,-9 M${x-30},${y-14} q-3,-5 0,-9 M${x+34},${y-10} q-3,-5 0,-9 q3,-5 0,-9" fill="none" stroke-width=".8"/>
+    <rect x="${x-24}" y="${y-4}" width="48" height="5"/><rect x="${x-20}" y="${y-8}" width="40" height="4"/>
+    ${[-15,-5,5,15].map(c=>`<rect x="${x+c-2}" y="${y-30}" width="4" height="22"/>`).join('')}
+    <path d="M${x-22},${y-30} L${x},${y-44} L${x+22},${y-30}Z" fill="url(#hatchM)"/><path d="M${x-10},${y-40} Q${x},${y-58} ${x+10},${y-40}" />
+    <path d="M${x},${y-55} V${y-62}" fill="none"/></g>`;
+  if(kind==='market') return `<g ${k}>
+    ${[[-24,0],[0,-6],[24,0],[-12,10],[12,10]].map(([dx,dy],i)=>`<path d="M${x+dx-11},${y+dy} L${x+dx},${y+dy-20} L${x+dx+11},${y+dy}Z"/><path d="M${x+dx},${y+dy-20} L${x+dx-4},${y+dy} M${x+dx},${y+dy-20} L${x+dx+4},${y+dy}" stroke="${i%2?RED:INK}" stroke-width="1.6"/><path d="M${x+dx},${y+dy-20} V${y+dy-26}" fill="none"/><path d="M${x+dx},${y+dy-26} l6,2 -6,2Z" fill="${i%2?INK:RED}" stroke="none"/>`).join('')}
+    <rect x="${x-6}" y="${y+12}" width="6" height="5" fill="url(#hatchM)"/><rect x="${x+2}" y="${y+13}" width="5" height="4" fill="url(#hatchM)"/></g>`;
+  if(kind==='light') return `<g ${k}>
+    <path d="M${x-8},${y} L${x-5},${y-40} H${x+5} L${x+8},${y}Z"/><path d="M${x-7},${y-12} H${x+7} L${x+7.5},${y-6} H${x-7.5}Z M${x-6},${y-28} H${x+6} L${x+6.5},${y-22} H${x-6.5}Z" fill="${RED}" stroke="none"/>
+    <rect x="${x-6}" y="${y-48}" width="12" height="8"/><path d="M${x-7},${y-48} L${x},${y-56} L${x+7},${y-48}Z" fill="${INK}"/>
+    <path d="M${x+9},${y-44} L${x+34},${y-52} M${x+9},${y-44} L${x+34},${y-38} M${x-9},${y-44} L${x-34},${y-52} M${x-9},${y-44} L${x-34},${y-38}" stroke="${RED}" stroke-width="1" fill="none" stroke-dasharray="3 2"/>
+    <path d="M${x+14},${y} V${y-9} L${x+20},${y-15} L${x+26},${y-9} V${y}Z" /></g>`;
+  return '';
+}
+CASES.forEach((c,i) => {
+  const g = GEO[i];
+  s += `<g class="marker" data-i="${i}" tabindex="0" role="button" aria-label="Case ${c.n}: ${c.title}">
+    <ellipse cx="${g.x}" cy="${g.y-18}" rx="58" ry="52" fill="transparent"/>
+    <path class="ring" d="M${g.x-46},${g.y-12} C${g.x-50},${g.y-64} ${g.x+44},${g.y-78} ${g.x+50},${g.y-22} C${g.x+54},${g.y+24} ${g.x-30},${g.y+34} ${g.x-46},${g.y-4} L${g.x-40},${g.y-26}"/>
+    ${icon(g.icon,g.x,g.y)}
+    <g class="num"><circle cx="${g.x+30}" cy="${g.y-46}" r="11" fill="${RED}" stroke="${LAND}" stroke-width="1.5"/><text x="${g.x+30}" y="${g.y-42}" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="${LAND}">${+c.n}</text></g>
+    <text class="label" x="${g.x}" y="${g.y+g.lab-28}" text-anchor="middle">${c.place}</text>
+  </g>`;
+});
+
+// paper effects + border
+s += `<rect width="${W}" height="${H}" filter="url(#stain)" opacity=".55" style="mix-blend-mode:multiply" pointer-events="none"/>
+<rect width="${W}" height="${H}" filter="url(#fibre)" pointer-events="none"/>
+<rect x="${W/2-12}" width="24" height="${H}" fill="url(#fold)" pointer-events="none"/>
+<rect y="${H/2-10}" width="${W}" height="20" fill="url(#foldH)" pointer-events="none"/>
+<rect width="${W}" height="${H}" fill="url(#edge)" pointer-events="none"/>
+<g pointer-events="none"><rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="${INK}" stroke-width="1.4"/>
+<rect x="25" y="25" width="${W-50}" height="${H-50}" fill="none" stroke="${INK}" stroke-width="6"/>
+<rect x="25" y="25" width="${W-50}" height="${H-50}" fill="none" stroke="${LAND}" stroke-width="3.6" stroke-dasharray="28 28"/>
+<g font-family="IM Fell English,serif" font-size="11" fill="${INK}" opacity=".7">
+  ${[1,2,3,4,5,6,7,8,9].map(i=>`<text x="${i*140}" y="14" text-anchor="middle">${i*10}°</text>`).join('')}
+  ${[1,2,3,4,5].map(i=>`<text x="10" y="${i*150+4}" text-anchor="middle">${i*10}°</text>`).join('')}
+</g></g>`;
+
+const map = document.getElementById('map');
+map.innerHTML = s;
+const route = map.querySelector('#route');
+const len = route.getTotalLength();
+route.style.setProperty('--len', len);
+route.style.strokeDasharray = len;
+const routeDash = map.querySelector('#routeDash');
+new IntersectionObserver((es,o) => es.forEach(e => { if(e.isIntersecting){ route.classList.add('go'); setTimeout(()=>{ routeDash.style.transition='opacity 1s'; routeDash.style.opacity=1; }, 3400); o.disconnect(); } }), {threshold:.35}).observe(map);
+
+/* zoom */
+let vb=[0,0,W,H], zoomAnim;
+const zoomBtn = document.getElementById('zoomOut');
+function setVB(v){ vb=v; map.setAttribute('viewBox', v.map(f1).join(' ')); }
+function zoomTo(target){
+  cancelAnimationFrame(zoomAnim); const from=vb.slice(), t0=performance.now(), D=1100;
+  const step = now => { let t=Math.min(1,(now-t0)/D); t = t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+    setVB(from.map((v,i)=>v+(target[i]-v)*t)); if(t<1) zoomAnim=requestAnimationFrame(step); };
+  zoomAnim=requestAnimationFrame(step);
+  zoomBtn.classList.toggle('show', target[2] < W);
+}
+function zoomOn(i){ const g=GEO[i], k=2.3, w=W/k, h=H/k; zoomTo([Math.max(0,Math.min(W-w,g.x-w/2)), Math.max(0,Math.min(H-h,g.y-20-h/2)), w, h]); }
+zoomBtn.onclick = () => zoomTo([0,0,W,H]);
+
+/* ================= DISTRICT PLANS (case file pictures) ================= */
+const PAPER='#e6d8b6';
+const IW=400, IH=260;
+const lbl = (x,y,t,sz=11,rot=0,anchor='middle',col=INK) => `<text x="${x}" y="${y}" font-family="IM Fell English,serif" font-style="italic" font-size="${sz}" fill="${col}" text-anchor="${anchor}" stroke="${PAPER}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`;
+const caps = (x,y,t,sz=10,rot=0,ls=3) => `<text x="${x}" y="${y}" font-family="Cinzel,serif" font-size="${sz}" letter-spacing="${ls}" fill="${INK}" text-anchor="middle" stroke="${PAPER}" stroke-width="3" paint-order="stroke"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`;
+const street = (d,w=7) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+1.8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const river = (d,w) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${WATER}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="6 9" opacity=".5"/>`;
+function lots(x,y,w,h,rot,seed,lot=9,skip=.1,hl=-1){
+  const r=rng(seed); let o=`<g transform="rotate(${rot} ${x+w/2} ${y+h/2})">`;
+  const cols=Math.max(1,Math.round(w/lot)), rows=Math.max(1,Math.round(h/(lot*1.1)));
+  const cw=w/cols, rh=h/rows, idx=[];
+  for(let i=0;i<cols;i++) for(let j=0;j<rows;j++){ if(r()<skip) continue; idx.push([i,j]); }
+  idx.forEach(([i,j],n) => { const jx=r()*1.2, jy=r()*1.2; const isH = n===hl;
+    const rx=x+i*cw+.9+jx, ry=y+j*rh+.9+jy, rw=cw-2.2, rhh=rh-2.2;
+    o += isH ? `<rect x="${f1(rx)}" y="${f1(ry)}" width="${f1(rw)}" height="${f1(rhh)}" fill="${RED}" stroke="${INK}" stroke-width=".6"/>`
+      : `<rect x="${f1(rx)}" y="${f1(ry)}" width="${f1(rw)}" height="${f1(rhh)}" fill="${PAPER}" stroke="${INK}" stroke-width=".6"/><rect x="${f1(rx+rw/2)}" y="${f1(ry)}" width="${f1(rw/2)}" height="${f1(rhh)}" fill="url(#ih)"/><path d="M${f1(rx+rw/2)},${f1(ry)} V${f1(ry+rhh)}" stroke="${INK}" stroke-width=".5"/>`; });
+  return o + `</g>`;
+}
+function trees(x,y,w,h,n,seed){ const r=rng(seed), pts=[]; for(let i=0;i<n;i++) pts.push([x+r()*w, y+r()*h, 2.6+r()*2]); pts.sort((a,b)=>a[1]-b[1]);
+  return pts.map(([px,py,rr])=>`<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(rr)}" fill="${PAPER}" stroke="${INK}" stroke-width=".6"/><path d="M${f1(px+rr*.2)},${f1(py-rr*.6)} a${f1(rr*.7)},${f1(rr*.7)} 0 0 1 0,${f1(rr*1.2)}" fill="none" stroke="${INK}" stroke-width=".4"/>`).join(''); }
+const person = (x,y,c=INK) => `<circle cx="${x}" cy="${y-3.5}" r="1.8" fill="${c}"/><path d="M${x-2.4},${y+2} Q${x},${y-3} ${x+2.4},${y+2}Z" fill="${c}"/>`;
+function planFrame(title, sub, body){
+  return `<svg viewBox="0 0 ${IW} ${IH+26}" xmlns="http://www.w3.org/2000/svg"><defs>
+    <pattern id="ih" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V3.5" stroke="${INK}" stroke-width=".7"/></pattern>
+    <pattern id="ig" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".55" fill="${INK}" opacity=".5"/><circle cx="5.5" cy="5.5" r=".45" fill="${INK}" opacity=".4"/></pattern>
+    <clipPath id="iclip"><rect x="6" y="6" width="${IW-12}" height="${IH-6}"/></clipPath></defs>
+    <rect width="${IW}" height="${IH+26}" fill="${PAPER}"/>
+    <g stroke="${INK}" stroke-width=".35" opacity=".18">${Array.from({length:19},(_,i)=>`<path d="M${(i+1)*20} 6V${IH}"/>`).join('')}${Array.from({length:12},(_,i)=>`<path d="M6 ${(i+1)*20}H${IW-6}"/>`).join('')}</g>
+    <g clip-path="url(#iclip)">${body}</g>
+    <g transform="translate(${IW-30} 30)" stroke="${INK}" stroke-width=".7"><circle r="14" fill="${PAPER}"/><path d="M0 -16 L3 0 0 16 -3 0Z" fill="${INK}"/><path d="M-16 0 L0 2.5 16 0 0 -2.5Z" fill="${PAPER}"/><text y="-19" text-anchor="middle" font-family="Cinzel,serif" font-size="8" fill="${INK}" stroke="none">N</text></g>
+    <rect x="3" y="3" width="${IW-6}" height="${IH+20}" fill="none" stroke="${INK}" stroke-width="1.2"/><rect x="6" y="6" width="${IW-12}" height="${IH-6}" fill="none" stroke="${INK}" stroke-width=".6"/>
+    <path d="M3 ${IH} H${IW-3}" stroke="${INK}" stroke-width="1"/>
+    <text x="14" y="${IH+16}" font-family="Cinzel,serif" font-size="10" letter-spacing="2" fill="${INK}">${title}</text>
+    <text x="${IW-14}" y="${IH+16}" font-family="IM Fell English,serif" font-style="italic" font-size="10" fill="${INK}" text-anchor="end">${sub}</text>
+  </svg>`;
+}
+const PLANS = [
+// 01 — Hinge Crossing: two banks, one bridge, a path to belonging
+() => planFrame('HINGE CROSSING', 'district plan · service design', `
+  <rect width="${IW}" height="${IH}" fill="url(#ig)" opacity=".7"/>
+  ${street('M-10,250 L150,150 L215,98',6)}${street('M10,140 L130,240',5)}${street('M60,110 L190,210',5)}${street('M-10,190 L80,256',4)}
+  ${street('M230,20 L410,0',6)}${street('M240,60 L410,40',5)}${street('M220,20 L262,180',5)}${street('M300,8 L330,170',6)}${street('M360,4 L392,150',5)}
+  ${lots(14,150,60,22,38,1)}${lots(52,186,64,20,38,2)}${lots(96,214,60,18,38,3,9,.1,2)}${lots(6,196,40,18,38,4)}${lots(70,120,46,18,38,5)}${lots(110,148,44,20,38,6)}
+  ${lots(236,24,56,30,-8,7)}${lots(312,16,40,22,-8,8)}${lots(340,48,40,30,-8,9)}${lots(244,72,44,26,-8,10)}${lots(232,110,36,30,-8,11)}
+  <path d="M-10,62 C70,70 140,100 200,132 S330,200 410,214 L410,250 C330,236 250,200 180,168 S60,96 -10,96Z" fill="${WATER}" stroke="${INK}" stroke-width="1.2"/>
+  <path d="M10,78 C80,86 140,112 200,148 S320,212 400,228" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="7 9" opacity=".6"/>
+  <g transform="rotate(-62 200 150)"><rect x="168" y="141" width="64" height="18" fill="${PAPER}" stroke="${RED}" stroke-width="2"/><path d="M168,145 H232 M168,155 H232" stroke="${INK}" stroke-width=".6"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${172+i*9},141 v18" stroke="${INK}" stroke-width=".4"/>`).join('')}</g>
+  <circle cx="300" cy="118" r="26" fill="${PAPER}" stroke="${INK}" stroke-width="1"/><circle cx="300" cy="118" r="26" fill="none" stroke="${INK}" stroke-width=".4" stroke-dasharray="2 2" transform="translate(300 118) scale(.82) translate(-300 -118)"/>
+  <ellipse cx="300" cy="118" rx="11" ry="6" fill="${PAPER}" stroke="${INK}" stroke-width="1"/>${[0,1,2,3,4,5].map(i=>{const a=i/6*6.283;return `<circle cx="${f1(300+Math.cos(a)*16)}" cy="${f1(118+Math.sin(a)*10)}" r="2" fill="${INK}"/>`;}).join('')}
+  ${trees(330,70,60,70,26,12)}${trees(20,10,60,40,14,13)}${trees(150,10,40,30,9,14)}
+  ${person(286,96,RED)}${person(314,140)}${person(280,140)}${person(320,96)}
+  <path d="M120,218 C130,190 160,180 182,176 C196,170 204,148 214,128 C228,104 260,110 276,116" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <circle cx="120" cy="218" r="9" fill="none" stroke="${RED}" stroke-width="1.6"/>
+  ${caps(42,126,'SOLO ROW',10,38,4)}${caps(290,170,'THE COMMONS',10,20,4)}
+  ${lbl(150,104,'River Why',11,22)}${lbl(222,176,'Belonging Bridge',11,-30,'start',RED)}${lbl(300,86,'the Common Table',10)}${lbl(362,64,'Meeting Green',10)}
+  ${lbl(120,244,'one lonely door',10,0,'middle',RED)}${lbl(74,206,'Habit Street',9,38)}${lbl(258,16,'Open Door Lane',9,-8)}
+  ${[[64,82,6],[332,214,14],[120,98,10]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})" stroke="${INK}" stroke-width=".8" fill="${PAPER}"><path d="M-9,0 Q0,5 9,0 L7,-3 H-7Z"/><path d="M0,-3 V-14 L7,-5Z"/></g>`).join('')}
+  ${[[292,104],[306,108],[318,124],[284,128],[296,136],[340,150],[350,140]].map(([x,y])=>person(x,y)).join('')}
+  <g transform="translate(16 14)"><rect width="102" height="40" fill="${PAPER}" stroke="${INK}" stroke-width=".7"/>
+    <path d="M8,13 h16" stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"/><text x="30" y="16" font-family="IM Fell English,serif" font-style="italic" font-size="9" fill="${INK}">path to belonging</text>
+    <rect x="9" y="23" width="14" height="8" fill="url(#ih)" stroke="${INK}" stroke-width=".5"/><text x="30" y="31" font-family="IM Fell English,serif" font-style="italic" font-size="9" fill="${INK}">homes</text></g>`),
+// 02 — Old Town Square: how a place is read
+() => { const cx=200, cy=128; let b='';
+  for(let a=0;a<12;a++){ const ang=a*30+15; [[58,18],[96,22]].forEach(([rd,sz],q) => { const x=cx+Math.cos(ang*Math.PI/180)*rd*1.3, y=cy+Math.sin(ang*Math.PI/180)*rd*.85; b += lots(x-sz,y-sz*.6,sz*2,sz*1.2,ang+90,30+a*2+q,8,.12); }); }
+  return planFrame('OLD TOWN SQUARE','field study · human behaviour',`
+  <rect width="${IW}" height="${IH}" fill="url(#ig)" opacity=".6"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="182" ry="118" fill="none" stroke="${INK}" stroke-width="4"/><ellipse cx="${cx}" cy="${cy}" rx="182" ry="118" fill="none" stroke="${PAPER}" stroke-width="1.6" stroke-dasharray="3 3"/>
+  ${Array.from({length:6},(_,i)=>{const a=i*60; return street(`M${cx},${cy} L${f1(cx+Math.cos(a*Math.PI/180)*240)},${f1(cy+Math.sin(a*Math.PI/180)*160)}`,6);}).join('')}
+  ${street(`M${cx-100},${cy} A100 64 0 1 1 ${cx+100},${cy} A100 64 0 1 1 ${cx-100},${cy}`,5)}
+  ${b}
+  <path d="M${cx-36},${cy-14} L${cx-8},${cy-30} L${cx+34},${cy-20} L${cx+40},${cy+16} L${cx+6},${cy+30} L${cx-34},${cy+18}Z" fill="${PAPER}" stroke="${INK}" stroke-width="1.2"/>
+  <path d="M${cx-36},${cy-14} L${cx-8},${cy-30} L${cx+34},${cy-20} L${cx+40},${cy+16} L${cx+6},${cy+30} L${cx-34},${cy+18}Z" fill="url(#ig)"/>
+  <circle cx="${cx}" cy="${cy}" r="7" fill="${WATER}" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="2" fill="${INK}"/>
+  ${[[-20,-8],[14,-12],[22,10],[-12,16],[-26,4],[4,20],[30,-2]].map(([dx,dy],i)=>person(cx+dx,cy+dy,i%3?INK:RED)).join('')}
+  <path d="M30,232 C70,190 110,170 ${cx-30},${cy+20} C${cx-10},${cy+40} ${cx+40},${cy+30} ${cx+44},${cy} C${cx+50},${cy-40} 300,40 350,30" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M370,236 C330,200 300,170 ${cx+60},${cy+50} C${cx+20},${cy+60} 150,200 120,250" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/>
+  ${[[350,30],[cx+44,cy-2],[70,196]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-8,0 Q0,-7 8,0 Q0,7 -8,0Z" fill="${PAPER}" stroke="${RED}" stroke-width="1.2"/><circle r="2.6" fill="${RED}"/></g>`).join('')}
+  <rect x="${cx-196}" y="${cy-8}" width="14" height="16" fill="${INK}"/>
+  ${caps(cx,cy-40,'OLD TOWN SQUARE',10,0,3)}${lbl(56,140,'Guidebook Gate',10,-80)}${lbl(300,226,'Local Lane',10,-30)}${lbl(338,48,'the postcard view',10,0,'middle',RED)}
+  <g transform="translate(14 14)"><rect width="104" height="40" fill="${PAPER}" stroke="${INK}" stroke-width=".7"/>
+    <path d="M8,13 h16" stroke="${RED}" stroke-width="2" stroke-dasharray="5 3"/><text x="30" y="16" font-family="IM Fell English,serif" font-style="italic" font-size="9" fill="${INK}">visitor trail</text>
+    <path d="M8,29 h16" stroke="${INK}" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/><text x="30" y="32" font-family="IM Fell English,serif" font-style="italic" font-size="9" fill="${INK}">local route</text></g>`); },
+// 03 — Wellness Springs: who the system serves, and who it leaves out
+() => { let c=''; for(let i=0;i<7;i++){ const k=1-i/8; c+=`<path d="${smooth(blob(96+(1-k)*10,84-(1-k)*8,90*k,62*k,120+i,.14,48,6))}" fill="none" stroke="#7a5b33" stroke-width=".8"/>`; }
+  return planFrame('WELLNESS SPRINGS','systems map · wellness',`
+  <rect width="${IW}" height="${IH}" fill="url(#ig)" opacity=".6"/>${c}
+  ${street('M-10,200 C80,190 150,170 196,150',5)}${street('M196,150 L380,150',6)}${street('M290,150 L290,250',4)}
+  <rect x="196" y="36" width="176" height="104" fill="${PAPER}" stroke="${INK}" stroke-width="3"/><rect x="196" y="36" width="176" height="104" fill="none" stroke="${PAPER}" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="208" y="48" width="64" height="34" rx="10" fill="${WATER}" stroke="${INK}" stroke-width="1"/><rect x="216" y="56" width="48" height="18" rx="6" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="3 3"/>
+  <circle cx="300" cy="108" r="14" fill="${WATER}" stroke="${INK}" stroke-width="1"/><circle cx="300" cy="108" r="8" fill="none" stroke="${INK}" stroke-width=".5"/>
+  ${lots(284,46,78,26,0,40,10)}${lots(212,96,54,28,0,41,9)}${lots(326,92,38,40,0,42,9)}
+  ${trees(200,40,8,96,10,43)}${trees(364,40,8,96,10,44)}
+  ${[0,1,2].map(i=>`<path d="M${292+i*8},94 q-3,-5 0,-9 q3,-5 0,-9" fill="none" stroke="${INK}" stroke-width=".7"/>`).join('')}
+  <rect x="270" y="136" width="26" height="8" fill="${INK}"/>
+  ${lots(40,190,70,46,-8,45,9,.15)}${lots(120,200,46,40,-8,46,9,.15)}${trees(150,40,36,60,16,47)}
+  <path d="M168,232 C120,262 20,250 30,200 C40,160 140,168 170,200 C180,214 178,224 168,232Z" fill="none" stroke="${RED}" stroke-width="1.8" stroke-dasharray="1 0"/>
+  <path d="M196,150 C170,150 150,170 150,180" fill="none" stroke="${RED}" stroke-width="1.4" stroke-dasharray="4 3"/>
+  ${[[230,92],[250,100],[340,70],[318,120]].map(([x,y])=>person(x,y)).join('')}${[[60,226],[100,214],[140,226]].map(([x,y])=>person(x,y,RED)).join('')}
+  ${caps(284,30,'THE RETREAT',10,0,4)}${lbl(96,84,'the hills',10)}${lbl(240,66,'Hot Spring',10)}${lbl(96,180,'the old village',11)}
+  <text x="84" y="252" font-family="Caveat,cursive" font-size="15" fill="${RED}" text-anchor="middle">who is left out?</text>
+  ${lbl(330,166,'the wellness trail',10)}`); },
+// 04 — Koo & Kie Market: a brand built street by street
+() => planFrame('KOO &amp; KIE MARKET','brand district · strategy',`
+  <rect width="${IW}" height="${IH}" fill="url(#ig)" opacity=".6"/>
+  ${street('M-10,210 L410,60',12)}${street('M70,-10 L150,270',6)}${street('M230,-10 L300,270',6)}${street('M-10,110 L130,60',5)}${street('M260,200 L410,150',5)}
+  ${lots(150,20,70,36,-20,50)}${lots(10,140,60,40,-20,51)}${lots(300,170,80,40,-20,52)}${lots(300,10,80,40,-20,53)}${lots(150,190,70,50,-20,54)}${lots(10,10,60,40,-20,55)}
+  ${[[110,168],[140,156],[170,145],[230,124],[260,112],[290,101]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(-20)"><path d="M-8,4 L0,-9 L8,4Z" fill="${PAPER}" stroke="${INK}" stroke-width=".8"/><path d="M0,-9 L-3,4 M0,-9 L3,4" stroke="${i%2?RED:INK}" stroke-width="1.2"/></g>`).join('')}
+  <g transform="rotate(-20 200 134)"><rect x="180" y="114" width="40" height="40" fill="${RED}" fill-opacity=".14" stroke="${RED}" stroke-width="2"/><text x="200" y="140" text-anchor="middle" font-family="Cinzel,serif" font-size="13" fill="${RED}">K&amp;K</text></g>
+  ${[[200,134,120,40],[200,134,330,110],[200,134,250,240],[200,134,60,220]].map(([x1,y1,x2,y2])=>`<path d="M${x1},${y1} Q${(x1+x2)/2+20},${(y1+y2)/2-20} ${x2},${y2}" fill="none" stroke="${RED}" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="${x2}" cy="${y2}" r="3" fill="${RED}"/>`).join('')}
+  ${[[90,176],[160,150],[250,118],[280,108]].map(([x,y])=>person(x,y)).join('')}
+  ${caps(76,196,'MARKET STREET',10,-20,4)}${lbl(120,30,'Identity Lane',11,72)}${lbl(276,232,'Packaging Row',11,72)}${lbl(340,128,'Go-to-Market Road',11,-18)}
+  ${lbl(200,176,'the flagship stall',10,-20,'middle',RED)}`),
+// 05 — Isle of One: a ritual for one person
+() => { const isl = blob(200,128,150,92,211,.12,90,10), d=smooth(isl); let rr='';
+  [[34,.14],[28,0],[20,.22],[15,0],[8,.3],[4,0]].forEach(([w,o])=> rr+=`<path d="${d}" fill="none" stroke="${o?INK:PAPER}" stroke-opacity="${o||1}" stroke-width="${w}"/>`);
+  return planFrame('ISLE OF ONE','design for one · ritual',`
+  <rect width="${IW}" height="${IH}" fill="url(#ig)" opacity=".25"/>${rr}
+  <path d="${d}" fill="none" stroke="${INK}" stroke-width="2.2"/><path d="${d}" fill="${PAPER}"/>
+  ${trees(90,70,80,50,24,60)}${trees(250,140,60,40,14,61)}
+  <path d="M110,150 L150,120 L170,160 L210,118 L232,156 L272,112" fill="none" stroke="${RED}" stroke-width="1.8" stroke-dasharray="5 3"/>
+  ${[[150,120],[170,160],[210,118],[232,156]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${RED}"/>`).join('')}
+  <g transform="translate(104 156)" stroke="${INK}" stroke-width="1" fill="${PAPER}"><path d="M-10,6 V-4 L0,-12 L10,-4 V6Z"/><rect x="-2.5" y="0" width="5" height="6" fill="${INK}"/></g>
+  <g transform="translate(296 96)" stroke="${INK}" stroke-width="1" fill="${PAPER}"><path d="M-6,8 L-4,-22 H4 L6,8Z"/><path d="M-5,-4 H5 L5.4,0 H-5.4Z M-4.5,-14 H4.5 L4.8,-10 H-4.8Z" fill="${RED}" stroke="none"/><rect x="-4" y="-28" width="8" height="6"/><path d="M6,-25 L26,-31 M6,-25 L26,-19" stroke="${RED}" stroke-dasharray="3 2"/></g>
+  <g transform="translate(282 116)"><path d="M0,-12 L12,0 L0,12 L-12,0Z" fill="${PAPER}" stroke="${INK}" stroke-width=".9"/><path d="M0,-12 L12,0 H0Z" fill="url(#ih)"/><path d="M0,-12 V12 M-12,0 H12" stroke="${INK}" stroke-width=".5"/></g>
+  <path d="M264,190 C280,200 300,198 312,186" fill="none" stroke="${INK}" stroke-width="1"/>
+  ${caps(200,60,'ISLE OF ONE',11,0,5)}${lbl(104,178,'a single home',10)}${lbl(190,100,'the fold path',11,-8,'middle',RED)}${lbl(300,206,'Quiet Cove',10)}${lbl(60,236,'anxious tides',11,0,'middle')}${lbl(350,244,'calm water',11,0,'middle')}
+  ${[[40,30],[360,40],[30,200],[370,200]].map(([x,y])=>`<path d="M${x-8},${y} q4,-4 8,0 t8,0" fill="none" stroke="${INK}" stroke-width=".7" opacity=".6"/>`).join('')}`); }
+];
+
+/* ================= CASE FILE ================= */
+const doc = document.getElementById('fDoc'), tab = document.getElementById('fTab');
+let active = -1;
+function setCase(i, quiet, zoom){
+  if(i === active && !zoom) return; active = i; const c = CASES[i];
+  map.querySelectorAll('.marker').forEach((m,k) => m.classList.toggle('active', k === i));
+  if(zoom) zoomOn(i);
+  tab.textContent = c.n;
+  doc.innerHTML = `
+    <div class="photo" title="Click to enlarge"><span class="clip"></span>${PLANS[i]()}<span class="enlarge">⤢ enlarge</span></div>
+    <div class="meta"><span>EXHIBIT <b>A-${c.n}</b></span><span>${c.cat.toUpperCase()}</span></div>
+    <h3>${c.title}</h3>
+    <div class="loc">Located at ${c.place}</div>
+    <p class="desc">${c.desc}</p>
+    <ul>${c.links.map(([l,u])=>`<li><a href="${u}"><span>${l}</span><span>→</span></a></li>`).join('')}</ul>
+    <div class="nav"><button aria-label="Previous case" data-d="-1">‹</button><span>${c.n} / 05</span><button aria-label="Next case" data-d="1">›</button></div>`;
+  doc.querySelector('.photo').onclick = () => { document.getElementById('planBig').innerHTML = PLANS[i](); document.getElementById('planTitle').textContent = 'EXHIBIT A-'+c.n+' · '+c.place.toUpperCase(); document.getElementById('planModal').classList.add('open'); };
+  if(!quiet){ doc.classList.remove('swap'); void doc.offsetWidth; doc.classList.add('swap'); }
+  doc.querySelectorAll('.nav button').forEach(b => b.onclick = () => setCase((active + +b.dataset.d + 5) % 5, false, vb[2] < W));
+}
+map.querySelectorAll('.marker').forEach(m => {
+  m.addEventListener('click', () => setCase(+m.dataset.i, false, true));
+  m.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setCase(+m.dataset.i, false, true); } });
+});
+setCase(0, true, false);
+
+/* ledger */
+document.getElementById('ledger').innerHTML = CASES.map((c,i) => `<tr data-i="${i}">
+  <td class="no">${c.n}</td><td class="t"><a href="${c.links[0][1]}">${c.title}</a></td><td class="c">${c.cat}</td>
+  <td class="e">${c.links.slice(1).map(([l,u])=>`<a href="${u}">${l}</a>`).join('')}</td></tr>`).join('');
+
+/* skill tags */
+const skills = ['Design Strategy','Service Design','Systems Thinking','Brand Strategy','Human Behaviour'];
+const tagsEl = document.getElementById('tags');
+skills.forEach((k,i) => {
+  const d = document.createElement('div'); d.className = 'luggage';
+  d.style.left = `calc(${4 + i*19}% - 10px)`; d.style.top = (14 + Math.sin((i+.5)/5*Math.PI)*8) + 'px';
+  d.innerHTML = `<span class="s"></span><div class="paper t"><b>E-0${i+1}</b>${k}</div>`;
+  tagsEl.appendChild(d);
+});
+
+/* plan modal */
+const pm = document.getElementById('planModal');
+document.getElementById('closePlan').onclick = () => pm.classList.remove('open');
+pm.onclick = e => { if(e.target === pm) pm.classList.remove('open'); };
+addEventListener('keydown', e => { if(e.key === 'Escape') pm.classList.remove('open'); });
+
+/* CV modal */
+const modal = document.getElementById('cvModal');
+document.getElementById('openCv').onclick = () => modal.classList.add('open');
+document.getElementById('closeCv').onclick = () => modal.classList.remove('open');
+modal.onclick = e => { if(e.target === modal) modal.classList.remove('open'); };
+addEventListener('keydown', e => { if(e.key === 'Escape') modal.classList.remove('open'); });
+/* other pages link "CV" to index.html#cv: open the CV straight away */
+if (location.hash === '#cv') modal.classList.add('open');
 })();
 </script>
 </body>
