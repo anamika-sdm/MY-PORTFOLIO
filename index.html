@@ -248,6 +248,9 @@ section{position:relative}
 .dossier .top{display:flex;gap:22px;align-items:flex-start;border-bottom:1.5px dashed rgba(42,33,24,.35);padding-bottom:20px;margin-bottom:14px}
 .polaroid{flex:0 0 120px;background:var(--parch-l);padding:7px 7px 26px;box-shadow:0 6px 12px rgba(0,0,0,.25);transform:rotate(-4deg);position:relative}
 .polaroid svg{display:block;width:100%;height:auto}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:100/110;object-fit:cover;filter:sepia(.62) saturate(.72) hue-rotate(-6deg) contrast(1.06) brightness(.94)}
+.polaroid .ph{position:relative;display:block;left:auto;right:auto;bottom:auto;text-align:left;font-size:0}
+.polaroid .ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(240,225,190,.12),rgba(110,72,30,.32) 100%);mix-blend-mode:multiply}
 .polaroid span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:1.1rem}
 .dossier h3{font-family:var(--display);font-size:2rem;font-weight:600;letter-spacing:.04em}
 .dossier .sub{font-family:var(--type);font-size:.72rem;letter-spacing:.2em;color:var(--ink-s);margin-top:6px}
@@ -688,7 +691,7 @@ html,body{overflow-x:clip}
       <div class="folder"><div class="paper doc creased">
         <div class="top">
           <div class="polaroid">
-            <svg viewBox="0 0 100 110"><rect width="100" height="110" fill="#b9a27a"/><circle cx="50" cy="44" r="20" fill="#3a3128"/><path d="M29 42c0-17 11-26 22-26s23 9 22 28c-2-6-6-9-10-10-8 5-21 5-28 1-3 2-5 4-6 7z" fill="#211b15"/><path d="M10 110c4-24 21-34 40-34s36 10 40 34z" fill="#3a3128"/><path d="M29 44c-4 13-2 29 2 37l-8 2c-4-11-3-28 6-39zM71 44c4 13 2 29-2 37l8 2c4-11 3-28-6-39z" fill="#211b15"/></svg>
+            <span class="ph"><img src="images/anamika-dossier.jpg" alt="Anamika" width="300" height="330" loading="lazy"></span>
             <span>A.</span>
           </div>
           <div><h3>Anamika</h3><div class="sub">PERSON OF INTEREST</div><span class="stamp">UNDER INVESTIGATION</span></div>
