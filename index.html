@@ -176,10 +176,23 @@ section{position:relative}
 .zoom-out{position:absolute;left:28px;top:30px;z-index:7;font-family:var(--type);font-size:.72rem;letter-spacing:.14em;color:var(--parch-l);background:rgba(20,26,34,.82);border:1px solid rgba(198,161,91,.6);padding:9px 14px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:all .4s}
 .zoom-out.show{opacity:1;pointer-events:auto;transform:none}
 .zoom-out:hover{background:var(--red)}
+.map-key{position:relative;margin:22px 4% 0;padding:18px 22px 16px;color:var(--ink);transform:rotate(.5deg);box-shadow:0 14px 28px -12px rgba(0,0,0,.7)}
+.map-key h4{font-family:var(--type);font-weight:400;font-size:.72rem;letter-spacing:.28em;margin:0 0 12px;color:var(--ink-s)}
+.map-key ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 22px}
+.map-key li button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%}
+.map-key .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#e8d9b5;display:grid;place-items:center;font-family:var(--display);font-size:.8rem}
+.map-key b{display:block;font-family:var(--fell);font-weight:400;font-size:1.08rem;line-height:1.1}
+.map-key small{display:block;font-family:var(--type);font-size:.66rem;letter-spacing:.12em;color:var(--ink-s);text-transform:uppercase;margin-top:2px}
+.map-key li button:hover b,.map-key li button:focus-visible b,.map-key li.on b{color:var(--red)}
+.map-key .how{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(60,40,20,.35);font-family:var(--fell);font-style:italic;font-size:.98rem;color:var(--ink-s)}
+.map-key .how span{display:inline-flex;align-items:center;gap:8px}
+.map-key .how svg{flex:none}
+@media (max-width:640px){.map-key{margin:18px 2% 0;padding:14px 14px 12px}.map-key ol{grid-template-columns:1fr 1fr;gap:10px 10px}.map-key b{font-size:.95rem}.map-key small{font-size:.56rem;letter-spacing:.06em}.map-key .n{width:20px;height:20px;font-size:.7rem}.map-key li button{gap:7px}.map-key .how{font-size:.88rem}}
 .map-hint{position:absolute;right:30px;bottom:26px;z-index:7;font-family:var(--hand);font-size:1.3rem;color:var(--ink);pointer-events:none}
 #map .marker:focus{outline:none}
 #map .label{font-family:var(--fell);font-style:italic;font-size:20px;fill:var(--ink);stroke:#e6d7b3;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
 #map .halo text{stroke:#e6d7b3;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+#map .sub{font-family:var(--type);font-size:12px;letter-spacing:2.5px;fill:var(--ink);opacity:.75;stroke:#e6d7b3;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
 #map .marker.active .label{fill:var(--red)}
 #map .ring{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;opacity:0}
 #map .marker.active .ring{opacity:1;stroke-dasharray:420;stroke-dashoffset:420;animation:ring .9s ease forwards}
@@ -648,15 +661,16 @@ html,body{overflow-x:clip}
     <span class="kicker">Selected work</span>
     <h2>The <em>Investigation</em></h2>
     <div class="ornament"><svg viewBox="0 0 22 12"><path d="M11 0l5 6-5 6-5-6z" fill="currentColor"/></svg></div>
-    <p>Five cases, charted across one realm. Select a landmark to travel there and open its file.</p>
+    <p>My five projects, drawn as one map. Each numbered landmark is a project. Follow the red route from 01 to 05, or tap any landmark to open its file.</p>
   </div>
 
   <div class="investigation">
     <div class="map-frame reveal">
       <div class="shadow"></div>
       <span class="pin" data-thread style="left:22px"></span><span class="pin red" style="right:22px"></span>
-      <button class="zoom-out" id="zoomOut">⤢ &nbsp;VIEW THE WHOLE REALM</button>
-      <div class="paper sheet"><svg id="map" viewBox="0 0 1400 900" role="img" aria-label="Illustrated map of the five project locations"></svg></div>
+      <button class="zoom-out" id="zoomOut">⤢ &nbsp;VIEW THE WHOLE MAP</button>
+      <div class="paper sheet"><svg id="map" viewBox="0 0 1400 900" role="img" aria-label="Illustrated map of the five projects"></svg></div>
+      <div class="map-key paper" id="mapKey"></div>
     </div>
 
     <div class="file reveal" id="file"><span class="pin" data-thread style="left:50%;top:-7px;margin-left:-8px"></span>
@@ -1087,29 +1101,11 @@ s += `<g fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray=".1 5.5
 
 // towns
 s += `<g class="halo" font-family="IM Fell English,serif" font-style="italic" font-size="13" fill="${INK}">`;
-TOWNS.forEach(([n,x,y]) => s += `<use href="#town" x="${x}" y="${y}"/><text x="${x}" y="${y+22}" text-anchor="middle">${n}</text>`);
+TOWNS.forEach(([n,x,y]) => s += `<use href="#town" x="${x}" y="${y}"/>`);
 s += `</g>`;
 
 // region + sea labels
 const curved = (id,d,txt,size,ls,extra='') => `<path id="${id}" d="${d}" fill="none"/><text font-size="${size}" letter-spacing="${ls}" ${extra}><textPath href="#${id}" startOffset="50%" text-anchor="middle">${txt}</textPath></text>`;
-s += `<g class="halo" font-family="Cinzel,serif" fill="${INK}" opacity=".62">
-  ${curved('rg1','M520,122 Q760,92 1000,124','OBSERVATION',24,16)}
-  ${curved('rg2','M450,300 Q590,276 760,296','CONNECTION',20,12)}
-  ${curved('rg3','M1290,230 Q1318,420 1286,620','QUESTIONING',20,12)}
-  ${curved('rg4','M600,792 Q820,822 1040,792','REIMAGINING',22,14)}
-</g>
-<g font-family="IM Fell English,serif" font-style="italic" fill="${INK}" opacity=".72">
-  ${curved('sea1','M380,866 Q700,848 1040,868','Sea of Assumptions',26,9)}
-  ${curved('sea2','M42,700 Q28,560 52,420','The Shallows of Habit',17,5)}
-  ${curved('strait','M974,590 Q962,440 976,290','The Narrow Sea of Doubt',13,3)}
-  <text x="1378" y="700" font-size="15" letter-spacing="3" text-anchor="middle" transform="rotate(-90 1378 700)">Bay of Insight</text>
-  <text x="880" y="337" font-size="10" text-anchor="middle" opacity=".9">Lake Pause</text>
-  <text x="440" y="548" font-size="12" transform="rotate(-22 440 548)">River Why</text>
-  <text x="1110" y="632" font-size="12" transform="rotate(72 1110 632)">The Long Maybe</text>
-  <text x="770" y="595" font-size="13" text-anchor="middle" letter-spacing="3">Thinking Woods</text>
-  <text x="585" y="262" font-size="12" text-anchor="middle" letter-spacing="2">Pinewood of Patience</text>
-  <text x="1010" y="210" font-size="12" letter-spacing="3" transform="rotate(28 1010 210)">The Overthinking Peaks</text>
-</g>`;
 
 // ships, creatures
 const ship = (x,y,sc,flip) => `<g transform="translate(${x} ${y}) scale(${flip?-sc:sc} ${sc})" stroke="${INK}" stroke-width="1" fill="${LAND}" stroke-linejoin="round">
@@ -1140,14 +1136,9 @@ s += `<g transform="translate(1080 34)">
   <path d="M0,10 Q-14,30 0,50 L-18,62 L8,62 L22,52 H262 L276,62 H302 L284,50 Q298,30 284,10 Z" fill="${LAND}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M-18,62 L0,50 M302,62 L284,50" stroke="${INK}" stroke-width="1"/>
   <rect x="10" y="4" width="264" height="44" fill="${LAND}" stroke="${INK}" stroke-width="1.2"/><rect x="15" y="9" width="254" height="34" fill="none" stroke="${INK}" stroke-width=".6"/>
-  <text x="142" y="25" text-anchor="middle" font-family="Cinzel,serif" font-size="12" letter-spacing="2" fill="${INK}">THE KNOWN REALM OF CASES</text>
-  <text x="142" y="39" text-anchor="middle" font-family="IM Fell English,serif" font-style="italic" font-size="11" fill="${INK}">charted by A. · SDM 2025</text>
+  <text x="142" y="25" text-anchor="middle" font-family="Cinzel,serif" font-size="12" letter-spacing="2" fill="${INK}">A MAP OF FIVE CASES</text>
+  <text x="142" y="39" text-anchor="middle" font-family="IM Fell English,serif" font-style="italic" font-size="11" fill="${INK}">one landmark per project · SDM 2025</text>
 </g>`;
-// scale bar
-s += `<g transform="translate(1110 852)" font-family="IM Fell English,serif" fill="${INK}">
-  <rect width="200" height="7" fill="none" stroke="${INK}"/>${[0,1,2,3,4].map(i=>`<rect x="${i*40}" width="20" height="7" fill="${INK}"/>`).join('')}
-  <text y="-6" font-size="12" font-style="italic" letter-spacing="2">Scale of Curiosity</text><text y="20" font-size="10">0</text><text x="196" y="20" font-size="10">5 cases</text></g>`;
-
 // route
 const routeD = `M640,400 Q672,300 760,262 Q940,300 1030,456 Q980,600 852,632 Q560,700 420,730 Q300,770 186,768`;
 s += `<path id="route" d="${routeD}" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`;
@@ -1194,7 +1185,8 @@ CASES.forEach((c,i) => {
     <path class="ring" d="M${g.x-46},${g.y-12} C${g.x-50},${g.y-64} ${g.x+44},${g.y-78} ${g.x+50},${g.y-22} C${g.x+54},${g.y+24} ${g.x-30},${g.y+34} ${g.x-46},${g.y-4} L${g.x-40},${g.y-26}"/>
     ${icon(g.icon,g.x,g.y)}
     <g class="num"><circle cx="${g.x+30}" cy="${g.y-46}" r="11" fill="${RED}" stroke="${LAND}" stroke-width="1.5"/><text x="${g.x+30}" y="${g.y-42}" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="${LAND}">${+c.n}</text></g>
-    <text class="label" x="${g.x}" y="${g.y+g.lab-28}" text-anchor="middle">${c.place}</text>
+    <text class="label" x="${g.x}" y="${g.y+g.lab-28}" text-anchor="middle">${c.title}</text>
+    <text class="sub" x="${g.x}" y="${g.y+g.lab-8}" text-anchor="middle">${c.cat.toUpperCase()}</text>
   </g>`;
 });
 
@@ -1364,23 +1356,33 @@ const PLANS = [
   ${[[40,30],[360,40],[30,200],[370,200]].map(([x,y])=>`<path d="M${x-8},${y} q4,-4 8,0 t8,0" fill="none" stroke="${INK}" stroke-width=".7" opacity=".6"/>`).join('')}`); }
 ];
 
+/* ================= MAP KEY ================= */
+document.getElementById('mapKey').innerHTML = `<h4>KEY TO THE MAP</h4>
+  <ol>${CASES.map((c,i)=>`<li><button type="button" data-i="${i}"><span class="n">${+c.n}</span><span><b>${c.title}</b><small>${c.cat}</small></span></button></li>`).join('')}</ol>
+  <div class="how">
+    <span><svg width="34" height="8" viewBox="0 0 34 8"><path d="M1 4H33" stroke="#9b1d24" stroke-width="3" stroke-linecap="round"/></svg>the route, project 01 to 05</span>
+    <span><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#9b1d24"/><text x="11" y="15" text-anchor="middle" font-size="11" fill="#e8d9b5" font-family="serif">1</text></svg>a project. Tap it to open its file</span>
+    <span>Towns, forests and seas are only scenery</span>
+  </div>`;
+
 /* ================= CASE FILE ================= */
 const doc = document.getElementById('fDoc'), tab = document.getElementById('fTab');
 let active = -1;
 function setCase(i, quiet, zoom){
   if(i === active && !zoom) return; active = i; const c = CASES[i];
   map.querySelectorAll('.marker').forEach((m,k) => m.classList.toggle('active', k === i));
+  document.querySelectorAll('#mapKey li').forEach((m,k) => m.classList.toggle('on', k === i));
   if(zoom) zoomOn(i);
   tab.textContent = c.n;
   doc.innerHTML = `
     <div class="photo" title="Click to enlarge"><span class="clip"></span>${PLANS[i]()}<span class="enlarge">⤢ enlarge</span></div>
     <div class="meta"><span>EXHIBIT <b>A-${c.n}</b></span><span>${c.cat.toUpperCase()}</span></div>
     <h3>${c.title}</h3>
-    <div class="loc">Located at ${c.place}</div>
+    <div class="loc">Landmark ${+c.n} on the map</div>
     <p class="desc">${c.desc}</p>
     <ul>${c.links.map(([l,u])=>`<li><a href="${u}"><span>${l}</span><span>→</span></a></li>`).join('')}</ul>
     <div class="nav"><button aria-label="Previous case" data-d="-1">‹</button><span>${c.n} / 05</span><button aria-label="Next case" data-d="1">›</button></div>`;
-  doc.querySelector('.photo').onclick = () => { document.getElementById('planBig').innerHTML = PLANS[i](); document.getElementById('planTitle').textContent = 'EXHIBIT A-'+c.n+' · '+c.place.toUpperCase(); document.getElementById('planModal').classList.add('open'); };
+  doc.querySelector('.photo').onclick = () => { document.getElementById('planBig').innerHTML = PLANS[i](); document.getElementById('planTitle').textContent = 'EXHIBIT A-'+c.n+' · '+c.title.toUpperCase(); document.getElementById('planModal').classList.add('open'); };
   if(!quiet){ doc.classList.remove('swap'); void doc.offsetWidth; doc.classList.add('swap'); }
   doc.querySelectorAll('.nav button').forEach(b => b.onclick = () => setCase((active + +b.dataset.d + 5) % 5, false, vb[2] < W));
 }
@@ -1389,6 +1391,7 @@ map.querySelectorAll('.marker').forEach(m => {
   m.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setCase(+m.dataset.i, false, true); } });
 });
 setCase(0, true, false);
+document.querySelectorAll('#mapKey button').forEach(b => b.onclick = () => { setCase(+b.dataset.i, false, true); });
 
 /* ledger */
 document.getElementById('ledger').innerHTML = CASES.map((c,i) => `<tr data-i="${i}">
