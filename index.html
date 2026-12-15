@@ -239,6 +239,11 @@ section{position:relative}
 .ledger .e{text-align:right}
 .ledger .e a{font-family:var(--type);font-size:.72rem;letter-spacing:.12em;color:rgba(231,217,185,.55);text-decoration:none;margin-left:16px;white-space:nowrap;transition:color .25s}
 .ledger .e a:hover{color:var(--red-l)}
+.ledger tr{cursor:pointer}
+.ledger tr:hover{background:rgba(198,161,91,.09)}
+.ledger .go{text-align:right;white-space:nowrap;width:1%;font-family:var(--type);font-size:.72rem;letter-spacing:.14em;color:var(--red-l);opacity:.75;transition:opacity .25s,transform .25s}
+.ledger tr:hover .go{opacity:1;transform:translateX(4px)}
+.ledger tr:hover .t a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 
 /* ================= GAP ================= */
 #gap{padding:20vh 6vw;text-align:center}
@@ -1396,7 +1401,11 @@ document.querySelectorAll('#mapKey button').forEach(b => b.onclick = () => { set
 /* ledger */
 document.getElementById('ledger').innerHTML = CASES.map((c,i) => `<tr data-i="${i}">
   <td class="no">${c.n}</td><td class="t"><a href="${c.links[0][1]}">${c.title}</a></td><td class="c">${c.cat}</td>
-  <td class="e">${c.links.slice(1).map(([l,u])=>`<a href="${u}">${l}</a>`).join('')}</td></tr>`).join('');
+  <td class="e">${c.links.slice(1).map(([l,u])=>`<a href="${u}">${l}</a>`).join('')}</td><td class="go" aria-hidden="true">Open →</td></tr>`).join('');
+document.querySelectorAll('#ledger tr').forEach(tr => tr.addEventListener('click', e => {
+  if(e.target.closest('a') || getSelection().toString()) return;
+  const a = tr.querySelector('.t a'); if(e.metaKey || e.ctrlKey) window.open(a.href); else a.click();
+}));
 
 /* skill tags */
 const skills = ['Design Strategy','Service Design','Systems Thinking','Brand Strategy','Human Behaviour'];
