@@ -722,7 +722,10 @@ html,body{overflow-x:clip}
         <div class="row"><span>MOTIVE</span><span>The gap between need &amp; design</span></div>
         <div class="row"><span>KNOWN HABIT</span><span>Questions everything. Overthinks — on purpose.</span></div>
         <div class="row"><span>SIGNATURE</span><span>Leaves no loop open</span></div>
-        <div class="row" style="border:none"><span>METHOD</span><span>Observe · Question · Connect · Reimagine</span></div>
+        <div class="row"><span>METHOD</span><span>Observe · Question · Connect · Reimagine</span></div>
+        <div class="row"><span>TOOLS OF THE TRADE</span><span>Figma · Miro · Illustrator · Photoshop · InDesign · Procreate</span></div>
+        <div class="row"><span>ALSO IN THE KIT</span><span>Premiere Pro · DaVinci Resolve · Lightroom · Shopify · Excel · PowerPoint</span></div>
+        <div class="row" style="border:none"><span>WORKING KNOWLEDGE</span><span>After Effects · Blender</span></div>
       </div></div>
     </div>
 
@@ -1536,26 +1539,6 @@ if (location.hash === '#cv') modal.classList.add('open');
   new ResizeObserver(later).observe(document.body);
 })();
 
-/* ================= PAPERS LEAN TOWARD THE CURSOR ================= */
-(function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  document.querySelectorAll('.map-frame, #work .file, .dossier, .envelope, .bag').forEach(el => {
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const max = el.matches('.map-frame') ? 3 : 5.5;
-    const base = getComputedStyle(el).rotate;
-    const step = () => {
-      x += (tx - x)*.12; y += (ty - y)*.12;
-      const ang = Math.hypot(x, y) * max;
-      if(Math.abs(tx - x) + Math.abs(ty - y) > .002){ el.style.rotate = `${-y.toFixed(4)} ${x.toFixed(4)} 0 ${ang.toFixed(3)}deg`; raf = requestAnimationFrame(step); }
-      else { raf = 0; if(!tx && !ty){ el.style.rotate = ''; el.style.willChange = ''; } }
-    };
-    const kick = () => { if(!raf) raf = requestAnimationFrame(step); };
-    el.addEventListener('pointerenter', () => { el.style.willChange = 'rotate'; });
-    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
-      tx = ((e.clientX - r.left)/r.width - .5)*2; ty = ((e.clientY - r.top)/r.height - .5)*2; kick(); });
-    el.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
-  });
-})();
 
 /* About opens with the sealed letter */
 (function(){
