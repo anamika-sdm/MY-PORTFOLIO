@@ -166,25 +166,27 @@ a{color:#7A5520;text-decoration:none}a:hover{color:#2A2118}
 .tongues{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:linear-gradient(180deg,#EED7A0,#C9A05A 55%,#A8792E);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(30,15,5,.4);font:500 14px/1 'Cormorant Garamond',serif;letter-spacing:.06em;color:#3A2810}
 @media(max-width:760px){.drawers{grid-template-columns:1fr}.vitrine{padding:14px}}
 /* the ticket desk: an all-access pass in place of the guestbook */
-.tk{display:flex;width:min(940px,100%);filter:drop-shadow(0 30px 40px rgba(90,60,30,.28)) drop-shadow(0 2px 3px rgba(90,60,30,.25))}
+.tk{display:flex;width:min(1080px,100%);filter:drop-shadow(0 30px 40px rgba(90,60,30,.28)) drop-shadow(0 2px 3px rgba(90,60,30,.25))}
 .tk-main,.tk-stub{--n:16px;background:#FBF4E4;
   -webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) top left,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) top right,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) bottom right;
   -webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;
   mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) top left,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) top right,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) bottom right;
   mask-size:51% 51%;mask-repeat:no-repeat}
-.tk-main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(20px,3vw,36px);padding:clamp(22px,3.2vw,38px)}
+.tk-main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,3.6vw,48px);padding:clamp(24px,3.6vw,46px)}
 .tk-pic{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:#E9DDC8}
 .tk-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
 .tk-pic::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(122,85,32,.35)}
 .tk-info{display:flex;flex-direction:column;min-width:0}
-.tk-date{align-self:flex-end;text-align:right;margin:0;font:500 clamp(22px,2.6vw,32px)/1.05 "Cormorant Garamond",serif;letter-spacing:.06em;color:#2A2118}
-.tk-date small{display:block;font-size:.8em;letter-spacing:.02em;color:#7A5520}
-.tk-title{margin:auto 0 0;font:500 clamp(46px,6.4vw,86px)/.92 "Cormorant Garamond",serif;color:#2A2118;letter-spacing:-.01em}
+.tk-date{align-self:flex-end;text-align:right;margin:0;font:500 clamp(18px,1.7vw,22px)/1.1 "Cormorant Garamond",serif;letter-spacing:.14em;color:#2A2118}
+.tk-date small{display:block;margin-top:6px;font:500 10px/1.4 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#7A5520}
+.tk-title{margin:auto 0 0;font:500 clamp(42px,4.8vw,68px)/.95 "Cormorant Garamond",serif;color:#2A2118;letter-spacing:-.015em}
 .tk-title em{font-weight:400;color:#7A5520}
-.tk-note{margin:16px 0 0;max-width:30em;font:400 15px/1.65 Jost,sans-serif;color:#3A2F24}
-.tk-mail{display:inline-block;margin-top:12px;font:italic 500 clamp(22px,2.4vw,28px)/1.2 "Cormorant Garamond",serif;color:#6E1F22;word-break:break-word}
-.tk-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
+.tk-note{margin:22px 0 0;max-width:27em;font:400 14px/1.6 Jost,sans-serif;color:#6A5A48}
+.tk-mail{font:italic 500 clamp(18px,1.6vw,21px)/1.2 "Cormorant Garamond",serif;color:#6E1F22;word-break:break-word}
+.tk-contact{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(122,85,32,.25)}
+.tk-links{display:flex;flex-wrap:wrap;gap:0 22px;font-size:10.5px}
 .tk-links a{min-height:44px;display:inline-flex;align-items:center;color:#7A5520}
+.tk-stub .lbl{font-size:10px !important;letter-spacing:.22em}
 .tk-stub{flex:0 0 clamp(150px,19%,180px);border-left:2px dashed rgba(122,85,32,.45);display:flex;gap:14px;padding:26px 20px 26px 22px;box-sizing:border-box}
 .tk-stub .lbl{writing-mode:vertical-rl;transform:rotate(180deg);margin:0;font-size:11px;color:#3A2F24;display:flex;justify-content:space-between;gap:20px}
 .tk-stub .lbl span:last-child{color:#7A5520}
@@ -193,8 +195,8 @@ a{color:#7A5520;text-decoration:none}a:hover{color:#2A2118}
   .tk{flex-direction:column;width:min(420px,100%)}
   .tk-main{grid-template-columns:1fr}
   .tk-pic{aspect-ratio:16/10}
-  .tk-date{align-self:flex-start;text-align:left;margin-bottom:14px;font-size:22px}
-  .tk-date small{display:inline;margin-left:10px}
+  .tk-date{align-self:flex-start;text-align:left;margin-bottom:16px;font-size:17px}
+  .tk-date small{display:inline;margin-left:12px}
   .tk-stub{flex:none;border-left:0;border-top:2px dashed rgba(122,85,32,.45);flex-direction:column;padding:20px 24px}
   .tk-stub .lbl{writing-mode:horizontal-tb;transform:none;font-size:10px;gap:12px;letter-spacing:.18em}
   .tk-bar{flex:none;min-height:0;height:56px;width:100%}
@@ -639,10 +641,11 @@ a{color:#7A5520;text-decoration:none}a:hover{color:#2A2118}
   </section>
 
   <section id="visit" style="position: relative; overflow: hidden; padding: 112px 32px 120px; background: linear-gradient(rgb(241, 232, 216), rgb(233, 221, 200));">
-    <div style="max-width: 1000px; margin: 0px auto; display: flex; flex-direction: column; align-items: center; gap: 48px;">
+    <div style="max-width: 1100px; margin: 0px auto; display: flex; flex-direction: column; align-items: center; gap: clamp(56px, 7vw, 88px);">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
         <p class="lbl" style="margin: 0px; color: rgb(122, 85, 32);">05 · The Ticket Desk</p>
         <h2 style="margin: 0px; font: 500 clamp(40px, 5.5vw, 72px) / 1.04 &quot;Cormorant Garamond&quot;, serif; color: rgb(42, 33, 24);">Have a project, or an<br><em style="font-weight: 400; color: rgb(122, 85, 32);">empty frame</em> to fill?</h2>
+        <p style="margin: 8px 0px 0px; max-width: 520px; font: 400 16px / 1.7 Jost, sans-serif; color: rgb(58, 47, 36);">Every room in this museum began as a question someone cared enough to ask. Bring yours: your pass to the next exhibit is below.</p>
       </div>
       <div class="tk" role="group" aria-label="All-access pass to the Museum of Looking Closer">
         <div class="tk-main">
@@ -651,8 +654,8 @@ a{color:#7A5520;text-decoration:none}a:hover{color:#2A2118}
             <p class="tk-date">OPEN ALL YEAR<small>Admit one</small></p>
             <h3 class="tk-title">Looking<br><em>Closer</em></h3>
             <p class="tk-note">The next exhibit hasn't been made yet. If you have a question worth looking closer at, a project, or an opportunity, I would love to hear it.</p>
-            <a class="tk-mail" href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a>
-            <div class="tk-links lbl"><a href="https://www.linkedin.com/in/anamika-sdm">LinkedIn</a><a href="#archive">CV</a></div>
+            <div class="tk-contact"><a class="tk-mail" href="mailto:anamika_a@nid.edu">anamika_a@nid.edu</a>
+            <div class="tk-links lbl"><a href="https://www.linkedin.com/in/anamika-sdm">LinkedIn</a><a href="#archive">CV</a></div></div>
           </div>
         </div>
         <div class="tk-stub">
