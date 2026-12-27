@@ -60,8 +60,8 @@ a{color:#7A5520;text-decoration:none}a:hover{color:#2A2118}
 @media(max-width:760px){.hide-sm{display:none !important}}
 
 .doorhit::before,.doorhit::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .8s ease}
-.doorhit::before{left:9%;right:9%;top:8%;bottom:1%;border-radius:999px 999px 0 0;mix-blend-mode:color-dodge;background:radial-gradient(ellipse 80% 62% at 50% 40%,rgba(255,190,120,.55),rgba(255,170,100,.34) 55%,rgba(255,150,70,.12) 85%,rgba(255,150,70,0))}
-.doorhit::after{left:-30%;right:-30%;top:97%;height:30%;mix-blend-mode:screen;background:radial-gradient(ellipse 48% 50% at 50% 0%,rgba(255,220,160,.95),rgba(255,205,140,.4) 50%,rgba(255,200,130,0) 100%)}
+.doorhit::before{left:var(--il,11%);right:var(--ir,11%);top:var(--it,11%);bottom:var(--ib,2.5%);border-radius:999px 999px 0 0;mix-blend-mode:color-dodge;background:radial-gradient(ellipse 80% 62% at 50% 40%,rgba(255,190,120,.55),rgba(255,170,100,.34) 55%,rgba(255,150,70,.12) 85%,rgba(255,150,70,0))}
+.doorhit::after{left:calc(var(--il,11%) - 9%);right:calc(var(--ir,11%) - 9%);top:calc(100% - var(--ib,2.5%));height:20%;mix-blend-mode:screen;background:radial-gradient(ellipse 46% 100% at 50% 0,rgba(255,214,150,.7),rgba(255,205,140,.28) 50%,rgba(255,200,130,0) 100%)}
 .doorhit::before,.doorhit::after{animation:doorwalk 15s ease-in-out infinite;animation-delay:var(--d,0s)}
 .doors:hover .doorhit::before,.doors:hover .doorhit::after,.doors:focus-within .doorhit::before,.doors:focus-within .doorhit::after{animation:none;opacity:0}
 .doors .doorhit:hover::before,.doors .doorhit:hover::after,.doors .doorhit:focus-visible::before,.doors .doorhit:focus-visible::after{opacity:1}
@@ -345,15 +345,15 @@ a{color:#7A5520;text-decoration:none}a:hover{color:#2A2118}
       <img src="images/rotunda.webp" alt="The rotunda: a coffered dome above five tall arched rooms, each named in the carved band above its doorway: I Red Chapel, II Map Room, III Garden Room, IV Tea Room, V Paper Cabinet. In the centre of the floor, an inlaid marble medallion: a twelve-point star set with twelve different flowers" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover;">
       <div aria-hidden="true" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 5%; background: linear-gradient(rgba(0, 0, 0, 0), rgb(210, 204, 195));"></div>
       
-        <a class="doorhit" href="#galleries" aria-label="Enter Room I, The Red Chapel: Hinge to Belong" style="left: 8.21%; top: 36.9%; width: 16.62%; height: 23.23%; --d: 0s;"></a>
+        <a class="doorhit" href="#galleries" aria-label="Enter Room I, The Red Chapel: Hinge to Belong" style="left: 8.21%; top: 36.9%; width: 16.62%; height: 23.23%; --d: 0s; --il: 12.6%; --ir: 12.6%; --it: 10%; --ib: 2.5%;"></a>
       
-        <a class="doorhit" href="#exhibit-02" aria-label="Enter Room II, The Map Room: Reading a Place" style="left: 28.33%; top: 39.26%; width: 12.79%; height: 19.42%; --d: 3s;"></a>
+        <a class="doorhit" href="#exhibit-02" aria-label="Enter Room II, The Map Room: Reading a Place" style="left: 28.33%; top: 39.26%; width: 12.79%; height: 19.42%; --d: 3s; --il: 11.4%; --ir: 11.4%; --it: 11.5%; --ib: 2.4%;"></a>
       
-        <a class="doorhit" href="#exhibit-03" aria-label="Enter Room III, The Garden Room: Beyond Wellbeing" style="left: 44.1%; top: 39.92%; width: 11.8%; height: 18.21%; --d: 6s;"></a>
+        <a class="doorhit" href="#exhibit-03" aria-label="Enter Room III, The Garden Room: Beyond Wellbeing" style="left: 44.1%; top: 39.92%; width: 11.8%; height: 18.21%; --d: 6s; --il: 12.4%; --ir: 12.4%; --it: 12%; --ib: 3.5%;"></a>
       
-        <a class="doorhit" href="#exhibit-04" aria-label="Enter Room IV, The Tea Room: Koo &amp; Kie" style="left: 58.88%; top: 39.26%; width: 12.79%; height: 18.93%; --d: 9s;"></a>
+        <a class="doorhit" href="#exhibit-04" aria-label="Enter Room IV, The Tea Room: Koo &amp; Kie" style="left: 58.88%; top: 39.26%; width: 12.79%; height: 18.93%; --d: 9s; --il: 12.4%; --ir: 10.8%; --it: 11.8%; --ib: 2%;"></a>
       
-        <a class="doorhit" href="#exhibit-05" aria-label="Enter Room V, The Paper Cabinet: Pocketgami" style="left: 75.17%; top: 36.9%; width: 16.62%; height: 21.98%; --d: 12s;"></a>
+        <a class="doorhit" href="#exhibit-05" aria-label="Enter Room V, The Paper Cabinet: Pocketgami" style="left: 75.17%; top: 36.9%; width: 16.62%; height: 21.98%; --d: 12s; --il: 9.2%; --ir: 8.8%; --it: 10.7%; --ib: 2.2%;"></a>
       
     </div>
 
