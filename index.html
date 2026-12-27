@@ -626,6 +626,7 @@ html,body{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){.frontcard.swap > *{animation:none}.lt,.sc,.nt{transition:none}}
 </style>
+<script>try{if(localStorage.getItem('door')==='museum'&&location.hash!=='#doors'){var _m={'':'#rotunda','#top':'#rotunda','#work':'#rotunda','#skills':'#curator','#cv':'#archive','#contact':'#visit'}[location.hash];location.replace('museum/'+(_m||'#rotunda'))}}catch(e){}</script>
 <script>try{var _h=document.documentElement,_r=matchMedia('(prefers-reduced-motion: reduce)').matches;_h.style.setProperty('--ar',(innerWidth/innerHeight).toFixed(4));if((!location.hash&&!sessionStorage.getItem('entered'))||location.hash==='#doors')_h.classList.add('door-on')}catch(e){}</script>
 </head>
 <body>
@@ -1631,7 +1632,7 @@ if (location.hash === '#cv') modal.classList.add('open');
   let done = !html.classList.contains('door-on');
   const enter = () => {
     if(done) return; done = true;
-    try{ sessionStorage.setItem('entered','1'); }catch(e){}
+    try{ sessionStorage.setItem('entered','1'); localStorage.setItem('door','case'); }catch(e){}
     if(location.hash === '#doors') history.replaceState(null, '', location.pathname + location.search);
     if(reduced){ html.classList.remove('door-on'); return; }
     // measure the doorway while the door is still shut
